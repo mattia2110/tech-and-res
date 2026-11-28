@@ -91,24 +91,10 @@ effect_very_low_nuclear_damage = {
 		}
 	}
 
-	ordered_scope_state = {
-		limit = {
-			OR = {
-				is_capital = yes
-				state_population > 3000000
-   		 	}
-		}
-		order_by = gdp
-		max = 1
-		save_scope_as = nuclear_striked_state_target
-	}
+	ztr_nuclear_mark_struck_states = { EXTRA = ztr_nuclear_struck_states_very_low }
 	every_scope_state = {
-		limit = {
-    		OR = {
-        		is_capital = yes
-        		state_population > 3000000
-   		 	}
-		}
+		limit = { has_variable = ztr_nuclear_struck_state }
+		remove_variable = ztr_nuclear_struck_state
 		#Give benefits from civil defence (Protects people)
 		random_list = {
 		15 = {
@@ -190,24 +176,10 @@ effect_low_nuclear_damage = {
 			value = -35
 		}
 	}
-	ordered_scope_state = {
-		limit = {
-    		OR = {
-        		is_capital = yes
-        		state_population > 2000000
-   		 	}
-		}
-		order_by = gdp
-		max = 1
-		save_scope_as = nuclear_striked_state_target
-	}
+	ztr_nuclear_mark_struck_states = { EXTRA = ztr_nuclear_struck_states_low }
 	every_scope_state = {
-		limit = {
-    		OR = {
-        		is_capital = yes
-        		state_population > 2000000
-   		 	}
-		}
+		limit = { has_variable = ztr_nuclear_struck_state }
+		remove_variable = ztr_nuclear_struck_state
 		random_list = {
 		#Give benefits from civil defence (Protects people)
 		15 = {
@@ -290,24 +262,10 @@ effect_medium_nuclear_damage = {
 		}
 	}
 
-	ordered_scope_state = {
-		limit = {
-    		OR = {
-        		is_capital = yes
-        		state_population > 2000000
-   		 	}
-		}
-		order_by = gdp
-		max = 1
-		save_scope_as = nuclear_striked_state_target
-	}
+	ztr_nuclear_mark_struck_states = { EXTRA = ztr_nuclear_struck_states_medium }
 	every_scope_state = {
-		limit = {
-    		OR = {
-        		is_capital = yes
-        		state_population > 2000000
-   		 	}
-		}
+		limit = { has_variable = ztr_nuclear_struck_state }
+		remove_variable = ztr_nuclear_struck_state
 		random_list = {
 		#Give benefits from civil defence (Protects people)
 		15 = {
@@ -392,23 +350,11 @@ effect_high_nuclear_damage = {
 	}
 
 	ordered_scope_state = {
-		limit = {
-    		OR = {
-        		is_capital = yes
-        		state_population > 1500000
-   		 	}
-		}
 		order_by = gdp
 		max = 1
 		save_scope_as = nuclear_striked_state_target
 	}
 	every_scope_state = {
-		limit = {
-    		OR = {
-        		is_capital = yes
-        		state_population > 1500000
-   		 	}
-		}
 		random_list = {
 		#Give benefits from civil defence (Protects people)
 		15 = {
@@ -483,6 +429,36 @@ effect_high_nuclear_damage = {
 
 }
 
+# Country scope: marks the capital and the EXTRA most populous other states; the richest of them is the shown target
+ztr_nuclear_mark_struck_states = {
+	capital = { set_variable = ztr_nuclear_struck_state }
+	ordered_scope_state = {
+		limit = { is_capital = no }
+		order_by = state_population
+		max = $EXTRA$
+		check_range_bounds = no
+		set_variable = ztr_nuclear_struck_state
+	}
+	ordered_scope_state = {
+		limit = { has_variable = ztr_nuclear_struck_state }
+		order_by = gdp
+		max = 1
+		save_scope_as = nuclear_striked_state_target
+	}
+}
+
+# Country scope: silos and tested-arsenal marks removed (disarmed subject in nuclear_warfare_system.2)
+ztr_dismantle_nuclear_arsenal = {
+	every_scope_state = {
+		limit = { OR = { has_building = building_nuclear_weapons_silo has_variable = ztr_tested_nuclear_arsenal } }
+		remove_variable = ztr_tested_nuclear_arsenal
+		if = {
+			limit = { has_building = building_nuclear_weapons_silo }
+			remove_building = building_nuclear_weapons_silo
+		}
+	}
+}
+
 effect_nuclear_war_destroy_rural_buildings = {
 
 	# Delete rural buildings
@@ -526,14 +502,9 @@ effect_nuclear_war_destroy_infrastructure_buildings = {
 	remove_building = building_power_plant
 	remove_building = building_railway
 	remove_building = building_port
-	remove_building = building_suez_canal
-	remove_building = building_panama_canal
 	remove_building = building_government_administration
-	remove_building = building_skyscraper
 	#T&R
-	remove_building = building_hydroelectric_power_plant
 	remove_building = building_geothermal_power_plant
-	remove_building = building_fusion_power_plant
 	remove_building = building_renewable_energy_power_plant
 	remove_building = building_airport
 	remove_building = building_telecommunications_industry
@@ -581,7 +552,6 @@ effect_nuclear_war_destroy_city_buildings = {
 	remove_building = building_art_academy
 	# T&R
 	remove_building = building_software_industry
-	remove_building = building_research_center
 	remove_building = building_office
 	remove_building = building_interactive_media_industry
 	remove_building = building_manzoni_publishing_industry

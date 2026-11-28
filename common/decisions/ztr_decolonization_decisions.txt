@@ -131,9 +131,12 @@ decolonization_india_raj_takes_uk_states = {
 		}
 		has_game_rule = allow_ztr_historical_content
 	}
+	# Only states the overlord still owns and the Raj does not: set_state_owner fails on the Raj's own
 	possible = {
 		any_scope_state = {
 			is_in_geographic_region = geographic_region_india
+			owner = root
+			NOT = { owner = c:BIC }
 		}
 	}
 	when_taken = {
@@ -141,6 +144,8 @@ decolonization_india_raj_takes_uk_states = {
 		every_scope_state = {
 			limit = {
 				is_in_geographic_region = geographic_region_india
+				owner = root
+				NOT = { owner = c:BIC }
 			}
 			set_state_owner = c:BIC
 		}
@@ -382,7 +387,10 @@ decolonization_uae_decision = {
 				province = p:x505AE0
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -398,7 +406,10 @@ decolonization_uae_decision = {
 				province = p:x65a581
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -657,7 +668,7 @@ decolonization_kenya_decision = {
 			}
 		}
 		c:ZKN ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -714,7 +725,7 @@ decolonization_namibia_decision = {
 			}
 		}
 		c:ZNB ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -770,7 +781,7 @@ decolonization_somalia_decision = {
 			}
 		}
 		c:ZSO ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -826,7 +837,7 @@ decolonization_eritrea_decision = {
 			}
 		}
 		c:ZER ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -883,7 +894,7 @@ decolonization_chad_decision = {
 			}
 		}
 		c:ZCH ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -953,7 +964,7 @@ decolonization_niger_decision = {
 			}
 		}
 		c:ZNI ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1010,7 +1021,7 @@ decolonization_mauritania_decision = {
 			}
 		}
 		c:ZMU ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1066,7 +1077,7 @@ decolonization_senegal_decision = {
 			}
 		}
 		c:ZSE ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1122,7 +1133,7 @@ decolonization_guinea_decision = {
 			}
 		}
 		c:ZGU ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1179,7 +1190,7 @@ decolonization_ivory_coast_decision = {
 			}
 		}
 		c:ZIC ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1235,7 +1246,7 @@ decolonization_ghana_decision = {
 			}
 		}
 		c:ZGH ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1291,7 +1302,7 @@ decolonization_togo_decision = {
 			}
 		}
 		c:ZTG ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1347,7 +1358,7 @@ decolonization_benin_decision = {
 			}
 		}
 		c:ZBN ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1403,7 +1414,7 @@ decolonization_burkina_faso_decision = {
 			}
 		}
 		c:ZBF ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1550,7 +1561,7 @@ decolonization_nigeria_decision = {
 			}
 		}
 		c:ZNG ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1631,7 +1642,7 @@ decolonization_cameroon_decision = {
 			}
 		}
 		c:ZCM ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1687,7 +1698,7 @@ decolonization_central_african_republic_decision = {
 			}
 		}
 		c:ZCA ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1743,7 +1754,7 @@ decolonization_gabon_decision = {
 			}
 		}
 		c:ZGB ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1799,7 +1810,7 @@ decolonization_republic_of_the_congo_decision = {
 			}
 		}
 		c:ZCG ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1859,7 +1870,7 @@ decolonization_democratic_republic_of_the_congo_decision = {
 			}
 		}
 		c:ZDC ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1915,7 +1926,7 @@ decolonization_uganda_decision = {
 			}
 		}
 		c:ZUG ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -1971,7 +1982,7 @@ decolonization_rwanda_decision = {
 			}
 		}
 		c:ZRW ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2029,7 +2040,7 @@ decolonization_tanzania_decision = {
 			}
 		}
 		c:ZTZ ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2086,7 +2097,7 @@ decolonization_angola_decision = {
 			}
 		}
 		c:ZAG ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2144,7 +2155,7 @@ decolonization_zambia_decision = {
 			}
 		}
 		c:ZZM ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2216,7 +2227,7 @@ decolonization_mozambique_decision = {
 			}
 		}
 		c:ZMZ ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2272,7 +2283,7 @@ decolonization_malawi_decision = {
 			}
 		}
 		c:ZMW ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2331,7 +2342,7 @@ decolonization_eswatini_decision = {
 			}
 		}
 		c:ZSW ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2390,7 +2401,7 @@ decolonization_lesotho_decision = {
 			}
 		}
 		c:ZLS ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2461,7 +2472,7 @@ decolonization_mali_decision = {
 			}
 		}
 		c:MAL ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2520,9 +2531,10 @@ decolonization_botswana_decision = {
 				province = p:x958940
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					# No pops yet: without it the law looks for a ruler and fails (get_ruler_for), as vanilla does
+					set_variable = { name = keep_current_ruler_var days = 7 }
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -2548,7 +2560,7 @@ decolonization_botswana_decision = {
 			}
 		}
 		c:ZBT ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2603,9 +2615,10 @@ decolonization_zimbabwe_decision = {
 				province = p:x2121F7
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					# No pops yet: without it the law looks for a ruler and fails (get_ruler_for), as vanilla does
+					set_variable = { name = keep_current_ruler_var days = 7 }
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -2631,7 +2644,7 @@ decolonization_zimbabwe_decision = {
 			}
 		}
 		c:ZIM ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2684,7 +2697,7 @@ decolonization_madagascar_decision = {
 			}
 		}
 		c:MAD ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -2757,7 +2770,7 @@ decolonization_ethiopia_decision = {
 			}
 		}
 		c:ETH ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -3267,7 +3280,7 @@ decolonization_iraq_decision = {
 			}
 		}
 		c:IRQ ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -3326,7 +3339,7 @@ decolonization_syria_decision = {
 			}
 		}
 		c:SYR ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -3374,7 +3387,7 @@ decolonization_lebanon_decision = {
 			}
 		}
 		c:LEB ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -3422,7 +3435,7 @@ decolonization_transjordan_decision = {
 			}
 		}
 		c:EOT ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -3470,7 +3483,7 @@ decolonization_palestine_decision = {
 			}
 		}
 		c:PAL ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -3523,7 +3536,7 @@ decolonization_kurdistan_decision = {
 			}
 		}
 		c:KUR ?= {
-			ztr_demography_start_100 = yes
+			ztr_demography_start_decolonized = yes
 		}
 	}
 	ai_chance = {
@@ -4183,53 +4196,122 @@ decolonization_japan_decision = {
 	}
 }
 
-decolonization_new_zealand_decision = {
+decolonization_papua_new_guinea_decision = {
 	is_shown = {
 		ztr_decolonization_age_active = yes
-		cu:maori = {
-			culture_wants_to_be_decolonized = yes
-		}
+		NOT = { c:ZPG ?= root }
+		NOT = { capital ?= { ztr_state_is_papua_new_guinea = yes } }
 		any_scope_state = {
-			OR = {
-				state_region = s:STATE_NORTH_ISLAND
-				state_region = s:STATE_SOUTH_ISLAND
-			}
-			count > 0
+			ztr_state_is_papua_new_guinea = yes
+			NOT = { is_homeland_of_country_cultures = root }
 		}
-		NOT = {
-			c:AST ?= root
-		}
-		#Australia has its own event
-		NOT = {
-			c:NZL ?= root
-		}
-		#New Zealand can't decolonize itself
-		has_game_rule = allow_ztr_historical_content
 	}
 	possible = {
-		cu:maori = {
-			culture_wants_to_be_decolonized = yes
-		}
+		is_at_war = no
 	}
 	when_taken = {
 		change_infamy = -5
-		ztr_define_new_zealand = yes
-		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:NZL }
-		if = {
-			limit = { exists = c:NZL }
+		custom_tooltip = ztr_release_papua_new_guinea_tt
+		hidden_effect = { ztr_define_papua_new_guinea = yes }
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZPG }
+		hidden_effect = {
+			c:ZPG ?= {
+				ztr_demography_start_decolonized = yes
+			}
 			create_bidirectional_truce = {
-				country = c:NZL
+				country = c:ZPG
 				months = 120
 			}
 		}
 	}
 	ai_chance = {
-		value = 5
+		value = 0
 		if = {
 			limit = {
-				country_rank <= rank_value:minor_power
+				cu:melanesian = { culture_wants_to_be_decolonized = yes }
 			}
-			add = 1000
+			add = 5
+			if = {
+				limit = { country_rank <= rank_value:minor_power }
+				add = 1000
+			}
+		}
+	}
+}
+
+decolonization_australia_decision = {
+	is_shown = {
+		ztr_decolonization_age_active = yes
+		NOT = { c:AST ?= root }
+		NOT = { capital ?= { is_in_geographic_region = geographic_region_australia } }
+		any_scope_state = {
+			is_in_geographic_region = geographic_region_australia
+		}
+	}
+	possible = {
+		is_at_war = no
+	}
+	when_taken = {
+		change_infamy = -5
+		custom_tooltip = ztr_release_australia_tt
+		ztr_release_settler_region_effect = {
+			REGION = geographic_region_australia
+			TAG = AST
+			CULTURE = cu:australian
+			NATIVE = cu:aborigine
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				cu:australian = { culture_wants_to_be_decolonized = yes }
+			}
+			add = 5
+			if = {
+				limit = { country_rank <= rank_value:minor_power }
+				add = 1000
+			}
+		}
+	}
+}
+
+decolonization_new_zealand_decision = {
+	is_shown = {
+		ztr_decolonization_age_active = yes
+		NOT = { c:NZL ?= root }
+		NOT = { capital ?= { is_in_geographic_region = geographic_region_new_zealand } }
+		any_scope_state = {
+			is_in_geographic_region = geographic_region_new_zealand
+		}
+	}
+	possible = {
+		is_at_war = no
+	}
+	when_taken = {
+		change_infamy = -5
+		custom_tooltip = ztr_release_new_zealand_tt
+		ztr_release_settler_region_effect = {
+			REGION = geographic_region_new_zealand
+			TAG = NZL
+			CULTURE = cu:australian
+			NATIVE = cu:maori
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					cu:australian = { culture_wants_to_be_decolonized = yes }
+					cu:maori = { culture_wants_to_be_decolonized = yes }
+				}
+			}
+			add = 5
+			if = {
+				limit = { country_rank <= rank_value:minor_power }
+				add = 1000
+			}
 		}
 	}
 }
@@ -4347,6 +4429,90 @@ decolonization_jamaica_decision = {
 			limit = { exists = c:JAM }
 			create_bidirectional_truce = {
 				country = c:JAM
+				months = 120
+			}
+		}
+	}
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				country_rank <= rank_value:minor_power
+			}
+			add = 1000
+		}
+	}
+}
+
+decolonization_haiti_decision = {
+	is_shown = {
+		ztr_decolonization_age_active = yes
+		cu:afro_antillean = {
+			culture_wants_to_be_decolonized = yes
+		}
+		NOT = {
+			is_subject = yes
+		}
+		any_scope_state = {
+			state_region = s:STATE_HAITI
+			NOT = { is_homeland_of_country_cultures = root }
+		}
+	}
+	possible = {
+		cu:afro_antillean = {
+			culture_wants_to_be_decolonized = yes
+		}
+	}
+	when_taken = {
+		change_infamy = -5
+		ztr_define_haiti = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:HAI }
+		if = {
+			limit = { exists = c:HAI }
+			create_bidirectional_truce = {
+				country = c:HAI
+				months = 120
+			}
+		}
+	}
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				country_rank <= rank_value:minor_power
+			}
+			add = 1000
+		}
+	}
+}
+
+decolonization_dominican_republic_decision = {
+	is_shown = {
+		ztr_decolonization_age_active = yes
+		cu:caribeno = {
+			culture_wants_to_be_decolonized = yes
+		}
+		NOT = {
+			is_subject = yes
+		}
+		any_scope_state = {
+			state_region = s:STATE_SANTO_DOMINGO
+			NOT = { is_homeland_of_country_cultures = root }
+		}
+	}
+	possible = {
+		cu:caribeno = {
+			culture_wants_to_be_decolonized = yes
+		}
+	}
+	when_taken = {
+		change_infamy = -5
+		ztr_define_dominican_republic = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:DOM }
+		if = {
+			limit = { exists = c:DOM }
+			create_bidirectional_truce = {
+				country = c:DOM
 				months = 120
 			}
 		}

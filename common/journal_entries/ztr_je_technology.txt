@@ -15,104 +15,149 @@ je_research_center = {
 		has_research_center = yes
 	}
 	can_deactivate = yes
-	# First philosophy; kept if the JE reactivates
 	immediate = {
-		if = {
-			limit = {
-				NOT = { has_variable = ztr_rc_philosophy }
+		# Sectors of the research in progress (patents exist already, or a first update); hidden: the tooltip dry run
+		hidden_effect = {
+			ztr_rc_sync_balance_bar = yes
+			ztr_patent_update_country = yes
+			# Patents introduction, once per country, some months after the center opens
+			if = {
+				limit = { NOT = { has_variable = ztr_rc_patents_intro } }
+				set_variable = ztr_rc_patents_intro
+				trigger_event = { id = ztr_technology.25 days = 120 popup = yes }
 			}
-			ztr_rc_set_default_philosophy = yes
 		}
 	}
-	# Philosophy modifiers scaled by country_research_progress, only the active one is non-zero
+	# Agreements: tech spread by their points
 	scaling_modifiers_while_active = {
-		modifier = ztr_research_center_independent_modifier
-		value = ztr_rc_independent_scale
+		modifier = ztr_research_agreement_modifier
+		value = ztr_research_agreements_points
 	}
+	# Agreements: research speed on the technology in research when partners already own it
 	scaling_modifiers_while_active = {
-		modifier = ztr_research_center_absorption_modifier
-		value = ztr_rc_absorption_scale
+		modifier = ztr_research_agreement_speed_modifier
+		value = ztr_research_agreements_shared_points
+	}
+	# Agreements: 0.05% of GDP a year each
+	scaling_modifiers_while_active = {
+		modifier = ztr_research_agreement_cost_modifier
+		value = ztr_research_agreements_cost
+	}
+	# Patents: bonus of the sectors of the research in progress (ztr_modern_research, step 6)
+	scaling_modifiers_while_active = {
+		modifier = ztr_patent_research_modifier
+		value = ztr_patent_research_bonus
 	}
 	scripted_button = ztr_start_nuclear_weapons_program_button
 	scripted_button = ztr_develop_thermonuclear_weapons_button
 	scripted_button = ztr_nuclear_power_program_button
 	scripted_button = ztr_fusion_reactor_button
-	scripted_button = ztr_rc_change_philosophy_button
-	status_desc = {
-		first_valid = {
-			triggered_desc = {
-				desc = je_research_center_status_independent
-				trigger = { ztr_rc_has_independent_philosophy = yes }
-			}
-			triggered_desc = {
-				desc = je_research_center_status_absorption
-				trigger = { ztr_rc_has_absorption_philosophy = yes }
-			}
+	scripted_button = ztr_patent_focus_button
+	scripted_progress_bar = ztr_rc_frontier_bar
+	# Shared research of the agreements and the Research Balance bar, refreshed monthly
+	on_monthly_pulse = {
+		effect = {
+			ztr_rc_sync_balance_bar = yes
+			ztr_ra_update_shared_research = yes
 		}
 	}
+	status_desc = je_research_center_status
 	weight = 50
 	should_be_pinned_by_default_uninvolved_or_context = yes
-	# Map: owner's weekly innovation against the yearly world leader, white (< 1/8) to scientific blue (>= 7/8)
+	# Map: technologies researched against the monthly leader, white (175+ behind) to scientific blue (under 10 behind)
 	map_color = {
 		if = {
 			limit = {
-				ztr_mm_innovation_eighth_1 > 0
+				has_global_variable = ztr_mm_tech_leader_value_var
 				exists = owner
 			}
 			if = {
 				limit = {
-					owner = { country_innovation >= ztr_mm_innovation_eighth_7 }
+					owner = { techs_researched > ztr_mm_techs_behind_10 }
 				}
-				value = "ztr_innovation_level_7"
+				value = "ztr_technology_level_7"
 			}
 			else_if = {
 				limit = {
-					owner = { country_innovation >= ztr_mm_innovation_eighth_6 }
+					owner = { techs_researched > ztr_mm_techs_behind_25 }
 				}
-				value = "ztr_innovation_level_6"
+				value = "ztr_technology_level_6"
 			}
 			else_if = {
 				limit = {
-					owner = { country_innovation >= ztr_mm_innovation_eighth_5 }
+					owner = { techs_researched > ztr_mm_techs_behind_45 }
 				}
-				value = "ztr_innovation_level_5"
+				value = "ztr_technology_level_5"
 			}
 			else_if = {
 				limit = {
-					owner = { country_innovation >= ztr_mm_innovation_eighth_4 }
+					owner = { techs_researched > ztr_mm_techs_behind_70 }
 				}
-				value = "ztr_innovation_level_4"
+				value = "ztr_technology_level_4"
 			}
 			else_if = {
 				limit = {
-					owner = { country_innovation >= ztr_mm_innovation_eighth_3 }
+					owner = { techs_researched > ztr_mm_techs_behind_100 }
 				}
-				value = "ztr_innovation_level_3"
+				value = "ztr_technology_level_3"
 			}
 			else_if = {
 				limit = {
-					owner = { country_innovation >= ztr_mm_innovation_eighth_2 }
+					owner = { techs_researched > ztr_mm_techs_behind_135 }
 				}
-				value = "ztr_innovation_level_2"
+				value = "ztr_technology_level_2"
 			}
 			else_if = {
 				limit = {
-					owner = { country_innovation >= ztr_mm_innovation_eighth_1 }
+					owner = { techs_researched > ztr_mm_techs_behind_175 }
 				}
-				value = "ztr_innovation_level_1"
+				value = "ztr_technology_level_1"
 			}
 			else = {
-				value = "ztr_innovation_level_0"
+				value = "ztr_technology_level_0"
 			}
+		}
+	}
+	# Gold stripes: research agreement with the JE owner (root is the state)
+	map_color_second = {
+		if = {
+			limit = {
+				exists = scope:journal_entry
+				owner ?= {
+					any_scope_treaty = {
+						binds = scope:journal_entry.owner
+						any_scope_article = { has_type = ztr_research_agreement }
+					}
+				}
+			}
+			value = "ztr_research_agreement_gold"
 		}
 	}
 	map_tooltip = {
 		if = {
 			limit = {
-				ztr_mm_innovation_eighth_1 > 0
+				has_global_variable = ztr_mm_tech_leader_value_var
 				exists = owner
 			}
-			custom_tooltip_no_bullet = "ztr_innovation_map_tt"
+			custom_tooltip_no_bullet = "ztr_technology_map_tt"
+		}
+		# Patents of the year: sectors only for an owner running a Research Center, universities for the others
+		if = {
+			limit = {
+				exists = owner
+				owner = {
+					has_variable = ztr_patent_total
+					has_research_center = yes
+				}
+			}
+			custom_tooltip_no_bullet = "ztr_patent_map_tt"
+		}
+		else_if = {
+			limit = {
+				exists = owner
+				owner = { has_variable = ztr_patent_academic }
+			}
+			custom_tooltip_no_bullet = "ztr_patent_map_no_center_tt"
 		}
 	}
 }
@@ -150,6 +195,7 @@ je_research_center_site = {
 			#remove_modifier = research_center_survey
 			trigger_event = {
 				id = ztr_technology.1
+				popup = yes
 			}
 			# site found
 		}
@@ -201,11 +247,14 @@ je_research_center_construction = {
 		effect = {
 			trigger_event = {
 				id = ztr_technology.2
+				popup = yes
 			}
 			remove_variable = research_center_var
 			scope:target = {
 				remove_modifier = research_center_site
 			}
+			# The center now belongs to the country, not to the building
+			set_variable = ztr_has_research_center
 		}
 	}
 
@@ -392,10 +441,13 @@ je_nuclear_power_program = {
 			scope:journal_entry = {
 				is_goal_complete = yes
 			}
+			# The blueprint: the programme only builds the industrial process
+			has_technology_researched = nuclear_reactor
 		}
 		effect = {
 			trigger_event = {
 				id = ztr_technology.20
+				popup = yes
 			}
 			remove_variable = ztr_nuclear_power_var
 		}
@@ -409,7 +461,7 @@ je_nuclear_power_program = {
 				NOT = {
 					has_research_center = yes
 				}
-				has_technology_researched = nuclear_reactor
+				has_variable = ztr_nuclear_reactor_developer
 				# Abandoned from the journal entry's own button
 				NOT = {
 					has_variable = ztr_nuclear_power_program_started
@@ -421,8 +473,7 @@ je_nuclear_power_program = {
 			remove_variable = ztr_nuclear_power_program_started
 		}
 	}
-	# The programme dies with the Research Center, and is pointless if the patent was
-	# bought in the meantime.
+	# The programme dies with the Research Center; a licence does not stop it (D37)
 	scripted_button = ztr_abandon_nuclear_power_program_button
 	current_value = {
 		value = var:ztr_nuclear_power_var
@@ -458,12 +509,16 @@ je_fusion_reactor_research = {
 			scope:journal_entry = {
 				is_goal_complete = yes
 			}
+			# The blueprint: the programme only builds the industrial process
+			has_technology_researched = nuclear_fusion_reactor
 		}
 		effect = {
 			trigger_event = {
 				id = ztr_technology.10
+				popup = yes
 			}
 			# fusion reactor first breakthrough
+			remove_variable = fusion_reactor_var	# started marker, done
 		}
 	}
 
@@ -496,51 +551,4 @@ je_fusion_reactor_research = {
 	modifiers_while_active = {
 		fusion_reactor_research
 	}
-}
-
-je_fusion_reactor_construction = {
-	icon = "gfx/interface/icons/event_icons/academia.dds"
-	group = je_group_research_center
-
-	activation_description = {
-		always = yes
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = {
-			scope:target = {
-				has_fusion_reactor_target = yes
-			}
-		}
-		effect = {
-			trigger_event = {
-				id = ztr_technology.11
-			}
-			remove_variable = fusion_reactor_var
-			scope:target = {
-				remove_modifier = fusion_reactor_site
-			}
-		}
-	}
-
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		trigger = {
-			NOT = {
-				any_scope_state = {
-					has_modifier = fusion_reactor_site
-				}
-			}
-		}
-		effect = {
-			remove_variable = fusion_reactor_var
-		}
-	}
-	should_be_pinned_by_default_uninvolved_or_context = yes
 }

@@ -1,6 +1,6 @@
 ﻿# Chinese Ucronia
 ztr_je_the_future_of_china = {
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	group = je_group_the_future_of_china
 
 	activation_description = {
@@ -18,19 +18,9 @@ ztr_je_the_future_of_china = {
 		ztr_china_init_renaissance_vars = yes
 	}
 	on_monthly_pulse = {
-		# We don't want JE to progress during a revolution as it can cause weird consequences
+		# The bars drift by themselves (frozen during a revolution); record the change and mirror them
 		effect = {
-			if = {
-				limit = {
-					NOT = {
-						has_revolution = yes
-					}
-				}
-				ztr_china_update_corporate_bar = yes
-				ztr_china_update_federation_bar = yes
-				ztr_china_update_technoconfucian_bar = yes
-				ztr_china_final_renaissance_update = yes
-			}
+			ztr_china_record_faction_trends = yes
 		}
 		random_events = {
 			10 = 0
@@ -52,15 +42,28 @@ ztr_je_the_future_of_china = {
 		trigger = {
 			custom_tooltip = {
 				text = ztr_je_the_future_of_china_goal_tt
-				OR = {
-					var:ztr_china_corporate_var >= 100
-					var:ztr_china_federation_var >= 100
-					var:ztr_china_technoconfucian_var >= 100
+				scope:journal_entry = {
+					OR = {
+						scripted_bar_progress = {
+							name = ztr_china_corporate_progress_bar
+							value >= 100
+						}
+						scripted_bar_progress = {
+							name = ztr_china_federation_progress_bar
+							value >= 100
+						}
+						scripted_bar_progress = {
+							name = ztr_china_technoconfucian_progress_bar
+							value >= 100
+						}
+					}
 				}
 			}
 		}
 		effect = {
 			hidden_effect = {
+				# the_future_of_china.100 reads the variables after the JE ends
+				ztr_china_mirror_faction_vars = yes
 				add_loyalists = {
 					value = 0.75
 				}
@@ -94,6 +97,29 @@ ztr_je_the_future_of_china = {
 	scripted_progress_bar = ztr_china_corporate_progress_bar
 	scripted_progress_bar = ztr_china_federation_progress_bar
 	scripted_progress_bar = ztr_china_technoconfucian_progress_bar
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ztr_je_the_future_of_china_status_frozen
+				trigger = {
+					has_revolution = yes
+				}
+			}
+			triggered_desc = {
+				desc = ztr_je_the_future_of_china_status_open
+				trigger = {
+					ztr_china_top_support < 1
+				}
+			}
+			triggered_desc = {
+				desc = ztr_je_the_future_of_china_status_civil_war
+				trigger = {
+					ztr_china_civil_war_risk = yes
+				}
+			}
+			desc = ztr_je_the_future_of_china_status_peaceful
+		}
+	}
 	weight = 1000
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }

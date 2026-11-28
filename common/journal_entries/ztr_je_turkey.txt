@@ -65,13 +65,9 @@
 	}
 	on_monthly_pulse = {
 		effect = {
-			if = {
-				limit = {
-					NOT = { exists = scope:ztr_ottoman_collapse_target_country }
-				}
-				c:TUR = {
-					save_scope_as = ztr_ottoman_collapse_target_country
-				}
+			# Always the current TUR: a dead Ottoman Empire replaced by a new TUR would leave the scope invalid
+			c:TUR ?= {
+				save_scope_as = ztr_ottoman_collapse_target_country
 			}
 			if = {
 				limit = {
@@ -294,6 +290,7 @@
 							state = s:STATE_BULGARIA.region_state:TUR
 							on_created = {
 								set_country_type = recognized
+								set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 								activate_law = law_type:law_parliamentary_republic
 								activate_law = law_type:law_census_voting
 							}
@@ -406,6 +403,7 @@
 							state = s:STATE_ERZURUM.region_state:TUR
 							on_created = {
 								set_country_type = recognized
+								set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 								activate_law = law_type:law_parliamentary_republic
 								activate_law = law_type:law_universal_suffrage
 							}
@@ -683,7 +681,7 @@
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
-			scope:ztr_ottoman_collapse_target_country = {
+			c:TUR ?= {
 				OR = {
 					ztr_is_democratic = yes
 					custom_tooltip = {
@@ -768,7 +766,7 @@
 			triggered_desc = {
 				desc = je_ottoman_empire_collapse_status_terminal
 				trigger = {
-					scope:ztr_ottoman_collapse_target_country = {
+					c:TUR ?= {
 						var:ottoman_empire_collapse_var >= 45
 					}
 				}
@@ -776,7 +774,7 @@
 			triggered_desc = {
 				desc = je_ottoman_empire_collapse_status_foreign
 				trigger = {
-					scope:ztr_ottoman_collapse_target_country = {
+					c:TUR ?= {
 						var:ottoman_empire_collapse_foreign_var >= 4
 					}
 				}
@@ -784,7 +782,7 @@
 			triggered_desc = {
 				desc = je_ottoman_empire_collapse_status_army
 				trigger = {
-					scope:ztr_ottoman_collapse_target_country = {
+					c:TUR ?= {
 						var:ottoman_empire_collapse_army_var >= 4
 					}
 				}
@@ -792,7 +790,7 @@
 			triggered_desc = {
 				desc = je_ottoman_empire_collapse_status_arab
 				trigger = {
-					scope:ztr_ottoman_collapse_target_country = {
+					c:TUR ?= {
 						var:ottoman_empire_collapse_arab_var >= 4
 					}
 				}

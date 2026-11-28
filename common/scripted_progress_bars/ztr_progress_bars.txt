@@ -56,10 +56,146 @@ ztr_russia_revolution_progress_bar = {
 	max_value = 100
 }
 
+# ztr_je_the_future_of_china: support of the three factions, the first at 100 decides China's path.
+# The bars are the truth: monthly drift below (listed in the JE panel, frozen during a revolution),
+# event shifts through ztr_china_faction_gain/loss; ztr_china_mirror_faction_vars copies them into variables.
+# IG terms scale with clout through ztr_china_ig_weight (ztr_china_values.txt), capped at the old powerful bonus.
 ztr_china_corporate_progress_bar = {
 	name = "ztr_china_corporate_progress_bar"
 	desc = "ztr_china_corporate_progress_bar_desc"
-	default = yes
+	second_desc = "ztr_china_corporate_progress_bar_second_desc"
+	progress_texture = "gfx/interface/progressbar/progressbar_gold.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_gold_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_gold_glow_line.dds"
+	left_icon = "gfx/interface/icons/ig_icons/industrialists.dds"
+	monthly_progress = {
+		if = {
+			limit = {
+				owner = {
+					has_revolution = no
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_industrialists ?= {
+							ig_clout > 0.1
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_industrialists_clout"
+					value = owner.ig:ig_industrialists.ztr_china_ig_weight
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_industrialists ?= {
+							is_in_government = yes
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_industrialists_in_government"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_law_or_variant = law_type:law_free_trade
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_free_trade"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_law_or_variant = law_type:law_laissez_faire
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_laissez_faire"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						get_country_gdp_per >= 2
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_gdp_per_capita_2"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						get_country_gdp_per >= 4
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_gdp_per_capita_4"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_technology_researched = stock_exchange
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_stock_exchange"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_landowners ?= {
+							ig_clout > 0.1
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_landowners_clout"
+					value = owner.ig:ig_landowners.ztr_china_ig_weight
+					multiply = -0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_law_or_variant = law_type:law_isolationism
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_isolationism"
+					value = -0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						any_scope_state = {
+							turmoil > 0.25
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_turmoil"
+					value = -0.5
+				}
+			}
+		}
+	}
 	start_value = 0
 	min_value = 0
 	max_value = 100
@@ -68,7 +204,149 @@ ztr_china_corporate_progress_bar = {
 ztr_china_federation_progress_bar = {
 	name = "ztr_china_federation_progress_bar"
 	desc = "ztr_china_federation_progress_bar_desc"
-	default_green = yes
+	second_desc = "ztr_china_federation_progress_bar_second_desc"
+	progress_texture = "gfx/interface/progressbar/progressbar_default.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_default_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_default_glow_line.dds"
+	left_icon = "gfx/interface/icons/ig_icons/armed_forces.dds"
+	monthly_progress = {
+		if = {
+			limit = {
+				owner = {
+					has_revolution = no
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ztr_is_democratic = yes
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_democratic"
+					value = 1
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						OR = {
+							has_law_or_variant = law_type:law_census_voting
+							has_law_or_variant = law_type:law_universal_suffrage
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_voting"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_armed_forces ?= {
+							is_powerful = no
+							is_marginal = no
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_armed_forces_balanced"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_intelligentsia ?= {
+							ig_clout > 0.1
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_intelligentsia_clout"
+					value = owner.ig:ig_intelligentsia.ztr_china_ig_weight
+					multiply = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_law_or_variant = law_type:law_serfdom
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_serfdom"
+					value = 1
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						OR = {
+							has_law_or_variant = law_type:law_national_militia
+							has_law_or_variant = law_type:law_professional_army
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_militia"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						OR = {
+							country_rank = rank_value:great_power
+							has_modifier = ztr_superpower
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_great_power"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						NOT = {
+							any_interest_group = {
+								ig_clout >= 0.3
+							}
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_no_dominant_ig"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_autocracy"
+					value = -1
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						is_at_war = yes
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_war"
+					value = -0.5
+				}
+			}
+		}
+	}
 	start_value = 0
 	min_value = 0
 	max_value = 100
@@ -77,7 +355,143 @@ ztr_china_federation_progress_bar = {
 ztr_china_technoconfucian_progress_bar = {
 	name = "ztr_china_technoconfucian_progress_bar"
 	desc = "ztr_china_technoconfucian_progress_bar_desc"
-	default_bad = yes
+	second_desc = "ztr_china_technoconfucian_progress_bar_second_desc"
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+	left_icon = "gfx/interface/icons/ig_icons/devout.dds"
+	monthly_progress = {
+		if = {
+			limit = {
+				owner = {
+					has_revolution = no
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_landowners ?= {
+							ig_clout > 0.1
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_landowners_clout"
+					value = owner.ig:ig_landowners.ztr_china_ig_weight
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_devout ?= {
+							ig_clout > 0.1
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_devout_clout"
+					value = owner.ig:ig_devout.ztr_china_ig_weight
+					multiply = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_law_or_variant = law_type:law_isolationism
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_isolationism"
+					value = 1
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						OR = {
+							has_law_or_variant = law_type:law_serfdom
+							has_law_or_variant = law_type:law_debt_slavery
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_serfdom_debt_slavery"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_autocracy"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						literacy_rate < 0.3
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_low_literacy"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						NOT = {
+							has_technology_researched = political_agitation
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_no_political_agitation"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ig:ig_industrialists ?= {
+							ig_clout > 0.1
+						}
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_industrialists_clout"
+					value = owner.ig:ig_industrialists.ztr_china_ig_weight
+					multiply = -1
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						ztr_is_democratic = yes
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_democratic"
+					value = -0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					owner = {
+						get_country_gdp_per >= 4
+					}
+				}
+				add = {
+					desc = "ztr_china_pc_gdp_per_capita_4"
+					value = -0.5
+				}
+			}
+		}
+	}
 	start_value = 0
 	min_value = 0
 	max_value = 100
@@ -144,4 +558,24 @@ ztr_demography_progress_bar = {
 	start_value = 0
 	min_value = 0
 	max_value = 1000
+}
+
+# je_research_center, Research Balance: weekly progress from our own research (left, fill) against tech spread (right).
+# A readout with no effect, set monthly by ztr_rc_sync_balance_bar; the key is the one of the old philosophy bar, so
+# journal entries already active keep it
+ztr_rc_frontier_bar = {
+	name = "ztr_rc_frontier_bar"
+	desc = "ztr_rc_frontier_bar_desc"
+	second_desc = "ztr_rc_frontier_bar_second_desc"
+	progress_texture = "gfx/interface/progressbar/progressbar_gold.dds"
+	background_texture = "gfx/interface/progressbar/progressbar_default.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_gold_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_gold_glow_line.dds"
+	marker = yes
+	# Vanilla invention icons: Frontier Research (inventing) and Technology Absorption (studying)
+	left_icon = "gfx/interface/icons/invention_icons/electrical_generation.dds"
+	right_icon = "gfx/interface/icons/invention_icons/academia.dds"
+	start_value = 50
+	min_value = 0
+	max_value = 100
 }

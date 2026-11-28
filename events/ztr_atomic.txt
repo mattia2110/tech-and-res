@@ -60,10 +60,6 @@ nuclear_warfare_system.2 = {
 	trigger = {
 		has_modifier = nuclear_capability
 		OR = {
-			#Does not have nuclear weapons law
-			NOT = {
-				has_law_or_variant = law_type:law_uranium_full_usage
-			}
 			#Does not have at least 1 functional nuclear weapons building
 			NOT = {
 				any_scope_state = {
@@ -91,7 +87,7 @@ nuclear_warfare_system.2 = {
 			limit = {
 				is_subject = yes
 			}
-			activate_law = law_type:law_uranium_civil_usage
+			ztr_dismantle_nuclear_arsenal = yes
 		}
 		save_scope_as = nuclear_country
 	}
@@ -417,19 +413,20 @@ nuclear_warfare_system.10 = {
 	duration = 1
 	trigger = {
 		has_modifier = nuclear_capability
-		has_technology_researched = second_nuclear_reactor
-		has_law_or_variant = law_type:law_uranium_full_usage
+		has_technology_researched = hydrogen_bomb
 		is_subject = no
 		ztr_nuclear_research_paused = no
 		ztr_has_operational_nuclear_silo = yes
 		NOR = {
 			has_variable = thermonuclear_capability_var
-			has_technology_researched = hydrogen_bomb
+			has_variable = ztr_hydrogen_bomb_licence
 		}
 	}
 	immediate = {
 		set_variable = thermonuclear_capability_var
 		add_technology_researched = hydrogen_bomb
+		# Survives disarmament, unlike thermonuclear_capability_var; an inherited technology has none
+		set_variable = ztr_hydrogen_bomb_licence
 		remove_variable = thermonuclear_program_started
 		remove_variable = thermonuclear_development_var
 		save_scope_as = nuclear_country

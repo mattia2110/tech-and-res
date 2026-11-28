@@ -4,7 +4,7 @@
 # --- AI acceptance -----------------------------------------------------------
 # Weights tuned on the 1945 and 1968 saves: with base -60 about 1 pair in 3-4 agrees,
 # smaller partners accept larger ones far more often than the reverse.
-# Research Capacity root would gain: the partner's weight, limited by what is left under the cap
+# Agreement points root would gain: the partner's weight, limited by what is left under the cap
 ztr_research_agreement_ai_gain = {
 	value = ztr_research_agreements_cap
 	subtract = ztr_research_agreements_raw_without_other
@@ -16,12 +16,21 @@ ztr_research_agreement_ai_gain = {
 # Reluctance to commit 100 influence
 ztr_ra_score_base = {
 	value = -60
+	# AI not set on active research (D7) is far less keen, shown inside the base reason; not the courters
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { has_strategy = ai_strategy_industrial_expansion }
+			ztr_ra_courter_level = 0
+		}
+		add = -75
+	}
 }
 
-# 30 per point: a full agreement (2 points) is worth 60
+# 15 per point: a full agreement (4 points) is worth 60
 ztr_ra_score_gain = {
 	value = ztr_research_agreement_ai_gain
-	multiply = 30
+	multiply = 15
 }
 
 # Soft power for the larger country: relations, a friendly lobby and technology spread in the partner
@@ -31,7 +40,7 @@ ztr_ra_score_leadership = {
 		limit = { ztr_research_rank_step > scope:other_country.ztr_research_rank_step }
 		add = ztr_research_rank_step
 		subtract = scope:other_country.ztr_research_rank_step
-		multiply = 5
+		multiply = 8
 	}
 }
 
@@ -163,6 +172,44 @@ ztr_ra_score_bloc = {
 	}
 }
 
+# Research agreements only (not shared with the UN vote commitment): the leader of a power bloc and its members
+ztr_ra_score_bloc_leader = {
+	value = 0
+	if = {
+		limit = {
+			exists = power_bloc
+			exists = scope:other_country.power_bloc
+			power_bloc = scope:other_country.power_bloc
+			OR = {
+				is_power_bloc_leader = yes
+				scope:other_country = { is_power_bloc_leader = yes }
+			}
+		}
+		value = 20
+	}
+}
+
+# The advanced side takes a pupil: +1 per 10 technologies ahead, at most 10, only for a partner set on active
+# research (a player, or an AI with industrial expansion, D7); own value, not shared with the UN articles
+ztr_ra_score_pupil = {
+	value = 0
+	if = {
+		limit = {
+			techs_researched > scope:other_country.techs_researched
+			scope:other_country = {
+				OR = {
+					is_ai = no
+					has_strategy = ai_strategy_industrial_expansion
+				}
+			}
+		}
+		value = techs_researched
+		subtract = scope:other_country.techs_researched
+		divide = 10
+		max = 10
+	}
+}
+
 ztr_ra_score_infamy = {
 	value = 0
 	if = {
@@ -203,6 +250,8 @@ ztr_ra_score_total = {
 	add = ztr_ra_score_rivalry
 	add = ztr_ra_score_alliance
 	add = ztr_ra_score_bloc
+	add = ztr_ra_score_bloc_leader
+	add = ztr_ra_score_pupil
 	add = ztr_ra_score_infamy
 	add = ztr_ra_score_influence
 }
@@ -217,16 +266,64 @@ ztr_ra_ai_evaluation_chance = {
 			has_research_center = yes
 			influence >= 100
 			ztr_research_agreements_num < ztr_research_agreements_max
+			# AI not set on active research (D7) never proposes, except the East Asian courters
+			OR = {
+				has_strategy = ai_strategy_industrial_expansion
+				ztr_ra_courter_level > 0
+			}
 		}
 		value = 0.05
 		add = {
 			value = ztr_research_rank_step
 			multiply = 0.025
 		}
-		# Still below the cap: Research Capacity to gain
+		# Still below the cap: points to gain
 		if = {
 			limit = { ztr_research_agreements_raw < ztr_research_agreements_cap }
 			multiply = 2
+		}
+		# Japan half the evaluations, Korea and China every one
+		if = {
+			limit = { ztr_ra_courter_level >= 2 }
+			value = 1
+		}
+		else_if = {
+			limit = { ztr_ra_courter_level >= 1 }
+			value = 0.5
+		}
+	}
+}
+
+# Countries that court research agreements: 2 Korea and China, 1 Japan
+ztr_ra_courter_level = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { exists = c:KOR this = c:KOR }
+				AND = { exists = c:CHI this = c:CHI }
+			}
+		}
+		value = 2
+	}
+	else_if = {
+		limit = { exists = c:JAP this = c:JAP }
+		value = 1
+	}
+}
+
+# Proposal weight bonus of a courter (root) toward a partner that can pay the cost
+ztr_ra_propose_bonus = {
+	value = 0
+	if = {
+		limit = {
+			ztr_ra_courter_level > 0
+			scope:other_country.influence >= 100
+		}
+		value = 25
+		if = {
+			limit = { ztr_ra_courter_level >= 2 }
+			value = 100
 		}
 	}
 }

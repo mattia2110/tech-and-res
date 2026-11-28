@@ -1,4 +1,6 @@
-﻿ztr_china_init_renaissance_vars = {
+﻿# Crossroads of the Middle Kingdom (ztr_je_the_future_of_china). The faction bars in
+# ztr_progress_bars.txt are the truth; these variables mirror them for events, triggers and text.
+ztr_china_init_renaissance_vars = {
 	set_variable = {
 		name = ztr_china_corporate_var
 		value = 0
@@ -12,15 +14,15 @@
 		value = 0
 	}
 	set_variable = {
-		name = ztr_china_corporate_component_var
+		name = ztr_china_corporate_trend_var
 		value = 0
 	}
 	set_variable = {
-		name = ztr_china_federation_component_var
+		name = ztr_china_federation_trend_var
 		value = 0
 	}
 	set_variable = {
-		name = ztr_china_technoconfucian_component_var
+		name = ztr_china_technoconfucian_trend_var
 		value = 0
 	}
 }
@@ -29,405 +31,105 @@ ztr_china_remove_renaissance_vars = {
 	remove_variable = ztr_china_corporate_var
 	remove_variable = ztr_china_federation_var
 	remove_variable = ztr_china_technoconfucian_var
+	remove_variable = ztr_china_corporate_trend_var
+	remove_variable = ztr_china_federation_trend_var
+	remove_variable = ztr_china_technoconfucian_trend_var
+	# Monthly components of the old calculation, still in older saves
 	remove_variable = ztr_china_corporate_component_var
 	remove_variable = ztr_china_federation_component_var
 	remove_variable = ztr_china_technoconfucian_component_var
 	remove_variable = the_future_of_china_active
 }
 
-ztr_china_update_corporate_bar = {
-	if = {
-		limit = {
-			ig:ig_industrialists = {
-				is_powerful = yes
-			}
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			add = 1
-		}
+# Copies the three bars into the faction variables
+ztr_china_mirror_faction_vars = {
+	je:ztr_je_the_future_of_china ?= {
+		save_temporary_scope_as = ztr_china_je
 	}
 	if = {
 		limit = {
-			ig:ig_industrialists = {
-				is_in_government = yes
-			}
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_law_or_variant = law_type:law_free_trade
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_law_or_variant = law_type:law_laissez_faire
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			get_country_gdp_per >= 2
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			get_country_gdp_per >= 4
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_technology_researched = stock_exchange
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			ig:ig_landowners = {
-				is_powerful = yes
-			}
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			subtract = 0.5
-		}
-	}
-	if = {
-		limit = {
-			OR = {
-				has_law_or_variant = law_type:law_isolationism
-			}
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			subtract = 0.5
-		}
-	}
-	if = {
-		limit = {
-			any_scope_state = {
-				turmoil > 0.25
-			}
-		}
-		change_variable = {
-			name = ztr_china_corporate_component_var
-			subtract = 0.5
-		}
-	}
-}
-
-ztr_china_update_federation_bar = {
-	if = {
-		limit = {
-			ztr_is_democratic = yes
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 1
-		}
-	}
-	if = {
-		limit = {
-			OR = {
-				has_law_or_variant = law_type:law_census_voting
-				has_law_or_variant = law_type:law_universal_suffrage
-			}
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			ig:ig_armed_forces = {
-				NOT = {
-					is_powerful = yes
-				}
-				NOT = {
-					is_marginal = yes
-				}
-			}
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			ig:ig_intelligentsia = {
-				is_powerful = yes
-			}
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_law_or_variant = law_type:law_serfdom
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 1
-		}
-	}
-	if = {
-		limit = {
-			OR = {
-				has_law_or_variant = law_type:law_national_militia
-				has_law_or_variant = law_type:law_professional_army
-			}
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			OR = {
-				country_rank = rank_value:great_power
-				has_modifier = ztr_superpower
-			}
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				any_interest_group = {
-					ig_clout >= 0.3
-				}
-			}
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_law_or_variant = law_type:law_autocracy
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			subtract = 1
-		}
-	}
-	if = {
-		limit = {
-			is_at_war = yes
-		}
-		change_variable = {
-			name = ztr_china_federation_component_var
-			subtract = 0.5
-		}
-	}
-}
-
-ztr_china_update_technoconfucian_bar = {
-	if = {
-		limit = {
-			ig:ig_landowners = {
-				is_powerful = yes
-			}
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			add = 1
-		}
-	}
-	if = {
-		limit = {
-			ig:ig_devout = {
-				is_powerful = yes
-			}
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			OR = {
-				has_law_or_variant = law_type:law_isolationism
-			}
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			add = 1
-		}
-	}
-	if = {
-		limit = {
-			OR = {
-				has_law_or_variant = law_type:law_serfdom
-				has_law_or_variant = law_type:law_debt_slavery
-			}
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			has_law_or_variant = law_type:law_autocracy
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			literacy_rate < 0.3
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				has_technology_researched = political_agitation
-			}
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			add = 0.5
-		}
-	}
-	if = {
-		limit = {
-			ig:ig_industrialists = {
-				is_powerful = yes
-			}
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			subtract = 1
-		}
-	}
-	if = {
-		limit = {
-			ztr_is_democratic = yes
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			subtract = 0.5
-		}
-	}
-	if = {
-		limit = {
-			get_country_gdp_per >= 4
-		}
-		change_variable = {
-			name = ztr_china_technoconfucian_component_var
-			subtract = 0.5
-		}
-	}
-}
-
-ztr_china_final_renaissance_update = {
-	# Aggregate components into variables
-	change_variable = {
-		name = ztr_china_corporate_var
-		add = var:ztr_china_corporate_component_var
-	}
-	change_variable = {
-		name = ztr_china_federation_var
-		add = var:ztr_china_federation_component_var
-	}
-	change_variable = {
-		name = ztr_china_technoconfucian_var
-		add = var:ztr_china_technoconfucian_component_var
-	}
-	# Keep variables at minimum 0
-	if = {
-		limit = {
-			var:ztr_china_corporate_var < 0
+			exists = scope:ztr_china_je
 		}
 		set_variable = {
 			name = ztr_china_corporate_var
-			value = 0
-		}
-	}
-	if = {
-		limit = {
-			var:ztr_china_federation_var < 0
+			value = "scope:ztr_china_je.scripted_bar_progress(ztr_china_corporate_progress_bar)"
 		}
 		set_variable = {
 			name = ztr_china_federation_var
-			value = 0
-		}
-	}
-	if = {
-		limit = {
-			var:ztr_china_technoconfucian_var < 0
+			value = "scope:ztr_china_je.scripted_bar_progress(ztr_china_federation_progress_bar)"
 		}
 		set_variable = {
 			name = ztr_china_technoconfucian_var
-			value = 0
+			value = "scope:ztr_china_je.scripted_bar_progress(ztr_china_technoconfucian_progress_bar)"
 		}
 	}
-	# Update UI bars
-	scope:journal_entry = {
-		set_bar_progress = {
-			value = root.var:ztr_china_corporate_var
-			name = ztr_china_corporate_progress_bar
+}
+
+# JE monthly pulse, after the bars drift: change since the last mirror (event shifts are mirrored at once, so excluded)
+ztr_china_record_faction_trends = {
+	je:ztr_je_the_future_of_china ?= {
+		save_temporary_scope_as = ztr_china_je
+	}
+	if = {
+		limit = {
+			exists = scope:ztr_china_je
 		}
-		set_bar_progress = {
-			value = root.var:ztr_china_federation_var
-			name = ztr_china_federation_progress_bar
+		set_variable = {
+			name = ztr_china_corporate_trend_var
+			value = "scope:ztr_china_je.scripted_bar_progress(ztr_china_corporate_progress_bar)"
 		}
-		set_bar_progress = {
-			value = root.var:ztr_china_technoconfucian_var
-			name = ztr_china_technoconfucian_progress_bar
+		change_variable = {
+			name = ztr_china_corporate_trend_var
+			subtract = var:ztr_china_corporate_var
+		}
+		set_variable = {
+			name = ztr_china_federation_trend_var
+			value = "scope:ztr_china_je.scripted_bar_progress(ztr_china_federation_progress_bar)"
+		}
+		change_variable = {
+			name = ztr_china_federation_trend_var
+			subtract = var:ztr_china_federation_var
+		}
+		set_variable = {
+			name = ztr_china_technoconfucian_trend_var
+			value = "scope:ztr_china_je.scripted_bar_progress(ztr_china_technoconfucian_progress_bar)"
+		}
+		change_variable = {
+			name = ztr_china_technoconfucian_trend_var
+			subtract = var:ztr_china_technoconfucian_var
 		}
 	}
-	# Clear temporary component variables
-	set_variable = {
-		name = ztr_china_corporate_component_var
-		value = 0
+	ztr_china_mirror_faction_vars = yes
+}
+
+# Event shifts of a faction: FACTION = corporate, federation or technoconfucian; AMOUNT > 0 with a matching tooltip key
+ztr_china_faction_gain = {
+	custom_tooltip = {
+		text = ztr_china_$FACTION$_gain_$AMOUNT$_tt
+		je:ztr_je_the_future_of_china ?= {
+			add_progress = {
+				name = ztr_china_$FACTION$_progress_bar
+				value = $AMOUNT$
+			}
+		}
 	}
-	set_variable = {
-		name = ztr_china_federation_component_var
-		value = 0
+	hidden_effect = {
+		ztr_china_mirror_faction_vars = yes
 	}
-	set_variable = {
-		name = ztr_china_technoconfucian_component_var
-		value = 0
+}
+
+ztr_china_faction_loss = {
+	custom_tooltip = {
+		text = ztr_china_$FACTION$_loss_$AMOUNT$_tt
+		je:ztr_je_the_future_of_china ?= {
+			add_progress = {
+				name = ztr_china_$FACTION$_progress_bar
+				value = -$AMOUNT$
+			}
+		}
+	}
+	hidden_effect = {
+		ztr_china_mirror_faction_vars = yes
 	}
 }
 
@@ -1209,6 +911,13 @@ ztr_communist_china_create_front = {
 		}
 		custom_tooltip = {
 			text = ztr_tooltip_can_become_communist_chi_via_je
+			# The annexed China's Research Center passes to the player
+			if = {
+				limit = {
+					c:CHI = { has_research_center = yes }
+				}
+				set_variable = ztr_has_research_center
+			}
 			annex = c:CHI
 			change_tag = CHI
 			ztr_communist_china_adopt_laws_and_loyalist = yes
@@ -1220,14 +929,25 @@ ztr_communist_china_create_front = {
 # Launches the mutual annexation diplomatic play between the two Chinas.
 # ROOT is the initiating China; scope:ztr_two_chinas_rival is the rival China.
 ztr_two_chinas_launch_final_war = {
+	# Both sides keep a Research Center: the winner annexes the other, whose variables are lost
+	if = {
+		limit = {
+			OR = {
+				c:CHI = { has_research_center = yes }
+				c:ZFC = { has_research_center = yes }
+			}
+		}
+		c:CHI = { set_variable = ztr_has_research_center }
+		c:ZFC = { set_variable = ztr_has_research_center }
+	}
 	create_diplomatic_play = {
-		type = dp_annex_war
+		type = dp_ztr_chinese_civil_war
 		target_country = scope:ztr_two_chinas_rival
 	}
 	# Make the annexation mutual: the rival also fights to swallow us whole
 	random_diplomatic_play = {
 		limit = {
-			is_diplomatic_play_type = dp_annex_war
+			is_diplomatic_play_type = dp_ztr_chinese_civil_war
 			initiator = root
 			target = scope:ztr_two_chinas_rival
 		}
@@ -1261,6 +981,31 @@ ztr_two_chinas_launch_final_war = {
 			value = 0.75
 		}
 		change_infamy = -500
+	}
+}
+
+# Civil war of the Crossroads JE. ROOT is China, scope:rebellion_tag the rebels: no negotiated peace,
+# each side fights to annex the other.
+ztr_china_launch_civil_war = {
+	scope:rebellion_tag = {
+		create_diplomatic_play = {
+			name = dp_ztr_chinese_civil_war
+			target_country = root
+			type = dp_ztr_chinese_civil_war
+		}
+	}
+	random_diplomatic_play = {
+		limit = {
+			is_diplomatic_play_type = dp_ztr_chinese_civil_war
+			initiator = scope:rebellion_tag
+			target = root
+		}
+		add_war_goal = {
+			holder = root
+			target_country = scope:rebellion_tag
+			type = annex_country
+			primary_demand = yes
+		}
 	}
 }
 

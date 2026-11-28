@@ -425,3 +425,31 @@ ztr_estimated_bureaucracy_cost = {
 	multiply = 15
 	min = 0
 }
+
+# AI weight of a tech company: +2 for a great power outside North America and East Asia, in industrial expansion, without tech companies
+ztr_tech_company_ai_weight_great_power = {
+	value = 0
+	if = {
+		limit = {
+			ztr_has_tech_company = no
+			ztr_is_north_america_or_east_asia = no
+			country_rank >= rank_value:great_power
+			has_strategy = ai_strategy_industrial_expansion
+			NOT = { country_has_primary_culture = cu:russian }
+		}
+		add = 2
+	}
+}
+
+# AI weight of a tech company: +6 in North America and East Asia without tech companies, else the great power bonus
+ztr_tech_company_ai_weight_region = {
+	value = 0
+	if = {
+		limit = {
+			ztr_has_tech_company = no
+			ztr_is_north_america_or_east_asia = yes
+		}
+		add = 6
+	}
+	add = ztr_tech_company_ai_weight_great_power
+}

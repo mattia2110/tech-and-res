@@ -14,31 +14,27 @@ research_center_survey = {
 	state_tax_waste_add = 0.05
 }
 
-# Research Center philosophies, scaled by country_research_progress
-ztr_research_center_independent_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
-	country_weekly_innovation_max_add = 4
-	country_tech_spread_mult = -0.005
+# Research agreements, scaled in je_research_center: tech spread per agreement point
+ztr_research_agreement_modifier = {
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_research_agreement_treaties.dds
+	country_tech_spread_mult = 0.01
 }
 
-ztr_research_center_absorption_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
-	country_tech_spread_mult = 0.03
+# Per point of the partners that already own the technology in research (ztr_research_agreements_shared_points)
+ztr_research_agreement_speed_modifier = {
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_research_agreement_treaties.dds
+	country_tech_research_speed_mult = 0.05
 }
 
-### Nuclear Power ###
-
-# Cost of licensing first generation reactor technology from another country
-nuclear_reactor_purchase_cost = {
+# Per pound of the weekly agreement cost (ztr_research_agreements_cost)
+ztr_research_agreement_cost_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_bureaucracy_add = -400
-	country_bureaucracy_mult = -0.05
-	country_tax_income_add = -40000
-	state_tax_waste_add = 0.05
+	country_expenses_add = 1
 }
 
 ### Fusion Reactor ###
 
+# Old saves only: the site step is retired (D20)
 fusion_reactor_site = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	state_infrastructure_mult = 0.05
@@ -51,16 +47,7 @@ fusion_reactor_research = {
 	country_tax_income_add = -500000
 }
 
-# Cost of purchasing fusion technology from another country
-fusion_reactor_purchase_cost = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_bureaucracy_add = -500
-	country_bureaucracy_mult = -0.05
-	country_tax_income_add = -100000
-	state_tax_waste_add = 0.05
-}
-
-# Permanent modifier for the first country to build a fusion reactor
+# Permanent modifier for the first country to build a fusion power plant (ztr_technology.11)
 fusion_energy_pioneer = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	country_prestige_add = 3000
@@ -138,4 +125,17 @@ nuclear_damage_5 = {
 ztr_airport_capacity_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/civil_planes.dds
 	state_building_airport_max_level_add = 1
+}
+
+### Technology licences (D37) ###
+
+# Plants left without a supplier of the know-how: ztr_technology.30 / .31, removed by ztr_strategic_licence_check
+ztr_nuclear_reactor_licence_lapsed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_nuclear_power_plant_throughput_add = -0.2
+}
+
+ztr_fusion_licence_lapsed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_fusion_power_plant_throughput_add = -0.2
 }

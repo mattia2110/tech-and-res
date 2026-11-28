@@ -7,7 +7,7 @@ ztr_technology.1 = {
 	flavor = research_center.1.f
 	placement = scope:research_center_site
 	event_image = {
-		video = "generic_university"
+		video = "ztr_research_center_site"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/innovation.dds"
@@ -44,6 +44,7 @@ ztr_technology.2 = {
 	type = country_event
 	title = research_center.2.t
 	desc = research_center.2.d
+	flavor = research_center.2.f
 	placement = scope:research_center_state
 	event_image = {
 		video = "quantum_physics"
@@ -80,7 +81,7 @@ ztr_technology.10 = {
 	title = fusion_reactor.1.t
 	desc = fusion_reactor.1.d
 	flavor = fusion_reactor.1.f
-	placement = scope:fusion_reactor_site
+	placement = scope:fusion_breakthrough_state
 	event_image = {
 		video = "quantum_physics"
 	}
@@ -88,27 +89,21 @@ ztr_technology.10 = {
 	icon = "gfx/interface/icons/event_icons/innovation.dds"
 	duration = 3
 	trigger = {
-		# triggered by je_fusion_reactor_site
+		# triggered by je_fusion_reactor_research
 	}
 	immediate = {
-		# Always in capital
 		capital = {
-			save_scope_as = fusion_reactor_site
+			save_scope_as = fusion_breakthrough_state
 		}
 		add_technology_researched = nuclear_fusion_reactor
+		set_variable = ztr_fusion_licence
+		# Developed, not bought: may build plants abroad
+		set_variable = ztr_fusion_developer
 	}
 	option = {
 		name = fusion_reactor.1.a
 		default_option = yes
-		scope:fusion_reactor_site = {
-			add_modifier = {
-				name = fusion_reactor_site
-			}
-		}
-		add_journal_entry = {
-			type = je_fusion_reactor_construction
-			target = scope:fusion_reactor_site
-		}
+		custom_tooltip = fusion_reactor.1.a.tt
 		ai_chance = {
 			base = 1
 		}
@@ -137,15 +132,16 @@ ztr_technology.11 = {
 			}
 		}
 	}
+	flavor = fusion_reactor.2.f
 	placement = scope:fusion_reactor_state
 	event_image = {
-		video = "ztr_nuclear_fusion_reactor"
+		video = "ztr_fusion_inauguration"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/nuclear_fusion_reactor.dds"
 	duration = 3
 	trigger = {
-		# triggered by je_fusion_reactor_construction
+		# triggered by ztr_fusion_on_building_built, for the country's first plant
 	}
 	immediate = {
 		save_scope_as = fusion_builder_country
@@ -183,6 +179,7 @@ ztr_technology.11 = {
 			}
 			trigger_event = {
 				id = ztr_technology.13
+				popup = yes
 			}
 		}
 	}
@@ -200,8 +197,9 @@ ztr_technology.13 = {
 	type = country_event
 	title = fusion_reactor_global.t
 	desc = fusion_reactor_global.d
+	flavor = fusion_reactor_global.f
 	event_image = {
-		video = "ztr_nuclear_fusion_reactor"
+		video = "ztr_fusion_world_news"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/nuclear_fusion_reactor.dds"
@@ -232,128 +230,6 @@ ztr_technology.13 = {
 	}
 }
 
-# Fusion Reactor - Purchase request from another country
-ztr_technology.14 = {
-	type = country_event
-	title = fusion_reactor_purchase.1.t
-	desc = fusion_reactor_purchase.1.d
-	event_image = {
-		video = "quantum_physics"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/nuclear_fusion_reactor.dds"
-	
-	option = {
-		name = fusion_reactor_purchase.1.a
-		default_option = yes
-		# Accept request
-		scope:fusion_technology_requester = {
-			trigger_event = {
-				id = ztr_technology.15
-				popup = yes
-			}
-		}
-		ai_chance = {
-			base = 100
-			modifier = {
-				trigger = {
-					scope:fusion_technology_requester = { relations:root >= relations_threshold:amicable }
-				}
-				add = 100
-			}
-			# Command Hegemony see this as a threat
-			modifier = {
-				trigger = {
-					has_strategy = ai_strategy_superpower_command_hegemony
-				}
-				add = -100
-			}
-			# Requester Great Powers are less likely to receive accepted requests if they are not friendly
-			modifier = {
-				trigger = {
-					scope:fusion_technology_requester = {
-						country_rank = rank_value:great_power
-					}
-					scope:fusion_technology_requester = { relations:root < relations_threshold:friendly }
-				}
-				add = -50
-			}
-		}
-	}
-
-	option = {
-		name = fusion_reactor_purchase.1.b
-		# Reject request
-		scope:fusion_technology_requester = {
-			trigger_event = {
-				id = ztr_technology.16
-				popup = yes
-			}
-		}
-		ai_chance = {
-			base = 100
-		}
-	}
-}
-
-# Fusion Reactor - Purchase request accepted
-ztr_technology.15 = {
-	type = country_event
-	title = fusion_reactor_purchase.2.t
-	desc = fusion_reactor_purchase.2.d
-	event_image = {
-		video = "ztr_nuclear_fusion_reactor"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/nuclear_fusion_reactor.dds"
-	duration = 3
-	immediate = {
-		# Massive cost representing technology licensing and infrastructure import
-		add_modifier = {
-			name = fusion_reactor_purchase_cost
-			months = 60
-		}
-		# We add 30 million pounds to the seller
-		scope:fusion_technology_seller = {
-			add_treasury = 30000000
-		}
-		# Apply site modifier directly to capital (proven technology, no survey needed)
-		capital = {
-			add_modifier = {
-				name = fusion_reactor_site
-			}
-			save_scope_as = fusion_purchase_site
-		}
-		add_technology_researched = nuclear_fusion_reactor
-		# Start construction JE directly
-		add_journal_entry = {
-			type = je_fusion_reactor_construction
-			target = scope:fusion_purchase_site
-		}
-	}
-	option = {
-		name = fusion_reactor_purchase.2.a
-		default_option = yes
-	}
-}
-
-# Fusion Reactor - Purchase request rejected
-ztr_technology.16 = {
-	type = country_event
-	title = fusion_reactor_purchase.3.t
-	desc = fusion_reactor_purchase.3.d
-	event_image = {
-		video = "quantum_physics"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/nuclear_fusion_reactor.dds"
-	duration = 3
-	option = {
-		name = fusion_reactor_purchase.3.a
-		default_option = yes
-	}
-}
-
 # Nuclear Power - First generation reactor achieved
 ztr_technology.20 = {
 	type = country_event
@@ -362,7 +238,7 @@ ztr_technology.20 = {
 	flavor = nuclear_power_program.1.f
 	placement = ROOT
 	event_image = {
-		video = "quantum_physics"
+		video = "ztr_nuclear_reactor"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/nuclear_reactor_je.dds"
@@ -372,196 +248,88 @@ ztr_technology.20 = {
 	}
 	immediate = {
 		add_technology_researched = nuclear_reactor
-		# Civil nuclear power comes with civilian uranium usage, unless military usage is already enacted
-		if = {
-			limit = {
-				NOT = { has_law = law_type:law_uranium_full_usage }
-				NOT = { has_law = law_type:law_uranium_civil_usage }
-			}
-			activate_law = law_type:law_uranium_civil_usage
-		}
+		set_variable = ztr_nuclear_reactor_licence
+		# Developed, not bought: may build plants abroad
+		set_variable = ztr_nuclear_reactor_developer
+		# Not a seller for 5 years
+		set_variable = { name = ztr_nuclear_reactor_recent years = 5 }
+
 	}
 	option = {
 		name = nuclear_power_program.1.a
 		default_option = yes
+		custom_tooltip = nuclear_power_program.1.a.tt
 		ai_chance = {
 			base = 1
 		}
 	}
 }
 
-# Nuclear Power - Licensing request from another country
-ztr_technology.21 = {
-	type = country_event
-	title = nuclear_reactor_purchase.1.t
-	desc = nuclear_reactor_purchase.1.d
-	event_image = {
-		video = "quantum_physics"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/nuclear_reactor_je.dds"
-
-	option = {
-		name = nuclear_reactor_purchase.1.a
-		default_option = yes
-		# Accept request
-		scope:nuclear_technology_requester = {
-			trigger_event = {
-				id = ztr_technology.22
-				popup = yes
-			}
-		}
-		ai_chance = {
-			base = 100
-			modifier = {
-				trigger = {
-					scope:nuclear_technology_requester = { relations:root >= relations_threshold:amicable }
-				}
-				add = 100
-			}
-			# Command Hegemony see this as a threat
-			modifier = {
-				trigger = {
-					has_strategy = ai_strategy_superpower_command_hegemony
-				}
-				add = -100
-			}
-			# A requester already chasing warheads is a proliferation risk
-			modifier = {
-				trigger = {
-					scope:nuclear_technology_requester = {
-						has_variable = nuclear_program_started
-					}
-				}
-				add = -150
-			}
-		}
-	}
-
-	option = {
-		name = nuclear_reactor_purchase.1.b
-		# Reject request
-		scope:nuclear_technology_requester = {
-			trigger_event = {
-				id = ztr_technology.23
-				popup = yes
-			}
-		}
-		ai_chance = {
-			base = 100
-		}
-	}
-}
-
-# Nuclear Power - Licensing request accepted
-ztr_technology.22 = {
-	type = country_event
-	title = nuclear_reactor_purchase.2.t
-	desc = nuclear_reactor_purchase.2.d
-	event_image = {
-		video = "quantum_physics"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/nuclear_reactor_je.dds"
-	duration = 3
-	immediate = {
-		# Licensing fee and the imported engineering that comes with it
-		add_modifier = {
-			name = nuclear_reactor_purchase_cost
-			months = 60
-		}
-		scope:nuclear_technology_seller = {
-			add_treasury = 10000000
-		}
-		add_technology_researched = nuclear_reactor
-		# Civil nuclear power comes with civilian uranium usage, unless military usage is already enacted
-		if = {
-			limit = {
-				NOT = { has_law = law_type:law_uranium_full_usage }
-				NOT = { has_law = law_type:law_uranium_civil_usage }
-			}
-			activate_law = law_type:law_uranium_civil_usage
-		}
-	}
-	option = {
-		name = nuclear_reactor_purchase.2.a
-		default_option = yes
-	}
-}
-
-# Nuclear Power - Licensing request rejected
-ztr_technology.23 = {
-	type = country_event
-	title = nuclear_reactor_purchase.3.t
-	desc = nuclear_reactor_purchase.3.d
-	event_image = {
-		video = "quantum_physics"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/nuclear_reactor_je.dds"
-	duration = 3
-	option = {
-		name = nuclear_reactor_purchase.3.a
-		default_option = yes
-	}
-}
-
-# Research Center philosophy change, from ztr_rc_change_philosophy_button
-ztr_technology.24 = {
+# Patents introduction, some months after the Research Center opens (je_research_center immediate)
+ztr_technology.25 = {
 	type = country_event
 	placement = ROOT
-	title = ztr_technology.24.t
-	desc = ztr_technology.24.d
-	flavor = ztr_technology.24.f
+	title = ztr_technology.25.t
+	desc = ztr_technology.25.d
+	flavor = ztr_technology.25.f
 	event_image = {
-		video = "generic_university"
+		video = "ip4_university_lecture"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/innovation.dds"
 	duration = 3
 	trigger = {
-		# triggered by ztr_rc_change_philosophy_button
+		has_research_center = yes
 	}
 	option = {
-		name = ztr_technology.24.a
-		trigger = {
-			ztr_rc_has_independent_philosophy = no
-		}
-		custom_tooltip = ztr_rc_adopt_independent_research_tt
-		hidden_effect = {
-			ztr_rc_change_philosophy = { PHILOSOPHY = independent }
-		}
-		ai_chance = {
-			base = 0
-			modifier = {
-				trigger = { country_has_academic_base_level_4 = yes }
-				add = 100
-			}
-		}
-	}
-	option = {
-		name = ztr_technology.24.b
-		trigger = {
-			ztr_rc_has_absorption_philosophy = no
-		}
-		custom_tooltip = ztr_rc_adopt_technology_absorption_tt
-		hidden_effect = {
-			ztr_rc_change_philosophy = { PHILOSOPHY = absorption }
-		}
-		ai_chance = {
-			base = 0
-			modifier = {
-				trigger = { country_has_academic_base_level_4 = no }
-				add = 100
-			}
-		}
-	}
-	# Keep the current philosophy, no cooldown
-	option = {
-		name = ztr_technology.24.c
+		name = ztr_technology.25.a
 		default_option = yes
-		ai_chance = {
-			base = 1
+		custom_tooltip = ztr_technology.25.a.tt
+	}
+}
+
+# Nuclear reactor licence lapsed: fired by ztr_strategic_licence_check on a country with plants and no supplier left
+ztr_technology.30 = {
+	type = country_event
+	placement = ROOT
+	title = ztr_technology.30.t
+	desc = ztr_technology.30.d
+	flavor = ztr_technology.30.f
+	event_image = {
+		video = "ztr_nuclear_reactor"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nuclear_reactor_je.dds"
+	duration = 3
+	option = {
+		name = ztr_technology.30.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_nuclear_reactor_licence_lapsed
 		}
+		custom_tooltip = ztr_technology.30.a.tt
+	}
+}
+
+# Fusion reactor licence lapsed: fired by ztr_strategic_licence_check on a country with plants and no supplier left
+ztr_technology.31 = {
+	type = country_event
+	placement = ROOT
+	title = ztr_technology.31.t
+	desc = ztr_technology.31.d
+	flavor = ztr_technology.31.f
+	event_image = {
+		video = "ztr_nuclear_fusion_reactor"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nuclear_fusion_reactor.dds"
+	duration = 3
+	option = {
+		name = ztr_technology.31.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_fusion_licence_lapsed
+		}
+		custom_tooltip = ztr_technology.31.a.tt
 	}
 }

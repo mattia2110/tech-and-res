@@ -21,3 +21,39 @@ ztr_can_afford_institution = {
 		multiply = 0.30
 	}
 }
+
+# Country owns a tech, software, data or AI company
+ztr_has_tech_company = {
+	OR = {
+		has_company = company_type:company_apple
+		has_company = company_type:company_samsung
+		has_company = company_type:company_olivetti
+		has_company = company_type:company_intel
+		has_company = company_type:company_asml
+		has_company = company_type:company_tsmc
+		has_company = company_type:company_foxconn
+		has_company = company_type:company_microsoft
+		has_company = company_type:company_sap
+		has_company = company_type:company_huawei
+		has_company = company_type:company_tokyo_tsushin_kogyo_sony
+		has_company = company_type:company_nvidia
+		has_company = company_type:company_alphabet
+		has_company = company_type:company_mistral_ai
+		has_company = company_type:company_baidu
+		has_company = company_type:company_cohere
+		has_company = company_type:company_xiaomi
+	}
+}
+
+# Capital in North America (USA, Canada) or East Asia (China, Japan, Korea, Taiwan)
+ztr_is_north_america_or_east_asia = {
+	capital ?= {
+		OR = {
+			is_in_geographic_region = geographic_region_east_asia
+			region = sr:region_canada
+			region = sr:region_atlantic_coast
+			region = sr:region_pacific_coast
+			region = sr:region_great_plains
+		}
+	}
+}

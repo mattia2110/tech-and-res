@@ -8,12 +8,18 @@ ztr_development_initialize = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_journal_entry = je_development } }
+		limit = {
+			NOT = { has_journal_entry = je_development }
+			NOT = { has_inactive_journal_entry = je_development }	# adding it again logs a duplicate
+		}
 		add_journal_entry = { type = je_development }
 	}
 	# Countries released without the other national entries
 	if = {
-		limit = { NOT = { has_journal_entry = je_liberty_index } }
+		limit = {
+			NOT = { has_journal_entry = je_liberty_index }
+			NOT = { has_inactive_journal_entry = je_liberty_index }	# adding it again logs a duplicate
+		}
 		add_journal_entry = { type = je_liberty_index }
 	}
 	ztr_demography_initialize = yes

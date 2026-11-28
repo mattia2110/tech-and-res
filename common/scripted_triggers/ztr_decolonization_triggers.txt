@@ -158,6 +158,18 @@ ztr_state_eligible_for_subject_homeland_cession = {
 		limit = { scope:subject_scope ?= c:ZSR }
 		ztr_state_contains_suriname_provinces = yes
 	}
+	trigger_if = {
+		limit = { scope:subject_scope ?= c:HAI }
+		state_region = s:STATE_HAITI
+	}
+	trigger_if = {
+		limit = { scope:subject_scope ?= c:DOM }
+		state_region = s:STATE_SANTO_DOMINGO
+	}
+	trigger_if = {
+		limit = { scope:subject_scope ?= c:ZPG }
+		ztr_state_is_papua_new_guinea = yes
+	}
 }
 
 # Fast membership check against the yearly-cached colonial states list built by je_decolonization.
@@ -2264,4 +2276,49 @@ ztr_can_decolonize_suriname = {
 		NOT = { is_homeland_of_country_cultures = root }
 	}
 	NOT = { has_variable = ztr_suriname_decolonization_cd }
+}
+
+ztr_can_decolonize_haiti = {
+	ztr_decolonization_age_active = yes
+	ztr_decolonization_is_phase_2 = yes
+	cu:afro_antillean = { culture_wants_to_be_decolonized = yes }
+	NOT = { is_subject = yes }
+	any_scope_state = {
+		state_region = s:STATE_HAITI
+		NOT = { is_homeland_of_country_cultures = root }
+	}
+	NOT = { has_variable = ztr_haiti_decolonization_cd }
+}
+
+ztr_can_decolonize_dominican_republic = {
+	ztr_decolonization_age_active = yes
+	ztr_decolonization_is_phase_2 = yes
+	cu:caribeno = { culture_wants_to_be_decolonized = yes }
+	NOT = { is_subject = yes }
+	any_scope_state = {
+		state_region = s:STATE_SANTO_DOMINGO
+		NOT = { is_homeland_of_country_cultures = root }
+	}
+	NOT = { has_variable = ztr_dominican_republic_decolonization_cd }
+}
+
+# Papua New Guinea: the whole island of New Guinea and Bougainville.
+ztr_state_is_papua_new_guinea = {
+	OR = {
+		state_region = s:STATE_WESTERN_NEW_GUINEA
+		state_region = s:STATE_EASTERN_NEW_GUINEA
+		state_region = s:STATE_BOUGAINVILLE
+	}
+}
+
+ztr_can_decolonize_papua_new_guinea = {
+	ztr_decolonization_age_active = yes
+	ztr_decolonization_is_phase_2 = yes
+	cu:melanesian = { culture_wants_to_be_decolonized = yes }
+	NOT = { is_subject = yes }
+	any_scope_state = {
+		ztr_state_is_papua_new_guinea = yes
+		NOT = { is_homeland_of_country_cultures = root }
+	}
+	NOT = { has_variable = ztr_papua_new_guinea_decolonization_cd }
 }

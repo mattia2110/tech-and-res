@@ -1,0 +1,633 @@
+﻿# Licences of strategic technologies (ztr_modern_research D37): the developer (source) supplies the know-how and the
+# licensee (target) can build the plants while an article is in force. One article per technology; the price is
+# whatever the rest of the treaty holds (money transfer, obligation).
+
+ztr_licence_nuclear_reactor = {
+	kind = directed
+	cost = 100
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 50
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_licence_nuclear_reactor.dds"
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+	}
+
+	show_in_lens = {
+		has_research_center = yes
+	}
+
+	maintenance_paid_by = target_country
+	usage_limit = once_per_treaty
+
+	unlocked_by_technologies = {
+		national_power_grid
+	}
+
+	visible = {
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_licence_nuclear_reactor_developer_tt
+				scope:source_country = { has_variable = ztr_nuclear_reactor_developer }
+			}
+		}
+	}
+
+	# A licensee that completes its own programme needs no licence
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_licence_nuclear_reactor_not_developer_tt
+				scope:target_country = {
+					NOT = { has_variable = ztr_nuclear_reactor_developer }
+				}
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_licence_research_center_tt
+				scope:target_country = { has_research_center = yes }
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = DIPLO_ACTION_RELATIONS_POOR_OR_LESS_NOT
+				scope:source_country = {
+					"relations(scope:target_country)" > relations_threshold:poor
+				}
+			}
+		}
+		show_about_to_break_warning = {
+			scope:source_country = {
+				"relations(scope:target_country)" <= -17
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = DIPLOMATIC_PACT_REQUIREMENT_AT_PEACE
+				scope:source_country = {
+					NOT = { has_war_with = scope:target_country }
+				}
+			}
+		}
+	}
+
+	can_ratify = {
+		# The blueprint first: a licence supplies the industrial process, not the design
+		scope:target_country = {
+			has_technology_researched = nuclear_reactor
+		}
+		scope:source_country = {
+			custom_tooltip = {
+				text = DIPLO_ACTION_RELATIONS_CORDIAL_OR_GREATER
+				"relations(scope:target_country)" >= relations_threshold:cordial
+			}
+		}
+		custom_tooltip = {
+			text = ztr_licence_nuclear_reactor_recent_tt
+			scope:source_country = {
+				NOT = { has_variable = ztr_nuclear_reactor_recent }
+			}
+		}
+		scope:target_country = {
+			country_has_academic_low_cap = yes
+			NOT = { has_law_or_variant = law_type:law_uranium_ban }
+		}
+		# Between two AI countries: a licensee large enough, with fewer than two suppliers, that cannot build the technology
+		# itself. The request chance alone does not stop the AI (save of 2005)
+		trigger_if = {
+			limit = {
+				scope:source_country = { is_player = no }
+				scope:target_country = { is_player = no }
+			}
+			scope:target_country = {
+				gdp >= ztr_strategic_licence_ai_gdp_threshold
+				ztr_programme_top5_reactor = no
+				OR = {
+					NOT = {
+						ztr_strategic_licence_has_two_suppliers = { ARTICLE = ztr_licence_nuclear_reactor }
+					}
+					# A renegotiation keeps a licence already signed, it never adds a third supplier
+					scope:treaty ?= {
+						is_renegotiation = yes
+						amended_treaty ?= {
+							any_scope_article = {
+								has_type = ztr_licence_nuclear_reactor
+								source_country = scope:source_country
+							}
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = ztr_licence_already_signed_tt
+			scope:source_country = {
+				NOT = {
+					any_scope_treaty = {
+						binds = scope:target_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = { is_renegotiation = no }
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = ztr_licence_nuclear_reactor
+							source_country = scope:source_country
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		hidden_effect = {
+			scope:article_options.target_country = {
+				ztr_strategic_licence_granted = { LICENCE = ztr_nuclear_reactor_licence MODIFIER = ztr_nuclear_reactor_licence_lapsed }
+				ztr_strategic_licence_name_suppliers = { LICENCE = ztr_nuclear_reactor_licence ARTICLE = ztr_licence_nuclear_reactor }
+			}
+		}
+	}
+
+	# The licensee keeps the plants; ztr_strategic_licence_check finds within a month whether a supplier is left.
+	# No relations malus when the licensee completed its own programme: the article ends by itself
+	on_withdrawal = {
+		scope:withdrawing_country = {
+			if = {
+				limit = {
+					NOT = { scope:article.target_country ?= { has_variable = ztr_nuclear_reactor_developer } }
+				}
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = -20
+				}
+			}
+			ztr_strategic_licence_forget_suppliers = { LICENCE = ztr_nuclear_reactor_licence }
+		}
+		scope:non_withdrawing_country = {
+			ztr_strategic_licence_forget_suppliers = { LICENCE = ztr_nuclear_reactor_licence }
+		}
+	}
+
+	# Within the binding period: -5 relations per remaining year, as for vanilla pacts
+	on_break = {
+		scope:withdrawing_country = {
+			if = {
+				limit = {
+					NOT = { scope:article.target_country ?= { has_variable = ztr_nuclear_reactor_developer } }
+				}
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = {
+						add = -5
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = -5
+						min = -25
+					}
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = {
+			economy
+		}
+
+		# The AI asks for a licence, never offers one
+		article_ai_usage = {
+			request
+		}
+
+		evaluation_chance = {
+			value = ztr_licence_nuclear_reactor_ai_request
+		}
+
+		proposal_weight = {
+			value = ztr_licence_proposal_weight
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# The licensor: gives away an advantage, the price is in the rest of the treaty
+			if = {
+				limit = {
+					scope:source_country ?= this
+				}
+				scope:source_country = {
+					save_temporary_scope_as = target
+				}
+				scope:target_country = {
+					save_temporary_scope_as = actor
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = ztr_licence_nuclear_reactor_score_base
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = "relations(scope:target_country)"
+					multiply = ztr_licence_score_relations_factor
+				}
+				if = {
+					limit = {
+						ztr_research_is_rival_of = { COUNTRY = scope:target_country }
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_RIVALRY"
+						value = -1000
+					}
+				}
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						has_strategy = ai_strategy_superpower_command_hegemony
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_TECHNOLOGY_MONOPOLY"
+						value = ztr_licence_score_hegemony
+					}
+				}
+				# A licensee already chasing warheads
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						scope:target_country = { has_variable = nuclear_program_started }
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_PROLIFERATION_RISK"
+						value = ztr_licence_score_proliferation
+					}
+				}
+			}
+			# The licensee: wants it unless it can build the technology itself
+			else = {
+				scope:source_country = {
+					save_temporary_scope_as = actor
+				}
+				scope:target_country = {
+					save_temporary_scope_as = target
+				}
+				add = {
+					desc = "ZTR_ACCEPTANCE_LICENCE_WANTED"
+					value = ztr_licence_score_wanted
+				}
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						ztr_strategic_licence_has_two_suppliers = { ARTICLE = ztr_licence_nuclear_reactor }
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_ENOUGH_SUPPLIERS"
+						value = ztr_licence_score_enough_suppliers
+					}
+				}
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						ztr_programme_top5_reactor = yes
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_OWN_PROGRAMME"
+						value = ztr_licence_score_own_programme
+					}
+				}
+			}
+		}
+	}
+}
+
+ztr_licence_fusion_reactor = {
+	kind = directed
+	cost = 100
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 50
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/ztr_licence_fusion_reactor.dds"
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+	}
+
+	show_in_lens = {
+		has_research_center = yes
+	}
+
+	maintenance_paid_by = target_country
+	usage_limit = once_per_treaty
+
+	unlocked_by_technologies = {
+		third_nuclear_reactor
+	}
+
+	visible = {
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_licence_fusion_reactor_developer_tt
+				scope:source_country = { has_variable = ztr_fusion_developer }
+			}
+		}
+	}
+
+	# A licensee that completes its own programme needs no licence
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_licence_fusion_reactor_not_developer_tt
+				scope:target_country = {
+					NOT = { has_variable = ztr_fusion_developer }
+				}
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_licence_research_center_tt
+				scope:target_country = { has_research_center = yes }
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = DIPLO_ACTION_RELATIONS_POOR_OR_LESS_NOT
+				scope:source_country = {
+					"relations(scope:target_country)" > relations_threshold:poor
+				}
+			}
+		}
+		show_about_to_break_warning = {
+			scope:source_country = {
+				"relations(scope:target_country)" <= -17
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = DIPLOMATIC_PACT_REQUIREMENT_AT_PEACE
+				scope:source_country = {
+					NOT = { has_war_with = scope:target_country }
+				}
+			}
+		}
+	}
+
+	can_ratify = {
+		# The blueprint first: a licence supplies the industrial process, not the design
+		scope:target_country = {
+			has_technology_researched = nuclear_fusion_reactor
+		}
+		scope:source_country = {
+			custom_tooltip = {
+				text = DIPLO_ACTION_RELATIONS_CORDIAL_OR_GREATER
+				"relations(scope:target_country)" >= relations_threshold:cordial
+			}
+		}
+		scope:target_country = {
+			country_has_academic_medium_cap = yes
+		}
+		# Between two AI countries: a licensee large enough, with fewer than two suppliers, that cannot build the technology
+		# itself. The request chance alone does not stop the AI (save of 2005)
+		trigger_if = {
+			limit = {
+				scope:source_country = { is_player = no }
+				scope:target_country = { is_player = no }
+			}
+			scope:target_country = {
+				gdp >= ztr_strategic_licence_ai_gdp_threshold
+				ztr_programme_top5_fusion = no
+				OR = {
+					NOT = {
+						ztr_strategic_licence_has_two_suppliers = { ARTICLE = ztr_licence_fusion_reactor }
+					}
+					# A renegotiation keeps a licence already signed, it never adds a third supplier
+					scope:treaty ?= {
+						is_renegotiation = yes
+						amended_treaty ?= {
+							any_scope_article = {
+								has_type = ztr_licence_fusion_reactor
+								source_country = scope:source_country
+							}
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = ztr_licence_already_signed_tt
+			scope:source_country = {
+				NOT = {
+					any_scope_treaty = {
+						binds = scope:target_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = { is_renegotiation = no }
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = ztr_licence_fusion_reactor
+							source_country = scope:source_country
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		hidden_effect = {
+			scope:article_options.target_country = {
+				ztr_strategic_licence_granted = { LICENCE = ztr_fusion_licence MODIFIER = ztr_fusion_licence_lapsed }
+				ztr_strategic_licence_name_suppliers = { LICENCE = ztr_fusion_licence ARTICLE = ztr_licence_fusion_reactor }
+			}
+		}
+	}
+
+	# The licensee keeps the plants; ztr_strategic_licence_check finds within a month whether a supplier is left.
+	# No relations malus when the licensee completed its own programme: the article ends by itself
+	on_withdrawal = {
+		scope:withdrawing_country = {
+			if = {
+				limit = {
+					NOT = { scope:article.target_country ?= { has_variable = ztr_fusion_developer } }
+				}
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = -20
+				}
+			}
+			ztr_strategic_licence_forget_suppliers = { LICENCE = ztr_fusion_licence }
+		}
+		scope:non_withdrawing_country = {
+			ztr_strategic_licence_forget_suppliers = { LICENCE = ztr_fusion_licence }
+		}
+	}
+
+	# Within the binding period: -5 relations per remaining year, as for vanilla pacts
+	on_break = {
+		scope:withdrawing_country = {
+			if = {
+				limit = {
+					NOT = { scope:article.target_country ?= { has_variable = ztr_fusion_developer } }
+				}
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = {
+						add = -5
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = -5
+						min = -25
+					}
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = {
+			economy
+		}
+
+		# The AI asks for a licence, never offers one
+		article_ai_usage = {
+			request
+		}
+
+		evaluation_chance = {
+			value = ztr_licence_fusion_reactor_ai_request
+		}
+
+		proposal_weight = {
+			value = ztr_licence_proposal_weight
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# The licensor: gives away an advantage, the price is in the rest of the treaty
+			if = {
+				limit = {
+					scope:source_country ?= this
+				}
+				scope:source_country = {
+					save_temporary_scope_as = target
+				}
+				scope:target_country = {
+					save_temporary_scope_as = actor
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = ztr_licence_fusion_reactor_score_base
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = "relations(scope:target_country)"
+					multiply = ztr_licence_score_relations_factor
+				}
+				if = {
+					limit = {
+						ztr_research_is_rival_of = { COUNTRY = scope:target_country }
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_RIVALRY"
+						value = -1000
+					}
+				}
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						has_strategy = ai_strategy_superpower_command_hegemony
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_TECHNOLOGY_MONOPOLY"
+						value = ztr_licence_score_hegemony
+					}
+				}
+			}
+			# The licensee: wants it unless it can build the technology itself
+			else = {
+				scope:source_country = {
+					save_temporary_scope_as = actor
+				}
+				scope:target_country = {
+					save_temporary_scope_as = target
+				}
+				add = {
+					desc = "ZTR_ACCEPTANCE_LICENCE_WANTED"
+					value = ztr_licence_score_wanted
+				}
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						ztr_strategic_licence_has_two_suppliers = { ARTICLE = ztr_licence_fusion_reactor }
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_ENOUGH_SUPPLIERS"
+						value = ztr_licence_score_enough_suppliers
+					}
+				}
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						ztr_programme_top5_fusion = yes
+					}
+					add = {
+						desc = "ZTR_ACCEPTANCE_OWN_PROGRAMME"
+						value = ztr_licence_score_own_programme
+					}
+				}
+			}
+		}
+	}
+}

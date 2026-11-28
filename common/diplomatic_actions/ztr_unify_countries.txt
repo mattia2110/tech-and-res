@@ -140,6 +140,29 @@ ztr_unify_countries = {
 				}
 			}
 
+			# Ideological pole: reactionaries cling to sovereignty (more so at the core), socials join other socials
+			if = {
+				limit = { ztr_unify_is_traditionalist = yes }
+				add = {
+					desc = "ZTR_UNIFY_ACCEPT_REACTIONARY_TARGET"
+					value = -25
+					if = {
+						limit = { var:liberty_index_var < 30 }
+						value = -35
+					}
+				}
+			}
+			if = {
+				limit = {
+					ztrpol_is_social_pole = yes
+					scope:actor = { ztrpol_is_social_pole = yes }
+				}
+				add = {
+					desc = "ZTR_UNIFY_ACCEPT_SOCIAL_TARGET"
+					value = 10
+				}
+			}
+
 			# Relations bands (root here is scope:target_country).
 			# Bands are mutually exclusive through NOT chains so no double counting.
 			add = {

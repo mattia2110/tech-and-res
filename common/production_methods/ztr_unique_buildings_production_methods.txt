@@ -12,17 +12,16 @@ pm_prewar_base = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_wood_add = 200
-			goods_output_water_add = 200
-			goods_output_iron_add = 200
-			goods_output_coal_add = 200
-			goods_output_sulfur_add = 200
-			goods_output_bauxite_add = 200
-			goods_output_lead_add = 200
-			goods_output_copper_add = 200
-			goods_output_commonores_add = 200
-
-			goods_output_oil_add = 200
+			goods_output_wood_add = 100
+			goods_output_water_add = 100
+			goods_output_iron_add = 100
+			goods_output_coal_add = 100
+			goods_output_sulfur_add = 100
+			goods_output_bauxite_add = 100
+			goods_output_lead_add = 100
+			goods_output_copper_add = 100
+			goods_output_commonores_add = 100
+			goods_output_oil_add = 100
 		}
 		level_scaled = {
 			building_employment_machinists_add = 10000
@@ -44,23 +43,23 @@ pm_postwar_base = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_wood_add = 300
-			goods_output_water_add = 300
-			goods_output_iron_add = 300
-			goods_output_coal_add = 300
-			goods_output_sulfur_add = 300
-			goods_output_bauxite_add = 300
-			goods_output_lead_add = 300
-			goods_output_copper_add = 300
-			goods_output_commonores_add = 300
-			goods_output_advancedores_add = 300
+			goods_output_wood_add = 150
+			goods_output_water_add = 150
+			goods_output_iron_add = 150
+			goods_output_coal_add = 150
+			goods_output_sulfur_add = 150
+			goods_output_bauxite_add = 150
+			goods_output_lead_add = 150
+			goods_output_copper_add = 150
+			goods_output_commonores_add = 150
+			goods_output_advancedores_add = 150
 
-			goods_output_tools_add = 300
-			goods_output_paper_add = 300
-			goods_output_light_fuel_add = 300
+			goods_output_tools_add = 150
+			goods_output_paper_add = 150
+			goods_output_light_fuel_add = 150
 
-			goods_output_oil_add = 300
-			goods_output_gas_add = 300
+			goods_output_oil_add = 150
+			goods_output_gas_add = 150
 		}
 		level_scaled = {
 			building_employment_machinists_add = 10000
@@ -82,24 +81,24 @@ pm_advanced_base = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_output_wood_add = 400
-			goods_output_water_add = 400
-			goods_output_iron_add = 400
-			goods_output_coal_add = 400
-			goods_output_sulfur_add = 400
-			goods_output_bauxite_add = 400
-			goods_output_lead_add = 400
-			goods_output_copper_add = 400
-			goods_output_commonores_add = 400
-			goods_output_advancedores_add = 400
-			goods_output_rare_earths_add = 400
+			goods_output_wood_add = 200
+			goods_output_water_add = 200
+			goods_output_iron_add = 200
+			goods_output_coal_add = 200
+			goods_output_sulfur_add = 200
+			goods_output_bauxite_add = 200
+			goods_output_lead_add = 200
+			goods_output_copper_add = 200
+			goods_output_commonores_add = 200
+			goods_output_advancedores_add = 200
+			goods_output_rare_earths_add = 200
 
-			goods_output_tools_add = 400
-			goods_output_paper_add = 400
-			goods_output_light_fuel_add = 400
+			goods_output_tools_add = 200
+			goods_output_paper_add = 200
+			goods_output_light_fuel_add = 200
 
-			goods_output_oil_add = 400
-			goods_output_gas_add = 400
+			goods_output_oil_add = 200
+			goods_output_gas_add = 200
 		}
 		level_scaled = {
 			building_employment_machinists_add = 10000
@@ -114,12 +113,6 @@ pm_research_center_basic = {
 
 	unlocking_technologies = {
 		verrier_modern_physics_tech
-	}
-
-	country_modifiers = {
-		workforce_scaled = {
-			country_weekly_innovation_add = 10
-		}
 	}
 
 	building_modifiers = {
@@ -145,8 +138,10 @@ pm_research_center_medium = {
 	}
 
 	country_modifiers = {
-		workforce_scaled = { 
-			country_weekly_innovation_add = 25
+		# Patents of every sector, flat: the Research Center has one level (ztr_modern_research)
+		unscaled = {
+			country_ztr_patents_mult = 0.1
+			country_ztr_research_agreements_mult = 0.1
 		}
 	}
 
@@ -174,8 +169,10 @@ pm_research_center_advanced = {
 	}
 
 	country_modifiers = {
-		workforce_scaled = { 
-			country_weekly_innovation_add = 50
+		# Patents of every sector, flat: the Research Center has one level (ztr_modern_research)
+		unscaled = {
+			country_ztr_patents_mult = 0.2
+			country_ztr_research_agreements_mult = 0.2
 		}
 	}
 
@@ -192,74 +189,6 @@ pm_research_center_advanced = {
 		level_scaled = {
 			building_employment_academics_add = 25000
 			building_employment_clerks_add = 10000
-		}
-	}
-}
-
-pm_research_center_education = {
-	texture = "gfx/interface/icons/production_method_icons/research_education.dds"
-
-	unlocking_technologies = {
-		verrier_modern_physics_tech
-	}
-
-	country_modifiers = {
-		workforce_scaled = {
-			state_pop_qualifications_mult = 0.1
-			country_society_tech_research_speed_mult = 0.15
-		}
-		unscaled = {
-			interest_group_ig_intelligentsia_approval_add = 2
-		}
-	}
-}
-
-pm_research_military_modernization = {
-	texture = "gfx/interface/icons/production_method_icons/pm_research_military_modernization.dds"
-
-	unlocking_technologies = {
-		verrier_modern_physics_tech
-	}
-
-	country_modifiers = {
-		workforce_scaled = { 
-			unit_offense_mult = 0.1
-			unit_defense_mult = 0.1
-			country_military_tech_research_speed_mult = 0.15
-		}
-		unscaled = {
-			interest_group_ig_armed_forces_approval_add = 2
-		}
-	}
-}
-
-pm_research_center_tech_spread = {
-	texture = "gfx/interface/icons/production_method_icons/pm_global_outsourcing_hub_purple.dds"
-
-	unlocking_technologies = {
-		verrier_modern_physics_tech
-	}
-
-	country_modifiers = {
-		workforce_scaled = {
-			country_tech_spread_mult = 0.05
-		}
-		unscaled = {
-			interest_group_ig_industrialists_approval_add = 2
-		}
-	}
-}
-
-pm_research_center_future_studies = {
-	texture = "gfx/interface/icons/production_method_icons/pm_research_center_future_studies.dds"
-
-	unlocking_technologies = {
-		funded_research_projects
-	}
-
-	country_modifiers = {
-		workforce_scaled = {
-			country_weekly_innovation_max_add = 40
 		}
 	}
 }

@@ -126,33 +126,8 @@ building_renewable_energy_power_plant = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
-#Nuclear Power Plant
-# building_nuclear_power_plant = {
-# 	building_group = bg_power
-# 	icon = "gfx/interface/icons/building_icons/building_nuclear_power_plant.dds"
-# 	levels_per_mesh = 5
-# 	city_type = city
-# 	unlocking_technologies = {
-# 		nuclear_reactor
-# 	}
-# 	production_method_groups = {
-# 		pmg_nuclear_reactor
-# 		pmg_automation_building_nuclear_power_plant
-# 	}
-# 	ownership_type = self
-# 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
-# 	required_construction = construction_cost_monument
-# 	possible = {
-# 		owner = {
-# 			NOT = { has_law_or_variant = law_type:law_industry_banned } 
-# 		}
-# 	}	
-# 	can_build_private = {
-# 		always = no
-# 	}
-# 	ai_value = 1200
-# }
 #Geothermal Power Plant
+
 building_geothermal_power_plant = {
 	building_group = bg_power
 	icon = "gfx/interface/icons/building_icons/building_geothermal_power_plant.dds"
@@ -199,10 +174,15 @@ building_fusion_power_plant = {
 		pmg_fusion_reactor
 		pmg_fusion_plasma_monitoring
 	}
+	# One level in the capital and in every economically heavy state (ztr_modern_research D20, D32)
 	can_build_government = {
-		custom_tooltip = {
-			text = fusion_reactor_can_construct_tt
-			has_modifier = fusion_reactor_site
+		ztr_investor_is_developer = { VAR = ztr_fusion_developer LICENCE = ztr_fusion_licence TT = ztr_fusion_investor_developer_tt }
+		OR = {
+			is_capital = yes
+			custom_tooltip = {
+				text = ztr_fusion_state_gdp_tt
+				gdp >= ztr_fusion_state_gdp_threshold
+			}
 		}
 	}
 	possible = {
@@ -216,13 +196,114 @@ building_fusion_power_plant = {
 					has_law_or_variant = law_type:law_no_national_electric_system
 				}
 			}
+			# Developed or bought: a released country inherits the technology, not the licence
+			custom_tooltip = {
+				text = ztr_fusion_licence_tt
+				has_variable = ztr_fusion_licence
+			}
 		}
 	}
+	# Investors, foreign ones included: same states as the government (as nuclear, D32)
 	can_build_private = {
-		always = no
+		ztr_investor_is_developer = { VAR = ztr_fusion_developer LICENCE = ztr_fusion_licence TT = ztr_fusion_investor_developer_tt }
+		OR = {
+			is_capital = yes
+			gdp >= ztr_fusion_state_gdp_threshold
+		}
 	}
+	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
-	ai_value = 2500	# AI will rush building this
+	ai_value = {
+		value = 1200
+		# The country's first plant is rushed (ztr_fusion_plant_built: set by ztr_fusion_on_building_built)
+		if = {
+			limit = {
+				owner = {
+					NOT = {
+						has_variable = ztr_fusion_plant_built
+					}
+				}
+			}
+			add = 1300
+		}
+		# A licensee builds while the licence lasts
+		if = {
+			limit = {
+				owner = {
+					has_variable = ztr_fusion_licence
+					NOT = { has_variable = ztr_fusion_developer }
+				}
+			}
+			add = 2000
+		}
+	}
+}
+
+# Nuclear Power Plant
+building_nuclear_power_plant = {
+	building_group = bg_power
+	icon = "gfx/interface/icons/building_icons/building_nuclear_power_plant.dds"
+	levels_per_mesh = 50
+	city_type = city
+	unlocking_technologies = {
+		nuclear_reactor
+	}
+	production_method_groups = {
+		pmg_base_building_nuclear_power_plant
+		pmg_refining_building_nuclear_power_plant
+		pmg_automation_building_nuclear_power_plant
+		pmg_power_transmission_nuclear
+	}
+	required_construction = construction_cost_heavy_modern
+	# The capital and the states with GDP >= ztr_nuclear_state_gdp_threshold, as soon as the licence is held (D32)
+	can_build_government = {
+		ztr_investor_is_developer = { VAR = ztr_nuclear_reactor_developer LICENCE = ztr_nuclear_reactor_licence TT = ztr_nuclear_investor_developer_tt }
+		OR = {
+			is_capital = yes
+			custom_tooltip = {
+				text = ztr_nuclear_state_gdp_tt
+				gdp >= ztr_nuclear_state_gdp_threshold
+			}
+		}
+	}
+	# Investors, foreign ones included: same states as the government
+	can_build_private = {
+		ztr_investor_is_developer = { VAR = ztr_nuclear_reactor_developer LICENCE = ztr_nuclear_reactor_licence TT = ztr_nuclear_investor_developer_tt }
+		OR = {
+			is_capital = yes
+			gdp >= ztr_nuclear_state_gdp_threshold
+		}
+	}
+	ai_value = {
+		value = 1000
+		# A licensee builds while the licence lasts
+		if = {
+			limit = {
+				owner = {
+					has_variable = ztr_nuclear_reactor_licence
+					NOT = { has_variable = ztr_nuclear_reactor_developer }
+				}
+			}
+			add = 2000
+		}
+	}
+	possible = {
+		owner = {
+			# Developed or licensed: the technology alone is the blueprint
+			custom_tooltip = {
+				text = ztr_nuclear_reactor_licence_tt
+				has_variable = ztr_nuclear_reactor_licence
+			}
+			# No new plants under the moratorium or the ban
+			NOR = {
+				has_law_or_variant = law_type:law_industry_banned
+				has_law_or_variant = law_type:law_ztr_nuclear_moratorium
+				has_law_or_variant = law_type:law_uranium_ban
+			}
+		}
+	}
+	ownership_type = self
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
 # ============================================================
@@ -258,6 +339,7 @@ building_power_grid_station = {
 			is_capital = yes
 			has_building = building_power_grid_station
 			has_building = building_power_plant
+			has_building = building_nuclear_power_plant
 			has_building = building_hydroelectric_power_plant
 			has_building = building_renewable_energy_power_plant
 			has_building = building_geothermal_power_plant

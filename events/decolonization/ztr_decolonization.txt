@@ -15,13 +15,25 @@ ztr_decolonization.1 = {
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 
 	title = ztr_decolonization.1.t
-	desc = ztr_decolonization.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ztr_decolonization.1.d_land
+				trigger = {
+					has_variable = ztr_unclaimed_states_gained
+				}
+			}
+			triggered_desc = {
+				desc = ztr_decolonization.1.d
+			}
+		}
+	}
 	flavor = ztr_decolonization.1.f
 
 	duration = 3
 
 	trigger = {
-		# Fired via on_action only; no self-trigger
+		# Fired by on_acquired_technology_decolonization only
 	}
 
 	immediate = {
@@ -30,6 +42,26 @@ ztr_decolonization.1 = {
 	option = {
 		name = ztr_decolonization.1.a
 		default_option = yes
+		# Set by ztr_fill_unclaimed_land
+		if = {
+			limit = {
+				has_variable = ztr_unclaimed_states_gained
+			}
+			custom_tooltip = ztr_decolonization.1.a.tt
+			remove_variable = ztr_unclaimed_states_gained
+		}
+	}
+}
+
+# Debug: fills the unclaimed land now, from the console with "event ztr_decolonization.102"; no notification
+ztr_decolonization.102 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		ztr_fill_unclaimed_land = yes
+		ztr_clear_unclaimed_land_count = yes
 	}
 }
 
@@ -1287,7 +1319,10 @@ ztr_decolonization.11 = {
 				province = p:x505AE0
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1299,7 +1334,10 @@ ztr_decolonization.11 = {
 				province = p:x65a581
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1378,7 +1416,10 @@ ztr_decolonization.11 = {
 				province = p:x505AE0
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1390,7 +1431,10 @@ ztr_decolonization.11 = {
 				province = p:x65a581
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1450,7 +1494,10 @@ ztr_decolonization.11 = {
 				province = p:x505AE0
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1462,7 +1509,10 @@ ztr_decolonization.11 = {
 				province = p:x65a581
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_theocracy
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -3699,7 +3749,7 @@ ztr_decolonization.28 = {
 		ztr_define_iraq = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:IRQ }
 		create_bidirectional_truce = { country = c:IRQ months = 120 }
-		c:IRQ = { ztr_demography_start_100 = yes }
+		c:IRQ = { ztr_demography_start_decolonized = yes }
 		c:IRQ = { change_relations = { country = root value = 50 } }
 	}
 
@@ -3747,7 +3797,7 @@ ztr_decolonization.28 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:IRQ }
 		create_bidirectional_truce = { country = c:IRQ months = 120 }
 		create_diplomatic_pact = { country = c:IRQ type = puppet }
-		c:IRQ = { ztr_demography_start_100 = yes }
+		c:IRQ = { ztr_demography_start_decolonized = yes }
 		c:IRQ = { change_relations = { country = root value = 25 } }
 		cu:mashriqi = { add_fervor = 20 }
 		c:IRQ = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -3773,7 +3823,7 @@ ztr_decolonization.28 = {
 		}
 		ztr_define_iraq = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:IRQ }
-		c:IRQ = { ztr_demography_start_100 = yes }
+		c:IRQ = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:IRQ
 			type = dp_annex_war
@@ -3835,7 +3885,7 @@ ztr_decolonization.29 = {
 		ztr_define_syria = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:SYR }
 		create_bidirectional_truce = { country = c:SYR months = 120 }
-		c:SYR = { ztr_demography_start_100 = yes }
+		c:SYR = { ztr_demography_start_decolonized = yes }
 		c:SYR = { change_relations = { country = root value = 50 } }
 	}
 
@@ -3883,7 +3933,7 @@ ztr_decolonization.29 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:SYR }
 		create_bidirectional_truce = { country = c:SYR months = 120 }
 		create_diplomatic_pact = { country = c:SYR type = puppet }
-		c:SYR = { ztr_demography_start_100 = yes }
+		c:SYR = { ztr_demography_start_decolonized = yes }
 		c:SYR = { change_relations = { country = root value = 25 } }
 		cu:mashriqi = { add_fervor = 20 }
 		c:SYR = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -3909,7 +3959,7 @@ ztr_decolonization.29 = {
 		}
 		ztr_define_syria = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:SYR }
-		c:SYR = { ztr_demography_start_100 = yes }
+		c:SYR = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:SYR
 			type = dp_annex_war
@@ -3971,7 +4021,7 @@ ztr_decolonization.30 = {
 		ztr_define_lebanon = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:LEB }
 		create_bidirectional_truce = { country = c:LEB months = 120 }
-		c:LEB = { ztr_demography_start_100 = yes }
+		c:LEB = { ztr_demography_start_decolonized = yes }
 		c:LEB = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4019,7 +4069,7 @@ ztr_decolonization.30 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:LEB }
 		create_bidirectional_truce = { country = c:LEB months = 120 }
 		create_diplomatic_pact = { country = c:LEB type = puppet }
-		c:LEB = { ztr_demography_start_100 = yes }
+		c:LEB = { ztr_demography_start_decolonized = yes }
 		c:LEB = { change_relations = { country = root value = 25 } }
 		cu:mashriqi = { add_fervor = 20 }
 		c:LEB = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4045,7 +4095,7 @@ ztr_decolonization.30 = {
 		}
 		ztr_define_lebanon = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:LEB }
-		c:LEB = { ztr_demography_start_100 = yes }
+		c:LEB = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:LEB
 			type = dp_annex_war
@@ -4107,7 +4157,7 @@ ztr_decolonization.31 = {
 		ztr_define_transjordan = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:EOT }
 		create_bidirectional_truce = { country = c:EOT months = 120 }
-		c:EOT = { ztr_demography_start_100 = yes }
+		c:EOT = { ztr_demography_start_decolonized = yes }
 		c:EOT = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4155,7 +4205,7 @@ ztr_decolonization.31 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:EOT }
 		create_bidirectional_truce = { country = c:EOT months = 120 }
 		create_diplomatic_pact = { country = c:EOT type = puppet }
-		c:EOT = { ztr_demography_start_100 = yes }
+		c:EOT = { ztr_demography_start_decolonized = yes }
 		c:EOT = { change_relations = { country = root value = 25 } }
 		cu:mashriqi = { add_fervor = 20 }
 		c:EOT = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4181,7 +4231,7 @@ ztr_decolonization.31 = {
 		}
 		ztr_define_transjordan = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:EOT }
-		c:EOT = { ztr_demography_start_100 = yes }
+		c:EOT = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:EOT
 			type = dp_annex_war
@@ -4243,7 +4293,7 @@ ztr_decolonization.32 = {
 		ztr_define_palestine = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:PAL }
 		create_bidirectional_truce = { country = c:PAL months = 120 }
-		c:PAL = { ztr_demography_start_100 = yes }
+		c:PAL = { ztr_demography_start_decolonized = yes }
 		c:PAL = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4291,7 +4341,7 @@ ztr_decolonization.32 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:PAL }
 		create_bidirectional_truce = { country = c:PAL months = 120 }
 		create_diplomatic_pact = { country = c:PAL type = puppet }
-		c:PAL = { ztr_demography_start_100 = yes }
+		c:PAL = { ztr_demography_start_decolonized = yes }
 		c:PAL = { change_relations = { country = root value = 25 } }
 		cu:mashriqi = { add_fervor = 20 }
 		c:PAL = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4317,7 +4367,7 @@ ztr_decolonization.32 = {
 		}
 		ztr_define_palestine = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:PAL }
-		c:PAL = { ztr_demography_start_100 = yes }
+		c:PAL = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:PAL
 			type = dp_annex_war
@@ -4379,7 +4429,7 @@ ztr_decolonization.33 = {
 		ztr_define_kurdistan = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:KUR }
 		create_bidirectional_truce = { country = c:KUR months = 120 }
-		c:KUR = { ztr_demography_start_100 = yes }
+		c:KUR = { ztr_demography_start_decolonized = yes }
 		c:KUR = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4427,7 +4477,7 @@ ztr_decolonization.33 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:KUR }
 		create_bidirectional_truce = { country = c:KUR months = 120 }
 		create_diplomatic_pact = { country = c:KUR type = puppet }
-		c:KUR = { ztr_demography_start_100 = yes }
+		c:KUR = { ztr_demography_start_decolonized = yes }
 		c:KUR = { change_relations = { country = root value = 25 } }
 		cu:kurdish = { add_fervor = 20 }
 		c:KUR = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4453,7 +4503,7 @@ ztr_decolonization.33 = {
 		}
 		ztr_define_kurdistan = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:KUR }
-		c:KUR = { ztr_demography_start_100 = yes }
+		c:KUR = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:KUR
 			type = dp_annex_war
@@ -4515,7 +4565,7 @@ ztr_decolonization.34 = {
 		ztr_define_kenya = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZKN }
 		create_bidirectional_truce = { country = c:ZKN months = 120 }
-		c:ZKN = { ztr_demography_start_100 = yes }
+		c:ZKN = { ztr_demography_start_decolonized = yes }
 		c:ZKN = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4563,7 +4613,7 @@ ztr_decolonization.34 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZKN }
 		create_bidirectional_truce = { country = c:ZKN months = 120 }
 		create_diplomatic_pact = { country = c:ZKN type = puppet }
-		c:ZKN = { ztr_demography_start_100 = yes }
+		c:ZKN = { ztr_demography_start_decolonized = yes }
 		c:ZKN = { change_relations = { country = root value = 25 } }
 		cu:kikuyu = { add_fervor = 20 }
 		c:ZKN = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4589,7 +4639,7 @@ ztr_decolonization.34 = {
 		}
 		ztr_define_kenya = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZKN }
-		c:ZKN = { ztr_demography_start_100 = yes }
+		c:ZKN = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZKN
 			type = dp_annex_war
@@ -4651,7 +4701,7 @@ ztr_decolonization.35 = {
 		ztr_define_namibia = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNB }
 		create_bidirectional_truce = { country = c:ZNB months = 120 }
-		c:ZNB = { ztr_demography_start_100 = yes }
+		c:ZNB = { ztr_demography_start_decolonized = yes }
 		c:ZNB = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4699,7 +4749,7 @@ ztr_decolonization.35 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNB }
 		create_bidirectional_truce = { country = c:ZNB months = 120 }
 		create_diplomatic_pact = { country = c:ZNB type = puppet }
-		c:ZNB = { ztr_demography_start_100 = yes }
+		c:ZNB = { ztr_demography_start_decolonized = yes }
 		c:ZNB = { change_relations = { country = root value = 25 } }
 		cu:khoisan = { add_fervor = 20 }
 		c:ZNB = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4725,7 +4775,7 @@ ztr_decolonization.35 = {
 		}
 		ztr_define_namibia = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNB }
-		c:ZNB = { ztr_demography_start_100 = yes }
+		c:ZNB = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZNB
 			type = dp_annex_war
@@ -4787,7 +4837,7 @@ ztr_decolonization.36 = {
 		ztr_define_somalia = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSO }
 		create_bidirectional_truce = { country = c:ZSO months = 120 }
-		c:ZSO = { ztr_demography_start_100 = yes }
+		c:ZSO = { ztr_demography_start_decolonized = yes }
 		c:ZSO = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4835,7 +4885,7 @@ ztr_decolonization.36 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSO }
 		create_bidirectional_truce = { country = c:ZSO months = 120 }
 		create_diplomatic_pact = { country = c:ZSO type = puppet }
-		c:ZSO = { ztr_demography_start_100 = yes }
+		c:ZSO = { ztr_demography_start_decolonized = yes }
 		c:ZSO = { change_relations = { country = root value = 25 } }
 		cu:somali = { add_fervor = 20 }
 		c:ZSO = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4861,7 +4911,7 @@ ztr_decolonization.36 = {
 		}
 		ztr_define_somalia = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSO }
-		c:ZSO = { ztr_demography_start_100 = yes }
+		c:ZSO = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZSO
 			type = dp_annex_war
@@ -4923,7 +4973,7 @@ ztr_decolonization.37 = {
 		ztr_define_eritrea = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZER }
 		create_bidirectional_truce = { country = c:ZER months = 120 }
-		c:ZER = { ztr_demography_start_100 = yes }
+		c:ZER = { ztr_demography_start_decolonized = yes }
 		c:ZER = { change_relations = { country = root value = 50 } }
 	}
 
@@ -4971,7 +5021,7 @@ ztr_decolonization.37 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZER }
 		create_bidirectional_truce = { country = c:ZER months = 120 }
 		create_diplomatic_pact = { country = c:ZER type = puppet }
-		c:ZER = { ztr_demography_start_100 = yes }
+		c:ZER = { ztr_demography_start_decolonized = yes }
 		c:ZER = { change_relations = { country = root value = 25 } }
 		cu:tigray = { add_fervor = 20 }
 		c:ZER = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -4997,7 +5047,7 @@ ztr_decolonization.37 = {
 		}
 		ztr_define_eritrea = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZER }
-		c:ZER = { ztr_demography_start_100 = yes }
+		c:ZER = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZER
 			type = dp_annex_war
@@ -5059,7 +5109,7 @@ ztr_decolonization.38 = {
 		ztr_define_chad = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCH }
 		create_bidirectional_truce = { country = c:ZCH months = 120 }
-		c:ZCH = { ztr_demography_start_100 = yes }
+		c:ZCH = { ztr_demography_start_decolonized = yes }
 		c:ZCH = { change_relations = { country = root value = 50 } }
 	}
 
@@ -5107,7 +5157,7 @@ ztr_decolonization.38 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCH }
 		create_bidirectional_truce = { country = c:ZCH months = 120 }
 		create_diplomatic_pact = { country = c:ZCH type = puppet }
-		c:ZCH = { ztr_demography_start_100 = yes }
+		c:ZCH = { ztr_demography_start_decolonized = yes }
 		c:ZCH = { change_relations = { country = root value = 25 } }
 		cu:fur = { add_fervor = 20 }
 		c:ZCH = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -5133,7 +5183,7 @@ ztr_decolonization.38 = {
 		}
 		ztr_define_chad = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCH }
-		c:ZCH = { ztr_demography_start_100 = yes }
+		c:ZCH = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZCH
 			type = dp_annex_war
@@ -5196,7 +5246,7 @@ ztr_decolonization.39 = {
 		if = { limit = { has_state_in_state_region = STATE_NIGER } s:STATE_NIGER = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZNI } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNI }
 		create_bidirectional_truce = { country = c:ZNI months = 120 }
-		c:ZNI = { ztr_demography_start_100 = yes }
+		c:ZNI = { ztr_demography_start_decolonized = yes }
 		c:ZNI = { change_relations = { country = root value = 50 } }
 	}
 
@@ -5245,7 +5295,7 @@ ztr_decolonization.39 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNI }
 		create_bidirectional_truce = { country = c:ZNI months = 120 }
 		create_diplomatic_pact = { country = c:ZNI type = puppet }
-		c:ZNI = { ztr_demography_start_100 = yes }
+		c:ZNI = { ztr_demography_start_decolonized = yes }
 		c:ZNI = { change_relations = { country = root value = 25 } }
 		cu:equatorial_bantu = { add_fervor = 20 }
 		c:ZNI = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -5272,7 +5322,7 @@ ztr_decolonization.39 = {
 		ztr_define_niger = yes
 		if = { limit = { has_state_in_state_region = STATE_NIGER } s:STATE_NIGER = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZNI } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNI }
-		c:ZNI = { ztr_demography_start_100 = yes }
+		c:ZNI = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZNI
 			type = dp_annex_war
@@ -5334,7 +5384,7 @@ ztr_decolonization.40 = {
 		ztr_define_mauritania = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMU }
 		create_bidirectional_truce = { country = c:ZMU months = 120 }
-		c:ZMU = { ztr_demography_start_100 = yes }
+		c:ZMU = { ztr_demography_start_decolonized = yes }
 		c:ZMU = { change_relations = { country = root value = 50 } }
 	}
 
@@ -5382,7 +5432,7 @@ ztr_decolonization.40 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMU }
 		create_bidirectional_truce = { country = c:ZMU months = 120 }
 		create_diplomatic_pact = { country = c:ZMU type = puppet }
-		c:ZMU = { ztr_demography_start_100 = yes }
+		c:ZMU = { ztr_demography_start_decolonized = yes }
 		c:ZMU = { change_relations = { country = root value = 25 } }
 		cu:bidan = { add_fervor = 20 }
 		c:ZMU = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -5408,7 +5458,7 @@ ztr_decolonization.40 = {
 		}
 		ztr_define_mauritania = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMU }
-		c:ZMU = { ztr_demography_start_100 = yes }
+		c:ZMU = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZMU
 			type = dp_annex_war
@@ -5470,7 +5520,7 @@ ztr_decolonization.41 = {
 		ztr_define_senegal = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSE }
 		create_bidirectional_truce = { country = c:ZSE months = 120 }
-		c:ZSE = { ztr_demography_start_100 = yes }
+		c:ZSE = { ztr_demography_start_decolonized = yes }
 		c:ZSE = { change_relations = { country = root value = 50 } }
 	}
 
@@ -5518,7 +5568,7 @@ ztr_decolonization.41 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSE }
 		create_bidirectional_truce = { country = c:ZSE months = 120 }
 		create_diplomatic_pact = { country = c:ZSE type = puppet }
-		c:ZSE = { ztr_demography_start_100 = yes }
+		c:ZSE = { ztr_demography_start_decolonized = yes }
 		c:ZSE = { change_relations = { country = root value = 25 } }
 		cu:wolof = { add_fervor = 20 }
 		c:ZSE = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -5544,7 +5594,7 @@ ztr_decolonization.41 = {
 		}
 		ztr_define_senegal = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSE }
-		c:ZSE = { ztr_demography_start_100 = yes }
+		c:ZSE = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZSE
 			type = dp_annex_war
@@ -5606,7 +5656,7 @@ ztr_decolonization.42 = {
 		ztr_define_guinea = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGU }
 		create_bidirectional_truce = { country = c:ZGU months = 120 }
-		c:ZGU = { ztr_demography_start_100 = yes }
+		c:ZGU = { ztr_demography_start_decolonized = yes }
 		c:ZGU = { change_relations = { country = root value = 50 } }
 	}
 
@@ -5654,7 +5704,7 @@ ztr_decolonization.42 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGU }
 		create_bidirectional_truce = { country = c:ZGU months = 120 }
 		create_diplomatic_pact = { country = c:ZGU type = puppet }
-		c:ZGU = { ztr_demography_start_100 = yes }
+		c:ZGU = { ztr_demography_start_decolonized = yes }
 		c:ZGU = { change_relations = { country = root value = 25 } }
 		cu:fulbe = { add_fervor = 20 }
 		c:ZGU = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -5680,7 +5730,7 @@ ztr_decolonization.42 = {
 		}
 		ztr_define_guinea = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGU }
-		c:ZGU = { ztr_demography_start_100 = yes }
+		c:ZGU = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZGU
 			type = dp_annex_war
@@ -5742,7 +5792,7 @@ ztr_decolonization.43 = {
 		ztr_define_ivory_coast = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZIC }
 		create_bidirectional_truce = { country = c:ZIC months = 120 }
-		c:ZIC = { ztr_demography_start_100 = yes }
+		c:ZIC = { ztr_demography_start_decolonized = yes }
 		c:ZIC = { change_relations = { country = root value = 50 } }
 	}
 
@@ -5790,7 +5840,7 @@ ztr_decolonization.43 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZIC }
 		create_bidirectional_truce = { country = c:ZIC months = 120 }
 		create_diplomatic_pact = { country = c:ZIC type = puppet }
-		c:ZIC = { ztr_demography_start_100 = yes }
+		c:ZIC = { ztr_demography_start_decolonized = yes }
 		c:ZIC = { change_relations = { country = root value = 25 } }
 		cu:akan = { add_fervor = 20 }
 		c:ZIC = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -5816,7 +5866,7 @@ ztr_decolonization.43 = {
 		}
 		ztr_define_ivory_coast = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZIC }
-		c:ZIC = { ztr_demography_start_100 = yes }
+		c:ZIC = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZIC
 			type = dp_annex_war
@@ -5878,7 +5928,7 @@ ztr_decolonization.44 = {
 		ztr_define_ghana = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGH }
 		create_bidirectional_truce = { country = c:ZGH months = 120 }
-		c:ZGH = { ztr_demography_start_100 = yes }
+		c:ZGH = { ztr_demography_start_decolonized = yes }
 		c:ZGH = { change_relations = { country = root value = 50 } }
 	}
 
@@ -5926,7 +5976,7 @@ ztr_decolonization.44 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGH }
 		create_bidirectional_truce = { country = c:ZGH months = 120 }
 		create_diplomatic_pact = { country = c:ZGH type = puppet }
-		c:ZGH = { ztr_demography_start_100 = yes }
+		c:ZGH = { ztr_demography_start_decolonized = yes }
 		c:ZGH = { change_relations = { country = root value = 25 } }
 		cu:akan = { add_fervor = 20 }
 		c:ZGH = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -5952,7 +6002,7 @@ ztr_decolonization.44 = {
 		}
 		ztr_define_ghana = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGH }
-		c:ZGH = { ztr_demography_start_100 = yes }
+		c:ZGH = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZGH
 			type = dp_annex_war
@@ -6014,7 +6064,7 @@ ztr_decolonization.45 = {
 		ztr_define_togo = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZTG }
 		create_bidirectional_truce = { country = c:ZTG months = 120 }
-		c:ZTG = { ztr_demography_start_100 = yes }
+		c:ZTG = { ztr_demography_start_decolonized = yes }
 		c:ZTG = { change_relations = { country = root value = 50 } }
 	}
 
@@ -6062,7 +6112,7 @@ ztr_decolonization.45 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZTG }
 		create_bidirectional_truce = { country = c:ZTG months = 120 }
 		create_diplomatic_pact = { country = c:ZTG type = puppet }
-		c:ZTG = { ztr_demography_start_100 = yes }
+		c:ZTG = { ztr_demography_start_decolonized = yes }
 		c:ZTG = { change_relations = { country = root value = 25 } }
 		cu:ewe = { add_fervor = 20 }
 		c:ZTG = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -6088,7 +6138,7 @@ ztr_decolonization.45 = {
 		}
 		ztr_define_togo = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZTG }
-		c:ZTG = { ztr_demography_start_100 = yes }
+		c:ZTG = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZTG
 			type = dp_annex_war
@@ -6150,7 +6200,7 @@ ztr_decolonization.46 = {
 		ztr_define_benin = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBN }
 		create_bidirectional_truce = { country = c:ZBN months = 120 }
-		c:ZBN = { ztr_demography_start_100 = yes }
+		c:ZBN = { ztr_demography_start_decolonized = yes }
 		c:ZBN = { change_relations = { country = root value = 50 } }
 	}
 
@@ -6198,7 +6248,7 @@ ztr_decolonization.46 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBN }
 		create_bidirectional_truce = { country = c:ZBN months = 120 }
 		create_diplomatic_pact = { country = c:ZBN type = puppet }
-		c:ZBN = { ztr_demography_start_100 = yes }
+		c:ZBN = { ztr_demography_start_decolonized = yes }
 		c:ZBN = { change_relations = { country = root value = 25 } }
 		cu:fon = { add_fervor = 20 }
 		c:ZBN = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -6224,7 +6274,7 @@ ztr_decolonization.46 = {
 		}
 		ztr_define_benin = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBN }
-		c:ZBN = { ztr_demography_start_100 = yes }
+		c:ZBN = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZBN
 			type = dp_annex_war
@@ -6286,7 +6336,7 @@ ztr_decolonization.47 = {
 		ztr_define_burkina_faso = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBF }
 		create_bidirectional_truce = { country = c:ZBF months = 120 }
-		c:ZBF = { ztr_demography_start_100 = yes }
+		c:ZBF = { ztr_demography_start_decolonized = yes }
 		c:ZBF = { change_relations = { country = root value = 50 } }
 	}
 
@@ -6334,7 +6384,7 @@ ztr_decolonization.47 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBF }
 		create_bidirectional_truce = { country = c:ZBF months = 120 }
 		create_diplomatic_pact = { country = c:ZBF type = puppet }
-		c:ZBF = { ztr_demography_start_100 = yes }
+		c:ZBF = { ztr_demography_start_decolonized = yes }
 		c:ZBF = { change_relations = { country = root value = 25 } }
 		cu:mossi = { add_fervor = 20 }
 		c:ZBF = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -6360,7 +6410,7 @@ ztr_decolonization.47 = {
 		}
 		ztr_define_burkina_faso = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBF }
-		c:ZBF = { ztr_demography_start_100 = yes }
+		c:ZBF = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZBF
 			type = dp_annex_war
@@ -6428,7 +6478,7 @@ ztr_decolonization.48 = {
 		if = { limit = { has_state_in_state_region = STATE_EAST_HAUSALAND } s:STATE_EAST_HAUSALAND = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZNG } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNG }
 		create_bidirectional_truce = { country = c:ZNG months = 120 }
-		c:ZNG = { ztr_demography_start_100 = yes }
+		c:ZNG = { ztr_demography_start_decolonized = yes }
 		c:ZNG = { change_relations = { country = root value = 50 } }
 	}
 
@@ -6483,7 +6533,7 @@ ztr_decolonization.48 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNG }
 		create_bidirectional_truce = { country = c:ZNG months = 120 }
 		create_diplomatic_pact = { country = c:ZNG type = puppet }
-		c:ZNG = { ztr_demography_start_100 = yes }
+		c:ZNG = { ztr_demography_start_decolonized = yes }
 		c:ZNG = { change_relations = { country = root value = 25 } }
 		cu:yoruba = { add_fervor = 20 }
 		cu:hausa = { add_fervor = 20 }
@@ -6516,7 +6566,7 @@ ztr_decolonization.48 = {
 		if = { limit = { has_state_in_state_region = STATE_BORNU } s:STATE_BORNU = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZNG } } }
 		if = { limit = { has_state_in_state_region = STATE_EAST_HAUSALAND } s:STATE_EAST_HAUSALAND = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZNG } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZNG }
-		c:ZNG = { ztr_demography_start_100 = yes }
+		c:ZNG = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZNG
 			type = dp_annex_war
@@ -6580,7 +6630,7 @@ ztr_decolonization.49 = {
 		if = { limit = { has_state_in_state_region = STATE_NORTH_CAMEROON } s:STATE_NORTH_CAMEROON = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZCM } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCM }
 		create_bidirectional_truce = { country = c:ZCM months = 120 }
-		c:ZCM = { ztr_demography_start_100 = yes }
+		c:ZCM = { ztr_demography_start_decolonized = yes }
 		c:ZCM = { change_relations = { country = root value = 50 } }
 	}
 
@@ -6630,7 +6680,7 @@ ztr_decolonization.49 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCM }
 		create_bidirectional_truce = { country = c:ZCM months = 120 }
 		create_diplomatic_pact = { country = c:ZCM type = puppet }
-		c:ZCM = { ztr_demography_start_100 = yes }
+		c:ZCM = { ztr_demography_start_decolonized = yes }
 		c:ZCM = { change_relations = { country = root value = 25 } }
 		cu:fulbe = { add_fervor = 20 }
 		c:ZCM = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -6658,7 +6708,7 @@ ztr_decolonization.49 = {
 		if = { limit = { has_state_in_state_region = STATE_SOUTH_CAMEROON } s:STATE_SOUTH_CAMEROON = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZCM } } }
 		if = { limit = { has_state_in_state_region = STATE_NORTH_CAMEROON } s:STATE_NORTH_CAMEROON = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZCM } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCM }
-		c:ZCM = { ztr_demography_start_100 = yes }
+		c:ZCM = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZCM
 			type = dp_annex_war
@@ -6720,7 +6770,7 @@ ztr_decolonization.50 = {
 		ztr_define_central_african_republic = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCA }
 		create_bidirectional_truce = { country = c:ZCA months = 120 }
-		c:ZCA = { ztr_demography_start_100 = yes }
+		c:ZCA = { ztr_demography_start_decolonized = yes }
 		c:ZCA = { change_relations = { country = root value = 50 } }
 	}
 
@@ -6768,7 +6818,7 @@ ztr_decolonization.50 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCA }
 		create_bidirectional_truce = { country = c:ZCA months = 120 }
 		create_diplomatic_pact = { country = c:ZCA type = puppet }
-		c:ZCA = { ztr_demography_start_100 = yes }
+		c:ZCA = { ztr_demography_start_decolonized = yes }
 		c:ZCA = { change_relations = { country = root value = 25 } }
 		cu:azande = { add_fervor = 20 }
 		c:ZCA = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -6794,7 +6844,7 @@ ztr_decolonization.50 = {
 		}
 		ztr_define_central_african_republic = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCA }
-		c:ZCA = { ztr_demography_start_100 = yes }
+		c:ZCA = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZCA
 			type = dp_annex_war
@@ -6856,7 +6906,7 @@ ztr_decolonization.51 = {
 		ztr_define_gabon = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGB }
 		create_bidirectional_truce = { country = c:ZGB months = 120 }
-		c:ZGB = { ztr_demography_start_100 = yes }
+		c:ZGB = { ztr_demography_start_decolonized = yes }
 		c:ZGB = { change_relations = { country = root value = 50 } }
 	}
 
@@ -6904,7 +6954,7 @@ ztr_decolonization.51 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGB }
 		create_bidirectional_truce = { country = c:ZGB months = 120 }
 		create_diplomatic_pact = { country = c:ZGB type = puppet }
-		c:ZGB = { ztr_demography_start_100 = yes }
+		c:ZGB = { ztr_demography_start_decolonized = yes }
 		c:ZGB = { change_relations = { country = root value = 25 } }
 		cu:fang = { add_fervor = 20 }
 		c:ZGB = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -6930,7 +6980,7 @@ ztr_decolonization.51 = {
 		}
 		ztr_define_gabon = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZGB }
-		c:ZGB = { ztr_demography_start_100 = yes }
+		c:ZGB = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZGB
 			type = dp_annex_war
@@ -6992,7 +7042,7 @@ ztr_decolonization.52 = {
 		ztr_define_republic_of_the_congo = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCG }
 		create_bidirectional_truce = { country = c:ZCG months = 120 }
-		c:ZCG = { ztr_demography_start_100 = yes }
+		c:ZCG = { ztr_demography_start_decolonized = yes }
 		c:ZCG = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7040,7 +7090,7 @@ ztr_decolonization.52 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCG }
 		create_bidirectional_truce = { country = c:ZCG months = 120 }
 		create_diplomatic_pact = { country = c:ZCG type = puppet }
-		c:ZCG = { ztr_demography_start_100 = yes }
+		c:ZCG = { ztr_demography_start_decolonized = yes }
 		c:ZCG = { change_relations = { country = root value = 25 } }
 		cu:bakongo = { add_fervor = 20 }
 		c:ZCG = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -7066,7 +7116,7 @@ ztr_decolonization.52 = {
 		}
 		ztr_define_republic_of_the_congo = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZCG }
-		c:ZCG = { ztr_demography_start_100 = yes }
+		c:ZCG = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZCG
 			type = dp_annex_war
@@ -7128,7 +7178,7 @@ ztr_decolonization.53 = {
 		ztr_define_democratic_republic_of_the_congo = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZDC }
 		create_bidirectional_truce = { country = c:ZDC months = 120 }
-		c:ZDC = { ztr_demography_start_100 = yes }
+		c:ZDC = { ztr_demography_start_decolonized = yes }
 		c:ZDC = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7176,7 +7226,7 @@ ztr_decolonization.53 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZDC }
 		create_bidirectional_truce = { country = c:ZDC months = 120 }
 		create_diplomatic_pact = { country = c:ZDC type = puppet }
-		c:ZDC = { ztr_demography_start_100 = yes }
+		c:ZDC = { ztr_demography_start_decolonized = yes }
 		c:ZDC = { change_relations = { country = root value = 25 } }
 		cu:fluvian_bantu = { add_fervor = 20 }
 		c:ZDC = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -7202,7 +7252,7 @@ ztr_decolonization.53 = {
 		}
 		ztr_define_democratic_republic_of_the_congo = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZDC }
-		c:ZDC = { ztr_demography_start_100 = yes }
+		c:ZDC = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZDC
 			type = dp_annex_war
@@ -7264,7 +7314,7 @@ ztr_decolonization.54 = {
 		ztr_define_uganda = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZUG }
 		create_bidirectional_truce = { country = c:ZUG months = 120 }
-		c:ZUG = { ztr_demography_start_100 = yes }
+		c:ZUG = { ztr_demography_start_decolonized = yes }
 		c:ZUG = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7312,7 +7362,7 @@ ztr_decolonization.54 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZUG }
 		create_bidirectional_truce = { country = c:ZUG months = 120 }
 		create_diplomatic_pact = { country = c:ZUG type = puppet }
-		c:ZUG = { ztr_demography_start_100 = yes }
+		c:ZUG = { ztr_demography_start_decolonized = yes }
 		c:ZUG = { change_relations = { country = root value = 25 } }
 		cu:baganda = { add_fervor = 20 }
 		c:ZUG = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -7338,7 +7388,7 @@ ztr_decolonization.54 = {
 		}
 		ztr_define_uganda = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZUG }
-		c:ZUG = { ztr_demography_start_100 = yes }
+		c:ZUG = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZUG
 			type = dp_annex_war
@@ -7400,7 +7450,7 @@ ztr_decolonization.55 = {
 		ztr_define_rwanda = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZRW }
 		create_bidirectional_truce = { country = c:ZRW months = 120 }
-		c:ZRW = { ztr_demography_start_100 = yes }
+		c:ZRW = { ztr_demography_start_decolonized = yes }
 		c:ZRW = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7448,7 +7498,7 @@ ztr_decolonization.55 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZRW }
 		create_bidirectional_truce = { country = c:ZRW months = 120 }
 		create_diplomatic_pact = { country = c:ZRW type = puppet }
-		c:ZRW = { ztr_demography_start_100 = yes }
+		c:ZRW = { ztr_demography_start_decolonized = yes }
 		c:ZRW = { change_relations = { country = root value = 25 } }
 		cu:ruanda = { add_fervor = 20 }
 		c:ZRW = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -7474,7 +7524,7 @@ ztr_decolonization.55 = {
 		}
 		ztr_define_rwanda = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZRW }
-		c:ZRW = { ztr_demography_start_100 = yes }
+		c:ZRW = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZRW
 			type = dp_annex_war
@@ -7536,7 +7586,7 @@ ztr_decolonization.56 = {
 		ztr_define_tanzania = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZTZ }
 		create_bidirectional_truce = { country = c:ZTZ months = 120 }
-		c:ZTZ = { ztr_demography_start_100 = yes }
+		c:ZTZ = { ztr_demography_start_decolonized = yes }
 		c:ZTZ = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7584,7 +7634,7 @@ ztr_decolonization.56 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZTZ }
 		create_bidirectional_truce = { country = c:ZTZ months = 120 }
 		create_diplomatic_pact = { country = c:ZTZ type = puppet }
-		c:ZTZ = { ztr_demography_start_100 = yes }
+		c:ZTZ = { ztr_demography_start_decolonized = yes }
 		c:ZTZ = { change_relations = { country = root value = 25 } }
 		cu:swahili = { add_fervor = 20 }
 		c:ZTZ = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -7610,7 +7660,7 @@ ztr_decolonization.56 = {
 		}
 		ztr_define_tanzania = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZTZ }
-		c:ZTZ = { ztr_demography_start_100 = yes }
+		c:ZTZ = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZTZ
 			type = dp_annex_war
@@ -7672,7 +7722,7 @@ ztr_decolonization.57 = {
 		ztr_define_angola = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZAG }
 		create_bidirectional_truce = { country = c:ZAG months = 120 }
-		c:ZAG = { ztr_demography_start_100 = yes }
+		c:ZAG = { ztr_demography_start_decolonized = yes }
 		c:ZAG = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7720,7 +7770,7 @@ ztr_decolonization.57 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZAG }
 		create_bidirectional_truce = { country = c:ZAG months = 120 }
 		create_diplomatic_pact = { country = c:ZAG type = puppet }
-		c:ZAG = { ztr_demography_start_100 = yes }
+		c:ZAG = { ztr_demography_start_decolonized = yes }
 		c:ZAG = { change_relations = { country = root value = 25 } }
 		cu:kavango_bantu = { add_fervor = 20 }
 		c:ZAG = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -7746,7 +7796,7 @@ ztr_decolonization.57 = {
 		}
 		ztr_define_angola = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZAG }
-		c:ZAG = { ztr_demography_start_100 = yes }
+		c:ZAG = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZAG
 			type = dp_annex_war
@@ -7808,7 +7858,7 @@ ztr_decolonization.58 = {
 		ztr_define_zambia = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZZM }
 		create_bidirectional_truce = { country = c:ZZM months = 120 }
-		c:ZZM = { ztr_demography_start_100 = yes }
+		c:ZZM = { ztr_demography_start_decolonized = yes }
 		c:ZZM = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7856,7 +7906,7 @@ ztr_decolonization.58 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZZM }
 		create_bidirectional_truce = { country = c:ZZM months = 120 }
 		create_diplomatic_pact = { country = c:ZZM type = puppet }
-		c:ZZM = { ztr_demography_start_100 = yes }
+		c:ZZM = { ztr_demography_start_decolonized = yes }
 		c:ZZM = { change_relations = { country = root value = 25 } }
 		cu:lunda = { add_fervor = 20 }
 		c:ZZM = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -7882,7 +7932,7 @@ ztr_decolonization.58 = {
 		}
 		ztr_define_zambia = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZZM }
-		c:ZZM = { ztr_demography_start_100 = yes }
+		c:ZZM = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZZM
 			type = dp_annex_war
@@ -7945,7 +7995,7 @@ ztr_decolonization.59 = {
 		if = { limit = { has_state_in_state_region = STATE_LOURENCO_MARQUES } s:STATE_LOURENCO_MARQUES = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZMZ } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMZ }
 		create_bidirectional_truce = { country = c:ZMZ months = 120 }
-		c:ZMZ = { ztr_demography_start_100 = yes }
+		c:ZMZ = { ztr_demography_start_decolonized = yes }
 		c:ZMZ = { change_relations = { country = root value = 50 } }
 	}
 
@@ -7994,7 +8044,7 @@ ztr_decolonization.59 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMZ }
 		create_bidirectional_truce = { country = c:ZMZ months = 120 }
 		create_diplomatic_pact = { country = c:ZMZ type = puppet }
-		c:ZMZ = { ztr_demography_start_100 = yes }
+		c:ZMZ = { ztr_demography_start_decolonized = yes }
 		c:ZMZ = { change_relations = { country = root value = 25 } }
 		cu:sena = { add_fervor = 20 }
 		c:ZMZ = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -8021,7 +8071,7 @@ ztr_decolonization.59 = {
 		ztr_define_mozambico = yes
 		if = { limit = { has_state_in_state_region = STATE_LOURENCO_MARQUES } s:STATE_LOURENCO_MARQUES = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZMZ } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMZ }
-		c:ZMZ = { ztr_demography_start_100 = yes }
+		c:ZMZ = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZMZ
 			type = dp_annex_war
@@ -8083,7 +8133,7 @@ ztr_decolonization.60 = {
 		ztr_define_malawi = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMW }
 		create_bidirectional_truce = { country = c:ZMW months = 120 }
-		c:ZMW = { ztr_demography_start_100 = yes }
+		c:ZMW = { ztr_demography_start_decolonized = yes }
 		c:ZMW = { change_relations = { country = root value = 50 } }
 	}
 
@@ -8131,7 +8181,7 @@ ztr_decolonization.60 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMW }
 		create_bidirectional_truce = { country = c:ZMW months = 120 }
 		create_diplomatic_pact = { country = c:ZMW type = puppet }
-		c:ZMW = { ztr_demography_start_100 = yes }
+		c:ZMW = { ztr_demography_start_decolonized = yes }
 		c:ZMW = { change_relations = { country = root value = 25 } }
 		cu:chewa = { add_fervor = 20 }
 		c:ZMW = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -8157,7 +8207,7 @@ ztr_decolonization.60 = {
 		}
 		ztr_define_malawi = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZMW }
-		c:ZMW = { ztr_demography_start_100 = yes }
+		c:ZMW = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZMW
 			type = dp_annex_war
@@ -8219,7 +8269,7 @@ ztr_decolonization.61 = {
 		ztr_define_eswatini = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSW }
 		create_bidirectional_truce = { country = c:ZSW months = 120 }
-		c:ZSW = { ztr_demography_start_100 = yes }
+		c:ZSW = { ztr_demography_start_decolonized = yes }
 		c:ZSW = { change_relations = { country = root value = 50 } }
 	}
 
@@ -8267,7 +8317,7 @@ ztr_decolonization.61 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSW }
 		create_bidirectional_truce = { country = c:ZSW months = 120 }
 		create_diplomatic_pact = { country = c:ZSW type = puppet }
-		c:ZSW = { ztr_demography_start_100 = yes }
+		c:ZSW = { ztr_demography_start_decolonized = yes }
 		c:ZSW = { change_relations = { country = root value = 25 } }
 		cu:zulu = { add_fervor = 20 }
 		c:ZSW = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -8293,7 +8343,7 @@ ztr_decolonization.61 = {
 		}
 		ztr_define_eswatini = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZSW }
-		c:ZSW = { ztr_demography_start_100 = yes }
+		c:ZSW = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZSW
 			type = dp_annex_war
@@ -8355,7 +8405,7 @@ ztr_decolonization.62 = {
 		ztr_define_lesotho = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZLS }
 		create_bidirectional_truce = { country = c:ZLS months = 120 }
-		c:ZLS = { ztr_demography_start_100 = yes }
+		c:ZLS = { ztr_demography_start_decolonized = yes }
 		c:ZLS = { change_relations = { country = root value = 50 } }
 	}
 
@@ -8403,7 +8453,7 @@ ztr_decolonization.62 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZLS }
 		create_bidirectional_truce = { country = c:ZLS months = 120 }
 		create_diplomatic_pact = { country = c:ZLS type = puppet }
-		c:ZLS = { ztr_demography_start_100 = yes }
+		c:ZLS = { ztr_demography_start_decolonized = yes }
 		c:ZLS = { change_relations = { country = root value = 25 } }
 		cu:sotho = { add_fervor = 20 }
 		c:ZLS = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -8429,7 +8479,7 @@ ztr_decolonization.62 = {
 		}
 		ztr_define_lesotho = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZLS }
-		c:ZLS = { ztr_demography_start_100 = yes }
+		c:ZLS = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZLS
 			type = dp_annex_war
@@ -8492,7 +8542,7 @@ ztr_decolonization.63 = {
 		if = { limit = { has_state_in_state_region = STATE_TIMBUKTU } s:STATE_TIMBUKTU = { random_scope_state = { limit = { owner = root } set_state_owner = c:MAL } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:MAL }
 		create_bidirectional_truce = { country = c:MAL months = 120 }
-		c:MAL = { ztr_demography_start_100 = yes }
+		c:MAL = { ztr_demography_start_decolonized = yes }
 		c:MAL = { change_relations = { country = root value = 50 } }
 	}
 
@@ -8541,7 +8591,7 @@ ztr_decolonization.63 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:MAL }
 		create_bidirectional_truce = { country = c:MAL months = 120 }
 		create_diplomatic_pact = { country = c:MAL type = puppet }
-		c:MAL = { ztr_demography_start_100 = yes }
+		c:MAL = { ztr_demography_start_decolonized = yes }
 		c:MAL = { change_relations = { country = root value = 25 } }
 		cu:bambara = { add_fervor = 20 }
 		c:MAL = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -8568,7 +8618,7 @@ ztr_decolonization.63 = {
 		ztr_define_mali = yes
 		if = { limit = { has_state_in_state_region = STATE_TIMBUKTU } s:STATE_TIMBUKTU = { random_scope_state = { limit = { owner = root } set_state_owner = c:MAL } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:MAL }
-		c:MAL = { ztr_demography_start_100 = yes }
+		c:MAL = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:MAL
 			type = dp_annex_war
@@ -8635,16 +8685,16 @@ ztr_decolonization.64 = {
 				province = p:x958940
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
 		if = { limit = { has_state_in_state_region = STATE_BOTSWANA } s:STATE_BOTSWANA = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZBT } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBT }
 		create_bidirectional_truce = { country = c:ZBT months = 120 }
-		c:ZBT = { ztr_demography_start_100 = yes }
+		c:ZBT = { ztr_demography_start_decolonized = yes }
 		c:ZBT = { change_relations = { country = root value = 50 } }
 	}
 
@@ -8696,9 +8746,9 @@ ztr_decolonization.64 = {
 				province = p:x958940
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -8706,7 +8756,7 @@ ztr_decolonization.64 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBT }
 		create_bidirectional_truce = { country = c:ZBT months = 120 }
 		create_diplomatic_pact = { country = c:ZBT type = puppet }
-		c:ZBT = { ztr_demography_start_100 = yes }
+		c:ZBT = { ztr_demography_start_decolonized = yes }
 		c:ZBT = { change_relations = { country = root value = 25 } }
 		cu:tswana = { add_fervor = 20 }
 		c:ZBT = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -8738,15 +8788,15 @@ ztr_decolonization.64 = {
 				province = p:x958940
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
 		if = { limit = { has_state_in_state_region = STATE_BOTSWANA } s:STATE_BOTSWANA = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZBT } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZBT }
-		c:ZBT = { ztr_demography_start_100 = yes }
+		c:ZBT = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZBT
 			type = dp_annex_war
@@ -8813,16 +8863,16 @@ ztr_decolonization.65 = {
 				province = p:x2121F7
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
 		if = { limit = { has_state_in_state_region = STATE_ZAMBEZI } s:STATE_ZAMBEZI = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZIM } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZIM }
 		create_bidirectional_truce = { country = c:ZIM months = 120 }
-		c:ZIM = { ztr_demography_start_100 = yes }
+		c:ZIM = { ztr_demography_start_decolonized = yes }
 		c:ZIM = { change_relations = { country = root value = 50 } }
 	}
 
@@ -8874,9 +8924,9 @@ ztr_decolonization.65 = {
 				province = p:x2121F7
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -8884,7 +8934,7 @@ ztr_decolonization.65 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZIM }
 		create_bidirectional_truce = { country = c:ZIM months = 120 }
 		create_diplomatic_pact = { country = c:ZIM type = puppet }
-		c:ZIM = { ztr_demography_start_100 = yes }
+		c:ZIM = { ztr_demography_start_decolonized = yes }
 		c:ZIM = { change_relations = { country = root value = 25 } }
 		cu:lunda = { add_fervor = 20 }
 		c:ZIM = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -8916,15 +8966,15 @@ ztr_decolonization.65 = {
 				province = p:x2121F7
 				on_created = {
 					set_country_type = recognized
-					activate_law = law_type:law_parliamentary_republic
-					activate_law = law_type:law_census_voting
-					activate_law = law_type:law_no_schools
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
 		if = { limit = { has_state_in_state_region = STATE_ZAMBEZI } s:STATE_ZAMBEZI = { random_scope_state = { limit = { owner = root } set_state_owner = c:ZIM } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZIM }
-		c:ZIM = { ztr_demography_start_100 = yes }
+		c:ZIM = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ZIM
 			type = dp_annex_war
@@ -8986,7 +9036,7 @@ ztr_decolonization.66 = {
 		ztr_define_madagascar = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:MAD }
 		create_bidirectional_truce = { country = c:MAD months = 120 }
-		c:MAD = { ztr_demography_start_100 = yes }
+		c:MAD = { ztr_demography_start_decolonized = yes }
 		c:MAD = { change_relations = { country = root value = 50 } }
 	}
 
@@ -9034,7 +9084,7 @@ ztr_decolonization.66 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:MAD }
 		create_bidirectional_truce = { country = c:MAD months = 120 }
 		create_diplomatic_pact = { country = c:MAD type = puppet }
-		c:MAD = { ztr_demography_start_100 = yes }
+		c:MAD = { ztr_demography_start_decolonized = yes }
 		c:MAD = { change_relations = { country = root value = 25 } }
 		cu:malagasy = { add_fervor = 20 }
 		c:MAD = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -9060,7 +9110,7 @@ ztr_decolonization.66 = {
 		}
 		ztr_define_madagascar = yes
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:MAD }
-		c:MAD = { ztr_demography_start_100 = yes }
+		c:MAD = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:MAD
 			type = dp_annex_war
@@ -9123,7 +9173,7 @@ ztr_decolonization.67 = {
 		if = { limit = { has_state_in_state_region = STATE_ERITREA } s:STATE_ERITREA = { random_scope_state = { limit = { owner = root } set_state_owner = c:ETH } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ETH }
 		create_bidirectional_truce = { country = c:ETH months = 120 }
-		c:ETH = { ztr_demography_start_100 = yes }
+		c:ETH = { ztr_demography_start_decolonized = yes }
 		c:ETH = { change_relations = { country = root value = 50 } }
 	}
 
@@ -9172,7 +9222,7 @@ ztr_decolonization.67 = {
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ETH }
 		create_bidirectional_truce = { country = c:ETH months = 120 }
 		create_diplomatic_pact = { country = c:ETH type = puppet }
-		c:ETH = { ztr_demography_start_100 = yes }
+		c:ETH = { ztr_demography_start_decolonized = yes }
 		c:ETH = { change_relations = { country = root value = 25 } }
 		cu:amhara = { add_fervor = 20 }
 		c:ETH = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
@@ -9199,7 +9249,7 @@ ztr_decolonization.67 = {
 		ztr_define_ethiopia = yes
 		if = { limit = { has_state_in_state_region = STATE_ERITREA } s:STATE_ERITREA = { random_scope_state = { limit = { owner = root } set_state_owner = c:ETH } } }
 		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ETH }
-		c:ETH = { ztr_demography_start_100 = yes }
+		c:ETH = { ztr_demography_start_decolonized = yes }
 		create_diplomatic_play = {
 			target_country = c:ETH
 			type = dp_annex_war
@@ -10201,5 +10251,410 @@ ztr_decolonization.71 = {
 			type = dp_annex_war
 		}
 		set_variable = { name = ztr_suriname_decolonization_cd years = 5 }
+	}
+}
+
+# Haitian Decolonization
+ztr_decolonization.72 = {
+	dlc = dlc_tech_res
+	type = country_event
+	placement = ROOT
+	event_image = {
+		trigger = { ztr_decolonization_is_phase_4 = yes }
+		video = "southamerica_war_civilians"
+	}
+	event_image = {
+		trigger = { ztr_decolonization_is_phase_3 = yes }
+		video = "southamerica_war_civilians"
+	}
+	event_image = {
+		trigger = { always = yes }
+		video = "unspecific_signed_contract"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/decolonization_event.dds"
+
+	title = ztr_decolonization.72.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { ztr_decolonization_is_phase_4 = yes } desc = ztr_decolonization.72.d_phase4 }
+			triggered_desc = { trigger = { ztr_decolonization_is_phase_3 = yes } desc = ztr_decolonization.72.d_phase3 }
+			triggered_desc = { trigger = { always = yes } desc = ztr_decolonization.72.d_phase2 }
+		}
+	}
+
+	duration = 3
+
+	trigger = {
+		ztr_can_decolonize_haiti = yes
+		NOT = { has_variable = ztr_haiti_decolonization_cd }
+	}
+
+	immediate = {
+		cu:afro_antillean = { save_scope_as = ztr_decolonization_culture_scope }
+	}
+
+	# Option A: Grant Independence (Phase 3+)
+	option = {
+		name = ztr_decolonization.72.a
+		trigger = { ztr_decolonization_is_phase_3 = yes }
+		ai_chance = { base = 50 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -5 } }
+		if = {
+			limit = { infamy > 10 }
+			change_infamy = -5
+		}
+		ztr_define_haiti = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:HAI }
+		create_bidirectional_truce = { country = c:HAI months = 120 }
+		c:HAI = { change_relations = { country = root value = 50 } }
+	}
+
+	# Option B: Reject Independence
+	option = {
+		name = ztr_decolonization.72.b
+		trigger = {
+			OR = {
+				NOT = { ztr_decolonization_is_phase_4 = yes }
+				cu:afro_antillean = { culture_current_fervor < 60 }
+				exists = c:HAI
+			}
+		}
+		default_option = yes
+		ai_chance = { base = 10 }
+		custom_tooltip = ztr_decolonization_pressure_increase_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = 5 } }
+		if = {
+			limit = { infamy < 50 }
+			change_infamy = 5
+		}
+		else = {
+			change_infamy = 3
+		}
+		cu:afro_antillean = { add_fervor = 15 }
+		set_variable = { name = ztr_haiti_decolonization_cd years = 3 }
+	}
+
+	# Option C: Create as Colony
+	option = {
+		name = ztr_decolonization.c
+		trigger = {
+			NOT = { ztr_decolonization_is_phase_4 = yes }
+			country_rank >= rank_value:major_power
+			NOT = { exists = c:HAI }
+		}
+		ai_chance = { base = 30 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -5 } }
+		if = {
+			limit = { infamy > 10 }
+			change_infamy = -2
+		}
+		ztr_define_haiti = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:HAI }
+		create_bidirectional_truce = { country = c:HAI months = 120 }
+		create_diplomatic_pact = { country = c:HAI type = puppet }
+		c:HAI = { change_relations = { country = root value = 25 } }
+		cu:afro_antillean = { add_fervor = 20 }
+		c:HAI = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
+	}
+
+	# Option E: War of Independence (Phase 4 + high fervor)
+	option = {
+		name = ztr_decolonization.e
+		trigger = {
+			ztr_decolonization_is_phase_4 = yes
+			cu:afro_antillean = { culture_current_fervor >= 60 }
+			NOT = { exists = c:HAI }
+		}
+		ai_chance = { base = 5 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_15_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -15 } }
+		if = {
+			limit = { infamy < 50 }
+			change_infamy = 5
+		}
+		else = {
+			change_infamy = 3
+		}
+		ztr_define_haiti = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:HAI }
+		create_diplomatic_play = {
+			target_country = c:HAI
+			type = dp_annex_war
+		}
+		set_variable = { name = ztr_haiti_decolonization_cd years = 5 }
+	}
+}
+
+# Dominican Decolonization
+ztr_decolonization.73 = {
+	dlc = dlc_tech_res
+	type = country_event
+	placement = ROOT
+	event_image = {
+		trigger = { ztr_decolonization_is_phase_4 = yes }
+		video = "southamerica_war_civilians"
+	}
+	event_image = {
+		trigger = { ztr_decolonization_is_phase_3 = yes }
+		video = "southamerica_war_civilians"
+	}
+	event_image = {
+		trigger = { always = yes }
+		video = "unspecific_signed_contract"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/decolonization_event.dds"
+
+	title = ztr_decolonization.73.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { ztr_decolonization_is_phase_4 = yes } desc = ztr_decolonization.73.d_phase4 }
+			triggered_desc = { trigger = { ztr_decolonization_is_phase_3 = yes } desc = ztr_decolonization.73.d_phase3 }
+			triggered_desc = { trigger = { always = yes } desc = ztr_decolonization.73.d_phase2 }
+		}
+	}
+
+	duration = 3
+
+	trigger = {
+		ztr_can_decolonize_dominican_republic = yes
+		NOT = { has_variable = ztr_dominican_republic_decolonization_cd }
+	}
+
+	immediate = {
+		cu:caribeno = { save_scope_as = ztr_decolonization_culture_scope }
+	}
+
+	# Option A: Grant Independence (Phase 3+)
+	option = {
+		name = ztr_decolonization.73.a
+		trigger = { ztr_decolonization_is_phase_3 = yes }
+		ai_chance = { base = 50 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -5 } }
+		if = {
+			limit = { infamy > 10 }
+			change_infamy = -5
+		}
+		ztr_define_dominican_republic = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:DOM }
+		create_bidirectional_truce = { country = c:DOM months = 120 }
+		c:DOM = { change_relations = { country = root value = 50 } }
+	}
+
+	# Option B: Reject Independence
+	option = {
+		name = ztr_decolonization.73.b
+		trigger = {
+			OR = {
+				NOT = { ztr_decolonization_is_phase_4 = yes }
+				cu:caribeno = { culture_current_fervor < 60 }
+				exists = c:DOM
+			}
+		}
+		default_option = yes
+		ai_chance = { base = 10 }
+		custom_tooltip = ztr_decolonization_pressure_increase_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = 5 } }
+		if = {
+			limit = { infamy < 50 }
+			change_infamy = 5
+		}
+		else = {
+			change_infamy = 3
+		}
+		cu:caribeno = { add_fervor = 15 }
+		set_variable = { name = ztr_dominican_republic_decolonization_cd years = 3 }
+	}
+
+	# Option C: Create as Colony
+	option = {
+		name = ztr_decolonization.c
+		trigger = {
+			NOT = { ztr_decolonization_is_phase_4 = yes }
+			country_rank >= rank_value:major_power
+			NOT = { exists = c:DOM }
+		}
+		ai_chance = { base = 30 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -5 } }
+		if = {
+			limit = { infamy > 10 }
+			change_infamy = -2
+		}
+		ztr_define_dominican_republic = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:DOM }
+		create_bidirectional_truce = { country = c:DOM months = 120 }
+		create_diplomatic_pact = { country = c:DOM type = puppet }
+		c:DOM = { change_relations = { country = root value = 25 } }
+		cu:caribeno = { add_fervor = 20 }
+		c:DOM = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
+	}
+
+	# Option E: War of Independence (Phase 4 + high fervor)
+	option = {
+		name = ztr_decolonization.e
+		trigger = {
+			ztr_decolonization_is_phase_4 = yes
+			cu:caribeno = { culture_current_fervor >= 60 }
+			NOT = { exists = c:DOM }
+		}
+		ai_chance = { base = 5 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_15_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -15 } }
+		if = {
+			limit = { infamy < 50 }
+			change_infamy = 5
+		}
+		else = {
+			change_infamy = 3
+		}
+		ztr_define_dominican_republic = yes
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:DOM }
+		create_diplomatic_play = {
+			target_country = c:DOM
+			type = dp_annex_war
+		}
+		set_variable = { name = ztr_dominican_republic_decolonization_cd years = 5 }
+	}
+}
+
+# Papua New Guinean Decolonization
+ztr_decolonization.74 = {
+	dlc = dlc_tech_res
+	type = country_event
+	placement = ROOT
+	event_image = {
+		trigger = { ztr_decolonization_is_phase_4 = yes }
+		video = "unspecific_signed_contract"
+	}
+	event_image = {
+		trigger = { ztr_decolonization_is_phase_3 = yes }
+		video = "unspecific_politicians_arguing"
+	}
+	event_image = {
+		trigger = { always = yes }
+		video = "unspecific_politicians_arguing"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/decolonization_event.dds"
+
+	title = ztr_decolonization.74.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { ztr_decolonization_is_phase_4 = yes } desc = ztr_decolonization.74.d_phase4 }
+			triggered_desc = { trigger = { ztr_decolonization_is_phase_3 = yes } desc = ztr_decolonization.74.d_phase3 }
+			triggered_desc = { trigger = { always = yes } desc = ztr_decolonization.74.d_phase2 }
+		}
+	}
+
+	duration = 3
+
+	trigger = {
+		ztr_can_decolonize_papua_new_guinea = yes
+		NOT = { has_variable = ztr_papua_new_guinea_decolonization_cd }
+	}
+
+	immediate = {
+		cu:melanesian = { save_scope_as = ztr_decolonization_culture_scope }
+	}
+
+	# Option A: Grant Independence (Phase 3+)
+	option = {
+		name = ztr_decolonization.74.a
+		trigger = { ztr_decolonization_is_phase_3 = yes }
+		ai_chance = { base = 50 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -5 } }
+		if = {
+			limit = { infamy > 10 }
+			change_infamy = -5
+		}
+		custom_tooltip = ztr_release_papua_new_guinea_tt
+		hidden_effect = { ztr_define_papua_new_guinea = yes }
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZPG }
+		create_bidirectional_truce = { country = c:ZPG months = 120 }
+		c:ZPG = { change_relations = { country = root value = 50 } }
+	}
+
+	# Option B: Reject Independence
+	option = {
+		name = ztr_decolonization.74.b
+		trigger = {
+			OR = {
+				NOT = { ztr_decolonization_is_phase_4 = yes }
+				cu:melanesian = { culture_current_fervor < 60 }
+				exists = c:ZPG
+			}
+		}
+		default_option = yes
+		ai_chance = { base = 10 }
+		custom_tooltip = ztr_decolonization_pressure_increase_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = 5 } }
+		if = {
+			limit = { infamy < 50 }
+			change_infamy = 5
+		}
+		else = {
+			change_infamy = 3
+		}
+		cu:melanesian = { add_fervor = 15 }
+		set_variable = { name = ztr_papua_new_guinea_decolonization_cd years = 3 }
+	}
+
+	# Option C: Create as Colony
+	option = {
+		name = ztr_decolonization.c
+		trigger = {
+			NOT = { ztr_decolonization_is_phase_4 = yes }
+			country_rank >= rank_value:major_power
+			NOT = { exists = c:ZPG }
+		}
+		ai_chance = { base = 30 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_5_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -5 } }
+		if = {
+			limit = { infamy > 10 }
+			change_infamy = -2
+		}
+		custom_tooltip = ztr_release_papua_new_guinea_tt
+		hidden_effect = { ztr_define_papua_new_guinea = yes }
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZPG }
+		create_bidirectional_truce = { country = c:ZPG months = 120 }
+		create_diplomatic_pact = { country = c:ZPG type = puppet }
+		c:ZPG = { change_relations = { country = root value = 25 } }
+		cu:melanesian = { add_fervor = 20 }
+		c:ZPG = { set_variable = { name = ztr_decolonization_subject_cd years = 4 } }
+	}
+
+	# Option E: War of Independence (Phase 4 + high fervor)
+	option = {
+		name = ztr_decolonization.e
+		trigger = {
+			ztr_decolonization_is_phase_4 = yes
+			cu:melanesian = { culture_current_fervor >= 60 }
+			NOT = { exists = c:ZPG }
+		}
+		ai_chance = { base = 5 }
+		custom_tooltip = ztr_decolonization_pressure_decrease_15_tt
+		hidden_effect = { change_variable = { name = ztr_decolonization_pressure_var add = -15 } }
+		if = {
+			limit = { infamy < 50 }
+			change_infamy = 5
+		}
+		else = {
+			change_infamy = 3
+		}
+		custom_tooltip = ztr_release_papua_new_guinea_tt
+		hidden_effect = { ztr_define_papua_new_guinea = yes }
+		ztr_decolonization_renounce_claims_effect = { COUNTRY = c:ZPG }
+		create_diplomatic_play = {
+			target_country = c:ZPG
+			type = dp_annex_war
+		}
+		set_variable = { name = ztr_papua_new_guinea_decolonization_cd years = 5 }
 	}
 }

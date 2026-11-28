@@ -125,6 +125,7 @@ molecular_biology = {
 
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_molecular_biology # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -143,6 +144,7 @@ penicillin = {
 	
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_penicillin # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -374,6 +376,7 @@ vaccination_campaigns = {
 
     ai_weight = {
         value = 1
+    	multiply = ztr_patent_ai_tech_vaccination_campaigns # patents: strong sectors first (ztr_modern_research)
     }
 }
 
@@ -455,7 +458,17 @@ prefabricated_concrete_buildings = {
 		value = 1
 		if = {
 			limit = { has_strategy = ai_strategy_industrial_expansion }
-			add = 1
+			add = 6
+		}
+		if = {
+			limit = {
+				OR = {
+					c:CHI ?= ROOT
+					c:JAP ?= ROOT
+					c:KOR ?= ROOT
+				}
+			}
+			add = 5
 		}
 		if = {
 			limit = {
@@ -498,9 +511,13 @@ neuroscience = {
 		state_mortality_turmoil_mult = -0.1
 		state_bureaucracy_population_base_cost_factor_mult = -0.1
 		state_pop_qualifications_mult = 0.05
+		state_education_access_add = 0.05
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_neuroscience # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 software_tech = {
@@ -516,7 +533,10 @@ software_tech = {
 	modifier = {
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_software_tech # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 multinational_corporations = {
@@ -612,6 +632,7 @@ networking_protocols = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_networking_protocols # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -630,6 +651,7 @@ telecommunications = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_telecommunications # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -676,6 +698,7 @@ genetic_disease_screening = {
 
     ai_weight = {
         value = 1
+    	multiply = ztr_patent_ai_tech_genetic_disease_screening # patents: strong sectors first (ztr_modern_research)
     }
 }
 
@@ -767,6 +790,7 @@ genetic_engineering = {
 
     ai_weight = {
         value = 1
+    	multiply = ztr_patent_ai_tech_genetic_engineering # patents: strong sectors first (ztr_modern_research)
     }
 }
 
@@ -784,6 +808,7 @@ mass_entertainment = {
 		building_elgar_opera_throughput_add = -0.05 # Blockbuster Pm should balance this malus
 		building_manzoni_publishing_industry_throughput_add = 0.1
 		country_authority_mult = 0.1
+		state_education_access_add = 0.05
 	}
 
 	ai_weight = {
@@ -831,6 +856,7 @@ advanced_medical_imaging = {
 
     ai_weight = {
         value = 1
+    	multiply = ztr_patent_ai_tech_advanced_medical_imaging # patents: strong sectors first (ztr_modern_research)
     }
 }
 
@@ -850,7 +876,10 @@ machine_learning = {
 		software_development_paradigms
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_machine_learning # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 data_processing = {
@@ -867,6 +896,7 @@ data_processing = {
 
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_data_processing # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -882,7 +912,10 @@ software_development_paradigms = {
 	modifier = {
 
 	}
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_software_development_paradigms # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 operating_systems = {
@@ -903,6 +936,7 @@ operating_systems = {
 
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_operating_systems # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -917,6 +951,7 @@ digital_infrastructure = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_digital_infrastructure # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -936,6 +971,7 @@ electronic_payment_systems = {
 
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_electronic_payment_systems # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1012,6 +1048,7 @@ mri_development = {
 
     ai_weight = {
         value = 1
+    	multiply = ztr_patent_ai_tech_mri_development # patents: strong sectors first (ztr_modern_research)
     }
 }
 
@@ -1051,6 +1088,7 @@ videogames = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_videogames # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1087,6 +1125,7 @@ genomic_sequencing = {
 
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_genomic_sequencing # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1161,6 +1200,7 @@ interactive_media = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_interactive_media # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1170,7 +1210,8 @@ internet = {
 	category = society
 
 	modifier = {
-		state_expected_sol_from_literacy = 1
+		state_expected_sol_from_literacy = 2
+		state_education_access_add = 0.05
 	}
 	
 	unlocking_technologies = {
@@ -1181,6 +1222,7 @@ internet = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_internet # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1199,6 +1241,7 @@ cloud_computing = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_cloud_computing # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1220,6 +1263,7 @@ targeted_immunotherapy = {
 
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_targeted_immunotherapy # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1237,7 +1281,10 @@ crispr_gene_editing = {
 		state_dependent_wage_mult = 0.1
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_crispr_gene_editing # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 artificial_intelligence = {
@@ -1257,7 +1304,10 @@ artificial_intelligence = {
 		building_throughput_add = 0.05
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_artificial_intelligence # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 e_commerce = {
@@ -1276,6 +1326,7 @@ e_commerce = {
 
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_e_commerce # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1295,7 +1346,10 @@ algorithmic_dispatch = {
 		# state_market_access_price_impact = 0.05
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_algorithmic_dispatch # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 big_data_analytics = {
@@ -1313,6 +1367,7 @@ big_data_analytics = {
 		building_economy_of_scale_level_cap_add = 10
     }
 
+    	multiply = ztr_patent_ai_tech_big_data_analytics # patents: strong sectors first (ztr_modern_research)
     ai_weight = { value = 1 }
 }
 
@@ -1348,7 +1403,10 @@ app_economy = {
 		interactive_media
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_app_economy # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 social_media = {
@@ -1358,6 +1416,7 @@ social_media = {
 	modifier = {
 		country_influence_mult = 0.1
 		state_expected_sol_from_literacy = 1
+		state_education_access_add = 0.05
 	}
 	unlocking_technologies = {
 		internet
@@ -1365,6 +1424,7 @@ social_media = {
 		
 	ai_weight = {
 		value = 1
+		multiply = ztr_patent_ai_tech_social_media # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1404,7 +1464,10 @@ virtual_reality = {
 		country_influence_mult = 0.05
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_virtual_reality # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 agentic_ai = {
@@ -1425,7 +1488,10 @@ agentic_ai = {
 		building_office_throughput_add = 0.05
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_agentic_ai # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 artificial_general_intelligence = {
@@ -1442,7 +1508,10 @@ artificial_general_intelligence = {
 		building_throughput_add = 0.05
 	}
 
-	ai_weight = { value = 1 }
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_artificial_general_intelligence # patents: strong sectors first (ztr_modern_research)
+	}
 }
 
 # neural_interfaces = {

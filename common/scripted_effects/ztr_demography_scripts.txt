@@ -314,6 +314,28 @@ ztr_demography_start_100 = {
 	ztr_demography_forced_start = yes
 }
 
+# Decolonized country: 0 in Africa and the Middle East, 100 elsewhere (South and Southeast Asia).
+# An existing country (a puppet made independent, a definition run again) keeps its score.
+ztr_demography_start_decolonized = {
+	if = {
+		limit = { ztr_demography_is_new_country = yes }
+		if = {
+			limit = {
+				OR = {
+					is_in_geographic_region = geographic_region_subsaharan_africa
+					is_in_geographic_region = geographic_region_north_africa_egypt
+					is_in_geographic_region = geographic_region_middle_east
+				}
+			}
+			set_variable = { name = ztr_demography_progress_var value = 0 }
+		}
+		else = {
+			set_variable = { name = ztr_demography_progress_var value = 100 }
+		}
+		ztr_demography_forced_start = yes
+	}
+}
+
 ztr_demography_forced_start = {
 	ztr_demography_reset_history = yes
 	ztr_demography_apply_stage = yes

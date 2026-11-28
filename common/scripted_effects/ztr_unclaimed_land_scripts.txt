@@ -1,0 +1,111 @@
+﻿# Closes the map at the first discovery of decolonization: every state of a decentralized nation goes to
+# 1. nearest neighbour: the owner of the most populous other state in its state region
+# 2. strongest neighbour: the owner with the most prestige across its land border
+# 3. first world power: the UN permanent member with the most prestige (else any country), for land no claimant can reach
+# Steps 1-2 repeat ring by ring, so inner land goes to whoever reached its border first
+# Sets ztr_unclaimed_states_gained on each receiver; the caller shows or clears it
+ztr_fill_unclaimed_land = {
+	if = {
+		limit = {
+			any_country = { has_modifier = ztr_onu_permanent_member }
+		}
+		ordered_country = {
+			limit = { has_modifier = ztr_onu_permanent_member }
+			order_by = prestige
+			save_scope_as = ztr_unclaimed_world_power
+		}
+	}
+	else = {
+		ordered_country = {
+			limit = { NOT = { is_country_type = decentralized } }
+			order_by = prestige
+			save_scope_as = ztr_unclaimed_world_power
+		}
+	}
+	# Each pass assigns at least one state; the pass cap stops the loop if a transfer is ever refused
+	set_global_variable = { name = ztr_unclaimed_land_passes value = 0 }
+	while = {
+		limit = {
+			global_var:ztr_unclaimed_land_passes < 100
+			any_state = { ztr_unclaimed_state_has_claimant = yes }
+		}
+		change_global_variable = { name = ztr_unclaimed_land_passes add = 1 }
+		every_state = {
+			limit = { ztr_unclaimed_state_has_claimant = yes }
+			if = {
+				limit = {
+					state_region = {
+						any_scope_state = { ztr_is_claimant_state = yes }
+					}
+				}
+				state_region = {
+					ordered_scope_state = {
+						limit = { ztr_is_claimant_state = yes }
+						order_by = state_population
+						owner = { save_temporary_scope_as = ztr_unclaimed_owner }
+					}
+				}
+			}
+			else = {
+				ordered_neighbouring_state = {
+					limit = { ztr_is_claimant_state = yes }
+					order_by = owner.prestige
+					owner = { save_temporary_scope_as = ztr_unclaimed_owner }
+				}
+			}
+			set_variable = {
+				name = ztr_unclaimed_target
+				value = scope:ztr_unclaimed_owner
+			}
+		}
+		# Transfers only after the whole ring is marked, so this pass does not reach further
+		ztr_transfer_unclaimed_states = yes
+	}
+	remove_global_variable = ztr_unclaimed_land_passes
+	# Islands and enclosed land without claimants
+	if = {
+		limit = { exists = scope:ztr_unclaimed_world_power }
+		every_state = {
+			limit = { ztr_is_unclaimed_state = yes }
+			set_variable = {
+				name = ztr_unclaimed_target
+				value = scope:ztr_unclaimed_world_power
+			}
+		}
+		ztr_transfer_unclaimed_states = yes
+	}
+}
+
+# Removes the counts of states gained, once shown or when nobody will see them
+ztr_clear_unclaimed_land_count = {
+	every_country = {
+		limit = { has_variable = ztr_unclaimed_states_gained }
+		remove_variable = ztr_unclaimed_states_gained
+	}
+}
+
+# Moves every marked state to its target and counts the states each country gains
+ztr_transfer_unclaimed_states = {
+	every_state = {
+		limit = { has_variable = ztr_unclaimed_target }
+		var:ztr_unclaimed_target = {
+			save_temporary_scope_as = ztr_unclaimed_owner
+			if = {
+				limit = { has_variable = ztr_unclaimed_states_gained }
+				change_variable = {
+					name = ztr_unclaimed_states_gained
+					add = 1
+				}
+			}
+			else = {
+				set_variable = {
+					name = ztr_unclaimed_states_gained
+					value = 1
+				}
+			}
+		}
+		# Removed before the transfer: the state may merge with the target's state in the region
+		remove_variable = ztr_unclaimed_target
+		set_state_owner = scope:ztr_unclaimed_owner
+	}
+}

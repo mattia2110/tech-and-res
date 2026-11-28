@@ -43,25 +43,14 @@ ztr_main_script_on_yearly_pulse = {
 			limit = {
 				any_scope_state = {
 					is_capital = no
-					OR = {
-						has_building = building_research_center
-						has_building = building_fusion_power_plant
-						has_building = building_modern_state_baseline
-					}
-					count > 0
+					has_building = building_modern_state_baseline
 				}
 			}
 			every_scope_state = {
 				limit = {
 					is_capital = no
-					OR = {
-						has_building = building_research_center
-						has_building = building_fusion_power_plant
-						has_building = building_modern_state_baseline
-					}
+					has_building = building_modern_state_baseline
 				}
-				remove_building = building_research_center
-				remove_building = building_fusion_power_plant
 				remove_building = building_modern_state_baseline
 			}
 		}
@@ -184,36 +173,13 @@ ztr_main_script_on_yearly_pulse = {
 
 ztr_decolonization_age_on_yearly_pulse = {
 	effect = {
+		# The age starts at the first discovery of decolonization (on_acquired_technology_decolonization)
 		if = {
-			limit = {
-				has_game_rule = allow_ztr_decolonization_content
-				any_country = {
-					has_technology_researched = decolonization
-				}
-				NOT = {
-					ztr_decolonization_age_active = yes
-				}
-			}
-			# First time: initialize the global variable and announce the decolonization age
-			set_global_variable = {
-				name = ztr_global_decolonization_pressure_var
-				value = 0
-			}
-			every_country = {
-				limit = {
-					country_rank >= rank_value:minor_power
-				}
-				trigger_event = {
-					id = ztr_decolonization.1
-				}
-			}
-		}
-		else_if = {
 			limit = {
 				has_game_rule = allow_ztr_decolonization_content
 				ztr_decolonization_age_active = yes
 			}
-			# Subsequent years: recalculate global decolonization pressure
+			# Recalculate global decolonization pressure
 			ztr_calculate_global_decolonization_pressure = yes
 		}
 		else_if = {
@@ -684,7 +650,7 @@ ztr_two_chinas_on_diplo_play_war_start = {
 		if = {
 			limit = {
 				has_global_variable = ztr_two_chinas_reckoning_active
-				is_diplomatic_play_type = dp_annex_war
+				is_diplomatic_play_type = dp_ztr_chinese_civil_war
 				exists = c:CHI
 				exists = c:ZFC
 				OR = {
@@ -720,6 +686,49 @@ ztr_two_chinas_on_diplo_play_war_start = {
 on_acquired_technology = {
 	on_actions = {
 		on_acquired_technology_deposits
+		on_acquired_technology_decolonization
+	}
+}
+
+# First discovery of decolonization: unclaimed land filled and, with the rule on, the decolonization age announced
+on_acquired_technology_decolonization = {
+	trigger = {
+		has_game_started = yes
+		has_technology_researched = decolonization
+		NOT = { has_global_variable = ztr_unclaimed_land_filled }
+	}
+	effect = {
+		set_global_variable = ztr_unclaimed_land_filled
+		ztr_fill_unclaimed_land = yes
+		if = {
+			limit = {
+				has_game_rule = allow_ztr_decolonization_content
+				NOT = { ztr_decolonization_age_active = yes }
+			}
+			set_global_variable = {
+				name = ztr_global_decolonization_pressure_var
+				value = 0
+			}
+			# ztr_decolonization.1 shows the states gained and clears the count
+			every_country = {
+				limit = {
+					country_rank >= rank_value:minor_power
+				}
+				trigger_event = {
+					id = ztr_decolonization.1
+				}
+			}
+			every_country = {
+				limit = {
+					has_variable = ztr_unclaimed_states_gained
+					country_rank < rank_value:minor_power
+				}
+				remove_variable = ztr_unclaimed_states_gained
+			}
+		}
+		else = {
+			ztr_clear_unclaimed_land_count = yes
+		}
 	}
 }
 
@@ -826,5 +835,30 @@ ztr_development_on_monthly_pulse = {
 	}
 	effect = {
 		ztr_development_initialize = yes
+	}
+}
+
+on_building_built = {
+	on_actions = {
+		ztr_fusion_on_building_built
+	}
+}
+
+# Root = building: inauguration event for the first fusion plant of a country (D32)
+ztr_fusion_on_building_built = {
+	trigger = {
+		is_building_type = building_fusion_power_plant
+		owner ?= {
+			NOT = { has_variable = ztr_fusion_plant_built }
+		}
+	}
+	effect = {
+		owner = {
+			set_variable = ztr_fusion_plant_built
+			trigger_event = {
+				id = ztr_technology.11
+				popup = yes
+			}
+		}
 	}
 }

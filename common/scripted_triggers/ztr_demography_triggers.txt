@@ -36,7 +36,17 @@ ztr_demographic_open_to_immigration = {
 	}
 }
 
-# Applied demographic stage is $STAGE$ (0-8)
+# Created or revived now: no history yet, fewer than two recorded years, or no pulse while it was annexed
+ztr_demography_is_new_country = {
+	OR = {
+		NOT = { has_variable = ztr_demography_last_year_var }
+		NOT = { has_variable = ztr_demography_history_samples_var }
+		var:ztr_demography_history_samples_var < 2
+		ztr_demography_years_elapsed > 2
+	}
+}
+
+# Applied demographic stage is $STAGE$ (1-9)
 ztr_demography_has_stage = {
 	var:ztr_demography_applied_stage_var ?= $STAGE$
 }

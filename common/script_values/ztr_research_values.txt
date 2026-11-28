@@ -1,14 +1,11 @@
-﻿# Research Center pace
+﻿# Research Center values
 #
-# country_research_progress is the speed at which the national Research Center
-# pushes its projects forward. je_research_center scales the modifier of the chosen
-# philosophy by it (scaling_modifiers_while_active): ztr_research_center_independent_modifier
-# (+4 max innovation, -1% tech spread per point) or ztr_research_center_absorption_modifier
-# (+3% tech spread per point).
+# je_research_center scales ztr_research_agreement_modifier (+1% tech spread) by the research agreement points and
+# ztr_research_agreement_speed_modifier (+5% research speed) by the shared research points. The programmes run on the patents (ztr_programme_pace_* in ztr_patent_values.txt).
 #
 # All values in this file are country scope.
 
-# --- Component 1: academic base ---------------------------------------------
+# --- Academic base -----------------------------------------------------------
 # Highest country_has_academic_base_level_* satisfied (see
 # common/scripted_triggers/ztr_literacy_trigger.txt), 0 when none of them is.
 # Evaluated from the top down so the first match wins.
@@ -58,17 +55,7 @@ ztr_academic_base_level = {
 	}
 }
 
-# --- Component 2: economic development --------------------------------------
-# Development level (je_development) + 2, so 2 before the first classification.
-ztr_development_level = {
-	value = 2
-	if = {
-		limit = { has_variable = ztr_development_level_var }
-		add = var:ztr_development_level_var
-	}
-}
-
-# --- Component 3: research agreements ---------------------------------------
+# --- Research agreements -------------------------------------------------------
 # Scientific weight of a country: insignificant and unrecognized 0, minor 1,
 # major 2, great 3, superpower 4.
 ztr_research_rank_step = {
@@ -117,27 +104,53 @@ ztr_research_agreements_max = {
 	}
 }
 
-# Ceiling on the Research Capacity coming from agreements: 6, 8 with Funded Research Projects.
+# Ceiling on the agreement points (1 point = +1% tech spread): 25, +2 per full 50 million inhabitants (D28)
 ztr_research_agreements_cap = {
-	value = 6
-	if = {
-		limit = { has_technology_researched = funded_research_projects }
-		add = 2
-	}
+	value = total_population
+	divide = 50000000
+	floor = yes
+	multiply = 2
+	add = 25
+}
+
+# Weekly cost of the agreements in force: 0.05% of the yearly GDP each (D28), scales ztr_research_agreement_cost_modifier
+ztr_research_agreements_cost = {
+	value = gdp
+	multiply = 0.0005
+	divide = 52
+	multiply = ztr_research_agreements_num
 }
 
 # Points this country gets from an agreement with scope:ztr_ra_partner.
-# 2 from an equal or larger partner, 2 / (1 + rank gap) from a smaller one,
+# 4 from an equal partner, 4 + 2 per rank step from a larger one, 4 - 1 per rank step (at least 1) from a smaller one,
 # times 0.25 at neutral relations up to 1 at 100.
 ztr_research_agreement_weight = {
-	value = 2
+	value = 4
 	if = {
+		limit = { ztr_research_rank_step < scope:ztr_ra_partner.ztr_research_rank_step }
+		add = {
+			value = scope:ztr_ra_partner.ztr_research_rank_step
+			subtract = ztr_research_rank_step
+			multiply = 2
+		}
+	}
+	else_if = {
 		limit = { ztr_research_rank_step > scope:ztr_ra_partner.ztr_research_rank_step }
-		divide = {
+		subtract = {
 			value = ztr_research_rank_step
 			subtract = scope:ztr_ra_partner.ztr_research_rank_step
-			add = 1
 		}
+		min = 1
+	}
+	# Know-how: +1 per 15 technologies the partner is ahead, at most 8; not for an AI without industrial expansion (D7)
+	if = {
+		limit = {
+			OR = {
+				is_ai = no
+				has_strategy = ai_strategy_industrial_expansion
+			}
+		}
+		add = ztr_research_agreement_know_how
 	}
 	multiply = {
 		value = "relations(scope:ztr_ra_partner)"
@@ -146,6 +159,15 @@ ztr_research_agreement_weight = {
 		multiply = 0.0075
 		add = 0.25
 	}
+}
+
+# Technologies the partner is ahead, in points: 1 per 15, 0-8
+ztr_research_agreement_know_how = {
+	value = scope:ztr_ra_partner.techs_researched
+	subtract = techs_researched
+	divide = 15
+	min = 0
+	max = 8
 }
 
 # Agreements in force
@@ -208,9 +230,95 @@ ztr_research_agreements_raw_without_other = {
 	}
 }
 
+# Points within the cap, then laws and Research Center production methods (country_ztr_research_agreements_mult);
+# the AI gain reads the capped raw points, not this
 ztr_research_agreements_points = {
 	value = ztr_research_agreements_raw
 	max = ztr_research_agreements_cap
+	multiply = { value = 1 add = modifier:country_ztr_research_agreements_mult }
+}
+
+# Research speed points: partners that already own the technology in research (ztr_ra_shared_points), no cap
+# (the agreement slots bound them), then laws and Research Center production methods; +5% research speed each
+ztr_research_agreements_shared_points = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_ra_shared_points }
+		value = var:ztr_ra_shared_points
+		multiply = { value = 1 add = modifier:country_ztr_research_agreements_mult }
+	}
+}
+
+# Research speed % from ztr_research_agreement_speed_modifier, shown in je_research_center
+ztr_research_agreements_shared_speed = {
+	value = ztr_research_agreements_shared_points
+	multiply = 5
+}
+
+# Research speed % added by laws and Research Center production methods, for the breakdown of ztr_ra_shared_tt
+ztr_research_agreements_shared_from_mult = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_ra_shared_points }
+		value = var:ztr_ra_shared_points
+		multiply = modifier:country_ztr_research_agreements_mult
+		multiply = 5
+	}
+}
+
+# Points added by laws and Research Center production methods, shown in the je_research_center breakdown
+ztr_research_agreements_from_mult = {
+	value = ztr_research_agreements_raw
+	max = ztr_research_agreements_cap
+	multiply = modifier:country_ztr_research_agreements_mult
+}
+
+# Increase of the agreement effects from country_ztr_research_agreements_mult (%), shown as "from other factors"
+ztr_research_agreements_mult_pct = {
+	value = modifier:country_ztr_research_agreements_mult
+	multiply = 100
+}
+
+# Part of it listed in ztr_ra_mult_sgui: keep in step with the laws (ztr_advanced_education.txt) and the Research Center PMs
+ztr_research_agreements_mult_known_pct = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_compulsory_secondary_school }
+		add = 10
+	}
+	if = {
+		limit = { has_law = law_type:law_public_universities }
+		add = 25
+	}
+	if = {
+		limit = {
+			any_scope_building = {
+				is_building_type = building_research_center
+				has_active_production_method = pm_research_center_medium
+			}
+		}
+		add = 10
+	}
+	if = {
+		limit = {
+			any_scope_building = {
+				is_building_type = building_research_center
+				has_active_production_method = pm_research_center_advanced
+			}
+		}
+		add = 20
+	}
+}
+
+# Sources the tooltip does not list by name
+ztr_research_agreements_mult_other_pct = {
+	value = ztr_research_agreements_mult_pct
+	subtract = ztr_research_agreements_mult_known_pct
+}
+
+# Tech spread % of ztr_research_agreement_modifier (1% per point), shown in je_research_center
+ztr_research_agreements_spread = {
+	value = ztr_research_agreements_points
 }
 
 # Points lost to the cap, shown in the je_research_center breakdown
@@ -220,36 +328,128 @@ ztr_research_agreements_over_cap = {
 	min = 0
 }
 
-# --- Result ------------------------------------------------------------------
-# Literate citizens share, also shown in the je_research_center breakdown.
-ztr_research_capacity_from_academic_base = {
-	value = ztr_academic_base_level
-	multiply = 2
-}
-
-# 2 points per academic base level (0-20), the development tier (2-10) and the
-# weighted research agreements (0-6, 0-8 with Funded Research Projects).
-# Range: 2-38. Not rounded, so a partial agreement still counts.
-country_research_progress = {
-	value = ztr_research_capacity_from_academic_base
-	add = ztr_development_level
-	add = ztr_research_agreements_points
+# --- Research Balance (je_research_center bar): a readout, it changes nothing ---
+# Weekly progress from our own research: innovation within its cap, with research speed
+ztr_rc_balance_research = {
+	value = modifier:country_weekly_innovation_add
+	max = modifier:country_weekly_innovation_max_add
 	min = 0
-}
-
-# Scale of each philosophy modifier in je_research_center: country_research_progress if active, else 0
-ztr_rc_independent_scale = {
-	value = 0
-	if = {
-		limit = { ztr_rc_has_independent_philosophy = yes }
-		value = country_research_progress
+	multiply = {
+		value = 1
+		add = modifier:country_tech_research_speed_mult
+		min = 0
 	}
 }
 
-ztr_rc_absorption_scale = {
+# Part of the spread that finds something to absorb: technologies behind the monthly leader / 30, 0-1
+ztr_rc_balance_usefulness = {
+	value = 1
+	if = {
+		limit = { has_global_variable = ztr_mm_tech_leader_value_var }
+		value = global_var:ztr_mm_tech_leader_value_var
+		subtract = techs_researched
+		divide = 30
+		min = 0
+		max = 1
+	}
+}
+
+# Weekly progress from tech spread: one spreading technology per category
+ztr_rc_balance_spread = {
+	value = modifier:country_tech_spread_add
+	min = 0
+	multiply = {
+		value = 1
+		add = modifier:country_tech_spread_mult
+		min = 0
+	}
+	multiply = 3
+	multiply = ztr_rc_balance_usefulness
+}
+
+ztr_rc_balance_total = {
+	value = ztr_rc_balance_research
+	add = ztr_rc_balance_spread
+}
+
+# Frontier Research share of the bar, 0-100: research / (research + spread)
+ztr_rc_frontier_balance = {
+	value = 50
+	if = {
+		limit = { ztr_rc_balance_total > 0.01 }
+		value = ztr_rc_balance_research
+		multiply = 100
+		divide = ztr_rc_balance_total
+	}
+	round = yes
+}
+
+# Technology Absorption share shown beside the bar: the rest of the stored value
+ztr_rc_absorption_balance = {
+	value = 50
+	if = {
+		limit = { has_variable = ztr_rc_balance }
+		value = 100
+		subtract = var:ztr_rc_balance
+	}
+}
+
+### Technology licences (treaty articles ztr_licence_*, D37). First values, to be calibrated on saves
+
+# The AI asks for a licence only above this national GDP (D33)
+ztr_strategic_licence_ai_gdp_threshold = 100000000
+
+# Licensor: willing by default, relations (-100..100) times the factor. Save of 2003: with -25 and 0.25
+# the score never rose above 0 and 4 licences were signed in 21 months
+# Positive only above relations 60, or with something else in the treaty
+ztr_licence_nuclear_reactor_score_base = -30
+ztr_licence_fusion_reactor_score_base = -30
+ztr_licence_score_relations_factor = 0.5
+# Weight of the article when an AI composes a treaty
+ztr_licence_proposal_weight = 5
+ztr_licence_score_hegemony = -100
+ztr_licence_score_proliferation = -150
+# Licensee
+ztr_licence_score_wanted = 50
+ztr_licence_score_own_programme = -100
+ztr_licence_score_enough_suppliers = -1000
+
+# Chance that an AI considers asking for the licence when it composes a treaty. Scope: the AI country
+ztr_licence_nuclear_reactor_ai_request = {
 	value = 0
 	if = {
-		limit = { ztr_rc_has_absorption_philosophy = yes }
-		value = country_research_progress
+		limit = {
+			has_research_center = yes
+			has_technology_researched = nuclear_reactor
+			NOT = { has_variable = ztr_nuclear_reactor_licence }
+			gdp >= ztr_strategic_licence_ai_gdp_threshold
+			ztr_programme_top5_reactor = no
+			is_at_war = no
+		}
+		value = 0.3
+		if = {
+			limit = { has_strategy = ai_strategy_industrial_expansion }
+			add = 0.7
+		}
+	}
+}
+
+# Chance that an AI considers asking for the licence when it composes a treaty. Scope: the AI country
+ztr_licence_fusion_reactor_ai_request = {
+	value = 0
+	if = {
+		limit = {
+			has_research_center = yes
+			has_technology_researched = nuclear_fusion_reactor
+			NOT = { has_variable = ztr_fusion_licence }
+			gdp >= ztr_strategic_licence_ai_gdp_threshold
+			ztr_programme_top5_fusion = no
+			is_at_war = no
+		}
+		value = 0.3
+		if = {
+			limit = { has_strategy = ai_strategy_industrial_expansion }
+			add = 0.7
+		}
 	}
 }

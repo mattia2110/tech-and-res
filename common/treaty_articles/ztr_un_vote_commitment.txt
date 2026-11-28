@@ -10,6 +10,15 @@ ztr_un_vote_commitment_support = {
 	mutual_exclusions = {
 		ztr_un_vote_commitment_against
 	}
+	flags = {
+		show_in_lens
+	}
+	# Lens: only great powers during a vote session (they ask the commitment)
+	show_in_lens = {
+		ztr_is_un_member = yes
+		country_rank = rank_value:great_power
+		has_global_variable = ztr_un_vote_in_progress
+	}
 	visible = {
 		ztr_is_un_member = yes
 	}
@@ -176,6 +185,15 @@ ztr_un_vote_commitment_against = {
 	usage_limit = once_per_side
 	mutual_exclusions = {
 		ztr_un_vote_commitment_support
+	}
+	flags = {
+		show_in_lens
+	}
+	# Lens: only great powers during a vote session (they ask the commitment)
+	show_in_lens = {
+		ztr_is_un_member = yes
+		country_rank = rank_value:great_power
+		has_global_variable = ztr_un_vote_in_progress
 	}
 	visible = {
 		ztr_is_un_member = yes

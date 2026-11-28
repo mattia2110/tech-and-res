@@ -1,0 +1,20 @@
+﻿# State scope: land still held by a decentralized nation
+ztr_is_unclaimed_state = {
+	owner ?= { is_country_type = decentralized }
+}
+
+# State scope: its owner can receive unclaimed land
+ztr_is_claimant_state = {
+	owner ?= { NOT = { is_country_type = decentralized } }
+}
+
+# State scope: unclaimed state with a claimant in its state region or across its land border
+ztr_unclaimed_state_has_claimant = {
+	ztr_is_unclaimed_state = yes
+	OR = {
+		state_region = {
+			any_scope_state = { ztr_is_claimant_state = yes }
+		}
+		any_neighbouring_state = { ztr_is_claimant_state = yes }
+	}
+}

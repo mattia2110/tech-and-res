@@ -145,9 +145,13 @@ ztr_un_iaea_investigation_valid = {
 ztr_un_iaea_has_paused_program = {
 	save_temporary_scope_as = ztr_un_iaea_paused_country
 	any_scope_treaty = {
+		# source_country only on the pause article: other articles are not directed
 		any_scope_article = {
-			has_type = pause_nuclear_weapons_development
-			source_country = scope:ztr_un_iaea_paused_country
+			trigger_if = {
+				limit = { has_type = pause_nuclear_weapons_development }
+				source_country = scope:ztr_un_iaea_paused_country
+			}
+			trigger_else = { always = no }
 		}
 	}
 }

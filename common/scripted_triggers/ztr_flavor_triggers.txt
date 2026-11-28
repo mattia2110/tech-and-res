@@ -204,3 +204,13 @@ ztr_two_chinas_final_war_possible = {
 		}
 	}
 }
+
+# Crossroads of the Middle Kingdom: the_future_of_china.100 ends in civil war if the Corporatists are one of
+# the two leading factions and the lead is 20 or less (tie order as in the event)
+ztr_china_civil_war_risk = {
+	OR = {
+		var:ztr_china_corporate_var >= var:ztr_china_federation_var
+		var:ztr_china_corporate_var >= var:ztr_china_technoconfucian_var
+	}
+	ztr_china_lead_margin <= 20
+}

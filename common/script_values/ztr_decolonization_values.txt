@@ -1149,15 +1149,16 @@ REPLACE:liberty_desire_weekly_change = {
 			}
 		}
 		add = {
+			# The scope here is the pact: the subject is second_country (vanilla checks the pact itself)
 			if = {
 				limit = {
-					has_radical_leftist_government = yes
+					ROOT.second_country ?= { has_radical_leftist_government = yes }
 				}
 				add = 0.5
 			}
 			if = {
 				limit = {
-					has_radical_leftist_economy = yes
+					ROOT.second_country ?= { has_radical_leftist_economy = yes }
 				}
 				add = 0.5
 			}

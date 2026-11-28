@@ -1,8 +1,18 @@
 ﻿# Building scope. Staffing scales the contribution of each operational silo.
 ztr_nuclear_silo_strength = {
 	value = 0
-	if = { limit = { has_active_production_method = pm_atomic_bomb } add = 3 }
-	if = { limit = { has_active_production_method = pm_hydrogen_bomb } add = 12 }
+	# One warhead PM: 12 with thermonuclear capability, 3 without
+	if = {
+		limit = {
+			has_active_production_method = pm_atomic_bomb
+			owner = { has_variable = thermonuclear_capability_var }
+		}
+		add = 12
+	}
+	else_if = {
+		limit = { has_active_production_method = pm_atomic_bomb }
+		add = 3
+	}
 	if = { limit = { has_active_production_method = pm_nuclear_stockpile_2 } add = 2 }
 	if = { limit = { has_active_production_method = pm_nuclear_stockpile_3 } add = 4 }
 	if = { limit = { has_active_production_method = pm_nuclear_bomber } add = 1 }
@@ -21,7 +31,6 @@ ztr_nuclear_attack_strength = {
 	if = {
 		limit = {
 			has_modifier = nuclear_capability
-			has_law_or_variant = law_type:law_uranium_full_usage
 			is_subject = no
 		}
 		every_scope_state = {
@@ -213,4 +222,26 @@ ztr_nuclear_defence_strength = {
 	multiply = 0.25
 
 	min = 0.01
+}
+
+# Country scope. Non-capital states hit by damage levels 2-4: fixed part plus a share of all states (level 5 hits every state)
+ztr_nuclear_struck_states_very_low = {
+	value = num_states
+	multiply = 0.10
+	round = yes
+	add = 1
+}
+
+ztr_nuclear_struck_states_low = {
+	value = num_states
+	multiply = 0.15
+	round = yes
+	add = 2
+}
+
+ztr_nuclear_struck_states_medium = {
+	value = num_states
+	multiply = 0.20
+	round = yes
+	add = 4
 }

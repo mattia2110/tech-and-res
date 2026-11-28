@@ -1,26 +1,72 @@
-﻿# First philosophy, without cooldown: independent research from 40 million literates
-ztr_rc_set_default_philosophy = {
-	if = {
-		limit = { country_has_academic_base_level_4 = yes }
-		set_variable = { name = ztr_rc_philosophy value = flag:independent }
-	}
-	else = {
-		set_variable = { name = ztr_rc_philosophy value = flag:absorption }
+﻿# Research Balance bar of je_research_center, monthly: a readout with no effect
+ztr_rc_sync_balance_bar = {
+	set_variable = { name = ztr_rc_balance value = ztr_rc_frontier_balance }
+	save_temporary_scope_as = ztr_rc_country
+	je:je_research_center ?= {
+		set_bar_progress = {
+			name = ztr_rc_frontier_bar
+			value = scope:ztr_rc_country.var:ztr_rc_balance
+		}
 	}
 }
 
-# Philosophy chosen from the Research Center panel; $PHILOSOPHY$ = independent or absorption
-ztr_rc_change_philosophy = {
-	set_variable = { name = ztr_rc_philosophy value = flag:$PHILOSOPHY$ }
-	set_variable = {
-		name = ztr_rc_philosophy_cooldown
-		years = 10
+# Monthly, global. A country keeps its Research Center whatever happens to the building: the seat follows the capital
+ztr_rc_monthly_seat_check = {
+	# Centers older than the variable
+	if = {
+		limit = { NOT = { has_global_variable = ztr_rc_institution_set } }
+		every_country = {
+			limit = {
+				any_scope_state = { has_research_center_target = yes }
+			}
+			set_variable = ztr_has_research_center
+		}
+		set_global_variable = ztr_rc_institution_set
+	}
+	# Seat lost with its state or left behind by the capital: rebuilt in the capital
+	every_country = {
+		limit = {
+			has_variable = ztr_has_research_center
+			capital = {
+				NOT = {
+					any_scope_building = { is_building_type = building_research_center }
+				}
+			}
+		}
+		capital = {
+			create_building = {
+				building = building_research_center
+				level = 1
+			}
+		}
+	}
+	# Any other building: taken with a state, or outside the capital. A first center under way is left alone
+	every_country = {
+		limit = {
+			any_scope_state = { has_building = building_research_center }
+		}
+		every_scope_state = {
+			limit = {
+				has_building = building_research_center
+				NOT = { has_modifier = research_center_site }
+				OR = {
+					is_capital = no
+					owner = {
+						NOT = { has_variable = ztr_has_research_center }
+					}
+				}
+			}
+			remove_building = building_research_center
+		}
 	}
 }
 
 # Research agreement entered into force between scope:ztr_ra_first and scope:ztr_ra_second
 ztr_research_agreement_signed_effect = {
 	ztr_research_agreement_order_partners = yes
+	# Research speed from the partner's technologies at once, not at the next monthly pulse
+	scope:ztr_ra_first = { ztr_ra_update_shared_research = yes }
+	scope:ztr_ra_second = { ztr_ra_update_shared_research = yes }
 	if = {
 		limit = { exists = scope:ztr_ra_larger }
 		# The larger partner gains a friendly lobby in the smaller one
@@ -113,20 +159,15 @@ ztr_research_agreement_declined_effect = {
 	}
 }
 
-# Monthly progress for je_fusion_reactor_research. Scope: country
+# Monthly progress of the four programme JEs: ztr_programme_progress_* (generated in ztr_patent_values.txt from
+# PROGRAMMES and PROGRAMME_MULTIPLIERS of ztr_patent_script.py), the same value shown in the JE text. Scope: country
 fusion_reactor_add_progress = {
-	# One point of progress per point of country_research_progress.
 	change_variable = {
 		name = fusion_reactor_var
-		add = {
-			value = country_research_progress
-			subtract = 14
-			min = 1
-		}
+		add = ztr_programme_progress_fusion
 	}
 }
 
-# Monthly progress for je_develop_nuclear_weapons.
 # Progress stops at 1200 (80% of goal_add_value) while any other complete condition is unmet.
 nuclear_development_add_progress = {
 	if = {
@@ -138,35 +179,7 @@ nuclear_development_add_progress = {
 		}
 		change_variable = {
 			name = nuclear_development_var
-			add = {
-				# Paused programs add zero without evaluating the unused gain.
-				value = 0
-				if = {
-					limit = { ztr_nuclear_research_paused = no }
-					value = country_research_progress
-					subtract = 5
-					min = 1
-					# The need to rush if rivals have nukes or if at war
-					if = {
-						limit = {
-							OR = {
-								any_rival_country = {
-									has_modifier = nuclear_capability
-								}
-								is_at_war = yes
-							}
-						}
-						multiply = 2
-					}
-					# A third of the pace until the required technology is researched
-					if = {
-						limit = {
-							NOT = { has_technology_researched = atomic_bomb }
-						}
-						divide = 3
-					}
-				}
-			}
+			add = ztr_programme_progress_atomic
 		}
 		if = {
 			limit = {
@@ -177,7 +190,6 @@ nuclear_development_add_progress = {
 	}
 }
 
-# Monthly progress for je_develop_thermonuclear_weapons.
 # Progress stops at 1600 (80% of goal_add_value) while any other complete condition is unmet.
 thermonuclear_development_add_progress = {
 	if = {
@@ -189,35 +201,7 @@ thermonuclear_development_add_progress = {
 		}
 		change_variable = {
 			name = thermonuclear_development_var
-			add = {
-				# Paused programs add zero without evaluating the unused gain.
-				value = 0
-				if = {
-					limit = { ztr_nuclear_research_paused = no }
-					value = country_research_progress
-					subtract = 5
-					min = 1
-					# The need to rush if rivals have the H bomb or if at war
-					if = {
-						limit = {
-							OR = {
-								any_rival_country = {
-									has_variable = thermonuclear_capability_var
-								}
-								is_at_war = yes
-							}
-						}
-						multiply = 3
-					}
-					# A third of the pace until the required technology is researched
-					if = {
-						limit = {
-							NOT = { has_technology_researched = second_nuclear_reactor }
-						}
-						divide = 3
-					}
-				}
-			}
+			add = ztr_programme_progress_thermo
 		}
 		if = {
 			limit = {
@@ -228,24 +212,11 @@ thermonuclear_development_add_progress = {
 	}
 }
 
-# Monthly progress for je_nuclear_power_program. Scope: country
-# The button asks for the atomic_bomb technology, not for warheads. A country that has
-# actually built and tested them already runs the enrichment plants, the production
-# reactors and the engineers, so it gets to civil power twice as fast.
+# Warheads double the pace: a country that built them already runs enrichment plants and production reactors.
 nuclear_power_add_progress = {
 	change_variable = {
 		name = ztr_nuclear_power_var
-		add = {
-			value = country_research_progress
-			subtract = 5
-			min = 1
-			if = {
-				limit = {
-					has_modifier = nuclear_capability
-				}
-				multiply = 2
-			}
-		}
+		add = ztr_programme_progress_reactor
 	}
 }
 
@@ -298,7 +269,7 @@ ztr_grant_nuclear_capability = {
 		}
 	}
 	if = {
-		limit = { has_technology_researched = hydrogen_bomb }
+		limit = { has_variable = ztr_hydrogen_bomb_licence }
 		set_variable = thermonuclear_capability_var
 	}
 	calculate_nuclear_strength_info = yes
@@ -316,6 +287,90 @@ ztr_grant_nuclear_capability = {
 		every_country = {
 			limit = { NOT = { this = scope:nuclear_country } }
 			trigger_event = nuclear_warfare_system.8
+		}
+	}
+}
+
+# A licence article enters into force (D37). Scope: the licensee
+ztr_strategic_licence_granted = {
+	set_variable = $LICENCE$
+	if = {
+		limit = { has_modifier = $MODIFIER$ }
+		remove_modifier = $MODIFIER$
+	}
+}
+
+# Monthly, global: the licence variable lasts while the technology is developed or supplied by a treaty.
+# Without a supplier no new plants, and $EVENT$ gives the throughput malus to who has some
+ztr_strategic_licence_check = {
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = $LICENCE$
+				has_modifier = $MODIFIER$
+			}
+		}
+		if = {
+			limit = {
+				ztr_strategic_licence_supplied = { DEVELOPER = $DEVELOPER$ ARTICLE = $ARTICLE$ }
+			}
+			set_variable = $LICENCE$
+			if = {
+				limit = { has_modifier = $MODIFIER$ }
+				remove_modifier = $MODIFIER$
+			}
+			ztr_strategic_licence_name_suppliers = { LICENCE = $LICENCE$ ARTICLE = $ARTICLE$ }
+		}
+		else_if = {
+			limit = { has_variable = $LICENCE$ }
+			remove_variable = $LICENCE$
+			ztr_strategic_licence_forget_suppliers = { LICENCE = $LICENCE$ }
+			if = {
+				limit = {
+					any_scope_building = { is_building_type = $BUILDING$ }
+				}
+				trigger_event = {
+					id = $EVENT$
+					popup = yes
+				}
+			}
+		}
+	}
+}
+
+# The suppliers named in the programme text (ztr_licence_*_source): up to two licensors. Scope: the licensee.
+# Only countries are kept: an article dies with its treaty, and the text names the article statically
+ztr_strategic_licence_forget_suppliers = {
+	remove_variable = $LICENCE$_licensor_1
+	remove_variable = $LICENCE$_licensor_2
+}
+
+ztr_strategic_licence_name_suppliers = {
+	ztr_strategic_licence_forget_suppliers = { LICENCE = $LICENCE$ }
+	save_scope_as = ztr_licence_named_holder
+	every_scope_treaty = {
+		limit = {
+			any_scope_article = {
+				has_type = $ARTICLE$
+				target_country = scope:ztr_licence_named_holder
+			}
+		}
+		random_scope_article = {
+			limit = {
+				has_type = $ARTICLE$
+				target_country = scope:ztr_licence_named_holder
+			}
+			save_scope_as = ztr_licence_named_article
+		}
+		scope:ztr_licence_named_holder = {
+			if = {
+				limit = { NOT = { has_variable = $LICENCE$_licensor_1 } }
+				set_variable = { name = $LICENCE$_licensor_1 value = scope:ztr_licence_named_article.source_country }
+			}
+			else_if = {
+				limit = { NOT = { has_variable = $LICENCE$_licensor_2 } }
+				set_variable = { name = $LICENCE$_licensor_2 value = scope:ztr_licence_named_article.source_country }
+			}
 		}
 	}
 }

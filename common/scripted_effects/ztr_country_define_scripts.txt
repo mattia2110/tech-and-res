@@ -31,6 +31,36 @@
 # Botswana ZBT tswana
 # Mali MAL bambara
 
+# Decolonized Africa, Middle East and Southeast Asia: autocracy with backward social laws, not the colonial power's
+# (Liberty about 25-28, Equality about 25). Scope: the new country, in create_country on_created.
+ztr_decolonization_autocratic_laws = {
+	if = {
+		limit = { NOT = { has_law = law_type:law_theocracy } }
+		activate_law = law_type:law_presidential_republic
+	}
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_outlawed_dissent
+	activate_law = law_type:law_secret_police
+	activate_law = law_type:law_dedicated_police
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_state_religion
+	activate_law = law_type:law_cultural_exclusion
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_agrarianism
+	activate_law = law_type:law_protectionism
+	activate_law = law_type:law_per_capita_based_taxation
+	activate_law = law_type:law_commercialized_agriculture
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_guild_system
+	activate_law = law_type:law_child_labor_allowed
+	activate_law = law_type:law_no_schools
+	activate_law = law_type:law_no_compulsory_secondary_school
+	activate_law = law_type:law_no_womens_rights
+}
+
 # Europe
 
 ztr_define_poland = {
@@ -46,6 +76,7 @@ ztr_define_poland = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -77,6 +108,7 @@ ztr_define_ukraine = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -108,6 +140,7 @@ ztr_define_belarus = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -139,6 +172,7 @@ ztr_define_lithuania = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -170,6 +204,7 @@ ztr_define_latvia = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -201,6 +236,7 @@ ztr_define_estonia = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -232,6 +268,7 @@ ztr_define_finland = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -263,6 +300,7 @@ ztr_define_georgia = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -294,6 +332,7 @@ ztr_define_azerbaijan = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_autocracy
 				activate_law = law_type:law_no_schools
@@ -325,6 +364,7 @@ ztr_define_armenia = {
 			state = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 				activate_law = law_type:law_parliamentary_republic
 				activate_law = law_type:law_census_voting
 				activate_law = law_type:law_private_schools
@@ -358,9 +398,8 @@ ztr_define_kenya = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -398,9 +437,8 @@ ztr_define_namibia = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -437,9 +475,8 @@ ztr_define_somalia = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -476,9 +513,8 @@ ztr_define_eritrea = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -515,9 +551,8 @@ ztr_define_chad = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -554,9 +589,8 @@ ztr_define_niger = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -593,9 +627,8 @@ ztr_define_mauritania = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -632,9 +665,8 @@ ztr_define_senegal = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -671,9 +703,8 @@ ztr_define_guinea = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -710,9 +741,8 @@ ztr_define_ivory_coast = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -749,9 +779,8 @@ ztr_define_ghana = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -788,9 +817,8 @@ ztr_define_togo = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -827,9 +855,8 @@ ztr_define_benin = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -866,9 +893,8 @@ ztr_define_burkina_faso = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -922,9 +948,8 @@ ztr_define_nigeria = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -983,9 +1008,8 @@ ztr_define_camerun = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1020,9 +1044,8 @@ ztr_define_central_african_republic = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1059,9 +1082,8 @@ ztr_define_gabon = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1098,9 +1120,8 @@ ztr_define_republic_of_the_congo = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1137,9 +1158,8 @@ ztr_define_democratic_republic_of_the_congo = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1176,9 +1196,8 @@ ztr_define_uganda = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1215,9 +1234,8 @@ ztr_define_rwanda = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1254,9 +1272,8 @@ ztr_define_tanzania = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1293,9 +1310,8 @@ ztr_define_angola = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1332,9 +1348,8 @@ ztr_define_zambia = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1372,9 +1387,8 @@ ztr_define_mozambico = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1412,9 +1426,8 @@ ztr_define_malawi = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1451,9 +1464,8 @@ ztr_define_eswatini = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1490,9 +1502,8 @@ ztr_define_lesotho = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1529,9 +1540,8 @@ ztr_define_mali = {
 				state  = SCOPE:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
-					activate_law     = law_type:law_parliamentary_republic
-					activate_law     = law_type:law_census_voting
-					activate_law     = law_type:law_no_schools
+					ztr_decolonization_autocratic_laws = yes
+					ztr_demography_start_decolonized = yes
 				}
 			}
 		}
@@ -1568,9 +1578,8 @@ ztr_define_madagascar = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1607,9 +1616,8 @@ ztr_define_ethiopia = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1649,9 +1657,8 @@ ztr_define_tunisia = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1692,9 +1699,8 @@ ztr_define_algeria = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1745,9 +1751,8 @@ ztr_define_morocco = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1796,9 +1801,8 @@ ztr_define_libya = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1841,9 +1845,8 @@ ztr_define_egypt = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1888,9 +1891,8 @@ ztr_define_sudan = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1936,8 +1938,8 @@ ztr_define_arabia = {
 			on_created = {
 				set_country_type = recognized
 				activate_law = law_type:law_theocracy
-				activate_law = law_type:law_census_voting
-				activate_law = law_type:law_religious_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -1980,8 +1982,8 @@ ztr_define_oman = {
 			on_created = {
 				set_country_type = recognized
 				activate_law = law_type:law_theocracy
-				activate_law = law_type:law_census_voting
-				activate_law = law_type:law_religious_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2019,8 +2021,8 @@ ztr_define_yemen = {
 			on_created = {
 				set_country_type = recognized
 				activate_law = law_type:law_theocracy
-				activate_law = law_type:law_census_voting
-				activate_law = law_type:law_religious_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2063,9 +2065,8 @@ ztr_define_iraq = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2116,9 +2117,8 @@ ztr_define_syria = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2160,9 +2160,8 @@ ztr_define_lebanon = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2188,9 +2187,8 @@ ztr_define_transjordan = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2216,9 +2214,8 @@ ztr_define_palestine = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2246,9 +2243,8 @@ ztr_define_kurdistan = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2286,8 +2282,8 @@ ztr_define_persia = {
 			on_created = {
 				set_country_type = recognized
 				activate_law = law_type:law_theocracy
-				activate_law = law_type:law_census_voting
-				activate_law = law_type:law_religious_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2325,8 +2321,8 @@ ztr_define_birmania = {
 			on_created = {
 				set_country_type = recognized
 				activate_law = law_type:law_theocracy
-				activate_law = law_type:law_census_voting
-				activate_law = law_type:law_religious_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2363,9 +2359,8 @@ ztr_define_siam = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2402,9 +2397,8 @@ ztr_define_laos = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2441,9 +2435,8 @@ ztr_define_cambodia = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2480,9 +2473,8 @@ ztr_define_vietnam = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2532,8 +2524,8 @@ ztr_define_afghanistan = {
 			on_created = {
 				set_country_type = recognized
 				activate_law     = law_type:law_theocracy
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2582,9 +2574,8 @@ ztr_define_malaysia = {
 			state  = SCOPE:ztr_state_finder
 			on_created = {
 				set_country_type = recognized
-				activate_law     = law_type:law_parliamentary_republic
-				activate_law     = law_type:law_census_voting
-				activate_law     = law_type:law_no_schools
+				ztr_decolonization_autocratic_laws = yes
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2624,6 +2615,7 @@ ztr_define_nepal = {
 				activate_law     = law_type:law_theocracy
 				activate_law     = law_type:law_census_voting
 				activate_law     = law_type:law_no_schools
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2661,6 +2653,7 @@ ztr_define_bhutan = {
 				activate_law     = law_type:law_theocracy
 				activate_law     = law_type:law_census_voting
 				activate_law     = law_type:law_no_schools
+				ztr_demography_start_decolonized = yes
 			}
 		}
 	}
@@ -2824,6 +2817,58 @@ ztr_define_new_zealand = {
 			}
 		}
 		set_state_owner = c:NZL
+	}
+}
+
+# Papua New Guinea: all of New Guinea and Bougainville, capital in Eastern New Guinea when owned
+ztr_define_papua_new_guinea = {
+	# Homelands of the releasing country stay with it, as in the other releases
+	if = {
+		limit = {
+			any_scope_state = {
+				state_region = s:STATE_EASTERN_NEW_GUINEA
+				NOT = { is_homeland_of_country_cultures = prev }
+			}
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_EASTERN_NEW_GUINEA
+				NOT = { is_homeland_of_country_cultures = prev }
+			}
+			save_scope_as = ztr_state_finder
+		}
+	}
+	else = {
+		ordered_scope_state = {
+			limit = {
+				ztr_state_is_papua_new_guinea = yes
+				NOT = { is_homeland_of_country_cultures = prev }
+			}
+			order_by = gdp
+			save_scope_as = ztr_state_finder
+		}
+	}
+	if = {
+		limit = { NOT = { exists = c:ZPG } }
+		create_country = {
+			tag = ZPG
+			origin = this
+			state = scope:ztr_state_finder
+			on_created = {
+				set_country_type = recognized
+				set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+				activate_law = law_type:law_parliamentary_republic
+				activate_law = law_type:law_census_voting
+				ztr_demography_start_decolonized = yes
+			}
+		}
+	}
+	every_scope_state = {
+		limit = {
+			ztr_state_is_papua_new_guinea = yes
+			NOT = { is_homeland_of_country_cultures = prev }
+		}
+		set_state_owner = c:ZPG
 	}
 }
 
@@ -3295,6 +3340,14 @@ ztr_define_israel = {
 			is_decaying = yes
 			years = 50
 		}
+		# Israel starts with a Research Center, seated in its capital
+		set_variable = ztr_has_research_center
+		capital = {
+			create_building = {
+				building = building_research_center
+				level = 1
+			}
+		}
 	}
 	every_country = {
 		limit = {
@@ -3331,6 +3384,7 @@ ztr_define_bahamas = {
 				state = scope:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_census_voting
 				}
@@ -3359,6 +3413,7 @@ ztr_define_jamaica = {
 				state = scope:ztr_state_finder
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_census_voting
 				}
@@ -3371,6 +3426,66 @@ ztr_define_jamaica = {
 	}
 }
 
+
+
+ztr_define_haiti = {
+	if = {
+		limit = { has_state_in_state_region = STATE_HAITI }
+		random_scope_state = {
+			limit = { state_region = s:STATE_HAITI }
+			save_scope_as = ztr_state_finder
+		}
+		if = {
+			limit = { NOT = { exists = c:HAI } }
+			create_country = {
+				tag = HAI
+				origin = this
+				state = scope:ztr_state_finder
+				on_created = {
+					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					activate_law = law_type:law_parliamentary_republic
+					activate_law = law_type:law_census_voting
+					ztr_demography_start_decolonized = yes
+				}
+			}
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_HAITI }
+			set_state_owner = c:HAI
+		}
+	}
+}
+
+
+ztr_define_dominican_republic = {
+	if = {
+		limit = { has_state_in_state_region = STATE_SANTO_DOMINGO }
+		random_scope_state = {
+			limit = { state_region = s:STATE_SANTO_DOMINGO }
+			save_scope_as = ztr_state_finder
+		}
+		if = {
+			limit = { NOT = { exists = c:DOM } }
+			create_country = {
+				tag = DOM
+				origin = this
+				state = scope:ztr_state_finder
+				on_created = {
+					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+					activate_law = law_type:law_parliamentary_republic
+					activate_law = law_type:law_census_voting
+					ztr_demography_start_decolonized = yes
+				}
+			}
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_SANTO_DOMINGO }
+			set_state_owner = c:DOM
+		}
+	}
+}
 
 # Release only provinces owned by the country taking the decision or event.
 ztr_release_guianas_province_effect = {
@@ -3389,6 +3504,7 @@ ztr_release_guianas_province_effect = {
 				province = p:$PROVINCE$
 				on_created = {
 					set_country_type = recognized
+					set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_census_voting
 				}

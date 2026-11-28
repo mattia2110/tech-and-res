@@ -12,17 +12,12 @@ ztr_has_operational_nuclear_silo = {
 	any_scope_state = { any_scope_building = { ztr_is_operational_nuclear_silo = yes } }
 }
 
-# Country scope: a power plant running on nuclear fission.
+# Country scope: a nuclear power plant running on nuclear fission.
 ztr_has_nuclear_power_plant = {
 	any_scope_state = {
 		any_scope_building = {
-			is_building_type = building_power_plant
+			is_building_type = building_nuclear_power_plant
 			level >= 1
-			OR = {
-				has_active_production_method = pm_nuclear-fission_plant
-				has_active_production_method = pm_nuclear-fission_plant_2
-				has_active_production_method = pm_nuclear-fission_plant_3
-			}
 		}
 	}
 }
@@ -45,9 +40,13 @@ ztr_nuclear_research_paused = {
 		in_default = yes
 		NOT = { ztr_has_operational_research_center = yes }
 		any_scope_treaty = {
+			# source_country only on the pause article: other articles are not directed
 			any_scope_article = {
-				has_type = pause_nuclear_weapons_development
-				source_country = scope:ztr_nuclear_paused_country
+				trigger_if = {
+					limit = { has_type = pause_nuclear_weapons_development }
+					source_country = scope:ztr_nuclear_paused_country
+				}
+				trigger_else = { always = no }
 			}
 		}
 	}
@@ -108,7 +107,6 @@ ztr_nuclear_first_use_allowed = {
 ztr_nuclear_arsenal_ready = {
 	has_modifier = nuclear_capability
 	has_technology_researched = atomic_bomb
-	has_law_or_variant = law_type:law_uranium_full_usage
 	is_subject = no
 	is_revolutionary = no
 	is_secessionist = no
@@ -143,6 +141,18 @@ ztr_can_issue_nuclear_ultimatum = {
 	}
 }
 
+# Diplomatic play scope. Types with allow_negotiated_peace = no (vanilla 00_diplomatic_plays.txt and the mod):
+# the nuclear ultimatum must not end them. Update after a game patch.
+ztr_play_forbids_negotiated_peace = {
+	OR = {
+		is_diplomatic_play_type = dp_ztr_chinese_civil_war
+		is_diplomatic_play_type = dp_revolution
+		is_diplomatic_play_type = dp_sepoy_mutiny
+		is_diplomatic_play_type = dp_balkan_war
+		is_diplomatic_play_type = dp_hungarian_revolution
+	}
+}
+
 # Country scope. Every complete condition of je_develop_nuclear_weapons except the progress goal.
 ztr_nuclear_weapons_goals_met = {
 	has_technology_researched = atomic_bomb
@@ -155,7 +165,6 @@ ztr_nuclear_weapons_goals_met = {
 		ztr_nuclear_research_paused = no
 	}
 	has_variable = nuclear_program_started
-	has_law_or_variant = law_type:law_uranium_full_usage
 	NOT = { has_modifier = nuclear_capability }
 	is_subject = no
 	is_revolutionary = no
@@ -164,7 +173,7 @@ ztr_nuclear_weapons_goals_met = {
 
 # Country scope. Every complete condition of je_develop_thermonuclear_weapons except the progress goal.
 ztr_thermonuclear_weapons_goals_met = {
-	has_technology_researched = second_nuclear_reactor
+	has_technology_researched = hydrogen_bomb
 	custom_tooltip = {
 		text = je_develop_nuclear_weapons_2.tt
 		ztr_nuclear_research_paused = no
@@ -172,10 +181,9 @@ ztr_thermonuclear_weapons_goals_met = {
 	has_modifier = nuclear_capability
 	ztr_has_operational_nuclear_silo = yes
 	has_variable = thermonuclear_program_started
-	has_law_or_variant = law_type:law_uranium_full_usage
 	NOR = {
 		has_variable = thermonuclear_capability_var
-		has_technology_researched = hydrogen_bomb
+		has_variable = ztr_hydrogen_bomb_licence
 	}
 	is_subject = no
 	is_revolutionary = no
@@ -185,20 +193,47 @@ ztr_thermonuclear_weapons_goals_met = {
 # Journal entry map (je_nuclear_weapons_info_panel): nuclear weapons
 ztr_je_map_has_nuclear_weapons = {
 	has_modifier = nuclear_capability
-	has_law_or_variant = law_type:law_uranium_full_usage
 }
 
 # Journal entry map: civil nuclear power only
 ztr_je_map_has_civil_nuclear = {
-	has_technology_researched = nuclear_reactor
-	OR = {
-		has_law_or_variant = law_type:law_uranium_civil_usage
-		has_law_or_variant = law_type:law_uranium_full_usage
-	}
+	has_variable = ztr_nuclear_reactor_licence
+	NOT = { has_law_or_variant = law_type:law_uranium_ban }
 }
 
-# Journal entry map: nuclear reactor technology under the uranium ban
+# Journal entry map: civil nuclear capability under the nuclear power ban
 ztr_je_map_has_banned_nuclear = {
-	has_technology_researched = nuclear_reactor
+	has_variable = ztr_nuclear_reactor_licence
 	has_law_or_variant = law_type:law_uranium_ban
+}
+
+# Building can_build_* triggers: abroad only the developer of the reactor builds; a bought licence covers the buyer's states
+# $VAR$: developer variable, $LICENCE$: licence variable, $TT$: tooltip key ($TT$_bought for a buyer)
+ztr_investor_is_developer = {
+	trigger_if = {
+		limit = {
+			exists = scope:investor_country
+			NOT = { owner = scope:investor_country }
+		}
+		trigger_if = {
+			limit = {
+				scope:investor_country = {
+					has_variable = $LICENCE$
+					NOT = { has_variable = $VAR$ }
+				}
+			}
+			custom_tooltip = {
+				text = $TT$_bought
+				always = no
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = $TT$
+				scope:investor_country = {
+					has_variable = $VAR$
+				}
+			}
+		}
+	}
 }

@@ -1,0 +1,35 @@
+﻿# Crossroads of the Middle Kingdom (ztr_je_the_future_of_china), country scope: standing of the three
+# factions from the mirrored variables, for the JE status and ztr_china_civil_war_risk
+
+# IG scope: weight of an IG in the monthly faction drift, 0 at 10% clout up to 1 at 30% (the old powerful bonus)
+ztr_china_ig_weight = {
+	value = ig_clout
+	subtract = 0.1
+	multiply = 5
+	min = 0
+	max = 1
+}
+
+# Support of the leading faction
+ztr_china_top_support = {
+	value = var:ztr_china_corporate_var
+	min = var:ztr_china_federation_var
+	min = var:ztr_china_technoconfucian_var
+}
+
+# Support of the weakest faction
+ztr_china_bottom_support = {
+	value = var:ztr_china_corporate_var
+	max = var:ztr_china_federation_var
+	max = var:ztr_china_technoconfucian_var
+}
+
+# Lead over the runner-up: top - middle, with middle = sum - top - bottom
+ztr_china_lead_margin = {
+	value = ztr_china_top_support
+	multiply = 2
+	add = ztr_china_bottom_support
+	subtract = var:ztr_china_corporate_var
+	subtract = var:ztr_china_federation_var
+	subtract = var:ztr_china_technoconfucian_var
+}

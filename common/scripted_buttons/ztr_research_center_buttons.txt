@@ -36,7 +36,10 @@ ztr_start_nuclear_weapons_program_button = {
 		is_subject = no
 		# THIS is not broke
 		in_default = no
-		ztr_nuclear_research_paused = no
+		custom_tooltip = {
+			text = je_develop_nuclear_weapons_2.tt
+			ztr_nuclear_research_paused = no
+		}
 		# THIS is not in the midst of a revolution
 		has_revolution = no
 		# Projects cannot overlap, even after the launch cooldown expires.
@@ -47,7 +50,6 @@ ztr_start_nuclear_weapons_program_button = {
 				has_journal_entry = je_develop_thermonuclear_weapons
 				has_journal_entry = je_nuclear_power_program
 				has_journal_entry = je_fusion_reactor_research
-				has_journal_entry = je_fusion_reactor_construction
 			}
 		}
 		custom_tooltip = {
@@ -72,7 +74,6 @@ ztr_start_nuclear_weapons_program_button = {
 		}
 		#Mark country as having started a nuclear program
 		set_variable = nuclear_program_started
-		activate_law = law_type:law_uranium_full_usage
 		#Add JE
 		add_journal_entry = {
 			type = je_develop_nuclear_weapons
@@ -148,12 +149,11 @@ ztr_develop_thermonuclear_weapons_button = {
 		NOR = {
 			has_journal_entry = je_develop_thermonuclear_weapons
 			has_variable = thermonuclear_capability_var
-			has_technology_researched = hydrogen_bomb
+			has_variable = ztr_hydrogen_bomb_licence
 		}
 		NOT = {
 			has_variable = signed_nuclear_non_proliferation_treaty
 		}
-		has_law_or_variant = law_type:law_uranium_full_usage
 		#THIS is a major power or dictatorship; the AI only starts it as a superpower (ai_chance)
 		OR = {
 			country_rank >= rank_value:major_power
@@ -171,7 +171,10 @@ ztr_develop_thermonuclear_weapons_button = {
 		is_subject = no
 		#THIS is not broke
 		in_default = no
-		ztr_nuclear_research_paused = no
+		custom_tooltip = {
+			text = je_develop_nuclear_weapons_2.tt
+			ztr_nuclear_research_paused = no
+		}
 		#THIS is not in the midst of a revolution
 		has_revolution = no
 		# Projects cannot overlap, even after the launch cooldown expires.
@@ -182,7 +185,6 @@ ztr_develop_thermonuclear_weapons_button = {
 				has_journal_entry = je_develop_thermonuclear_weapons
 				has_journal_entry = je_nuclear_power_program
 				has_journal_entry = je_fusion_reactor_research
-				has_journal_entry = je_fusion_reactor_construction
 			}
 		}
 		custom_tooltip = {
@@ -265,18 +267,14 @@ ztr_develop_thermonuclear_weapons_button = {
 	}
 }
 
-# Converted from fusion_reactor_decision, logic kept identical
+# Fusion programme. nuclear_fusion_reactor is can_research = no; plants are then ordinary buildings (D20)
 ztr_fusion_reactor_button = {
 	name = "fusion_reactor_decision"
 	desc = "fusion_reactor_decision_desc"
 	visible = {
 		has_technology_researched = third_nuclear_reactor
 		NOT = {
-			any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_fusion_power_plant
-				}
-			}
+			has_variable = ztr_fusion_developer
 		}
 		NOT = {
 			has_journal_entry = je_fusion_reactor_research
@@ -294,7 +292,6 @@ ztr_fusion_reactor_button = {
 				has_journal_entry = je_develop_thermonuclear_weapons
 				has_journal_entry = je_nuclear_power_program
 				has_journal_entry = je_fusion_reactor_research
-				has_journal_entry = je_fusion_reactor_construction
 			}
 		}
 		custom_tooltip = {
@@ -341,16 +338,29 @@ ztr_fusion_reactor_button = {
 			}
 			multiply = 0
 		}
+		# Only in the top 10 of the programme's patent group, or in the top 20 with a licence
+		if = {
+			limit = {
+				NOR = {
+					ztr_programme_top10_fusion = yes
+					AND = {
+						ztr_programme_top20_fusion = yes
+						has_variable = ztr_fusion_licence
+					}
+				}
+			}
+			multiply = 0
+		}
 	}
 }
-# Fission nuclear power. nuclear_reactor is can_research = no.
+# Fission nuclear power. nuclear_reactor is can_research = no; the programme gives ztr_nuclear_reactor_licence.
 ztr_nuclear_power_program_button = {
 	name = "ztr_nuclear_power_program_button"
 	desc = "ztr_nuclear_power_program_button_desc"
 	visible = {
 		has_technology_researched = verrier_nuclear_physics_tech
 		NOT = {
-			has_technology_researched = nuclear_reactor
+			has_variable = ztr_nuclear_reactor_developer
 		}
 		NOT = {
 			has_journal_entry = je_nuclear_power_program
@@ -363,6 +373,11 @@ ztr_nuclear_power_program_button = {
 		has_technology_researched = atomic_bomb
 		has_technology_researched = national_power_grid
 		has_technology_researched = semiconductor
+		custom_tooltip = {
+			text = building_renewable_energy_requires_national_electric_system_tt
+			NOT = { has_law_or_variant = law_type:law_no_national_electric_system }
+		}
+		NOT = { has_law_or_variant = law_type:law_uranium_ban }
 		# Must be a sovereign state
 		is_subject = no
 		# THIS is not broke
@@ -375,7 +390,6 @@ ztr_nuclear_power_program_button = {
 				has_journal_entry = je_develop_thermonuclear_weapons
 				has_journal_entry = je_nuclear_power_program
 				has_journal_entry = je_fusion_reactor_research
-				has_journal_entry = je_fusion_reactor_construction
 			}
 		}
 		custom_tooltip = {
@@ -415,6 +429,19 @@ ztr_nuclear_power_program_button = {
 				OR = {
 					is_diplomatic_play_committed_participant = yes
 					is_at_war = yes
+				}
+			}
+			multiply = 0
+		}
+		# Only in the top 10 of the programme's patent group, or in the top 20 with a licence
+		if = {
+			limit = {
+				NOR = {
+					ztr_programme_top10_reactor = yes
+					AND = {
+						ztr_programme_top20_reactor = yes
+						has_variable = ztr_nuclear_reactor_licence
+					}
 				}
 			}
 			multiply = 0
@@ -500,45 +527,5 @@ ztr_abandon_fusion_reactor_program_button = {
 	}
 	ai_chance = {
 		value = 0
-	}
-}
-
-# Research Center philosophy: opens ztr_technology.24 to pick the new philosophy
-ztr_rc_change_philosophy_button = {
-	name = "ztr_rc_change_philosophy_button"
-	desc = "ztr_rc_change_philosophy_button_desc"
-	visible = {
-		OR = {
-			ztr_rc_has_independent_philosophy = yes
-			ztr_rc_has_absorption_philosophy = yes
-		}
-	}
-	possible = {
-		custom_tooltip = {
-			text = ztr_rc_philosophy_cooldown_tt
-			NOT = { has_variable = ztr_rc_philosophy_cooldown }
-		}
-	}
-	effect = {
-		trigger_event = { id = ztr_technology.24 popup = yes }
-	}
-	# AI: only when its philosophy differs from the one its literate citizens suggest
-	ai_chance = {
-		value = 0
-		if = {
-			limit = {
-				OR = {
-					AND = {
-						ztr_rc_has_absorption_philosophy = yes
-						country_has_academic_base_level_4 = yes
-					}
-					AND = {
-						ztr_rc_has_independent_philosophy = yes
-						country_has_academic_base_level_4 = no
-					}
-				}
-			}
-			add = 100
-		}
 	}
 }

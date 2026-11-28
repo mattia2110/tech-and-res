@@ -6,6 +6,8 @@ ztr_demography_drift_sol_max = 3
 ztr_demography_speed = 3
 ztr_demography_growth_threshold = 0.04
 ztr_demography_recession_floor = -0.5
+# Five-year growth counted at most this much: recoveries after a crash and first samples of new countries.
+ztr_demography_growth_cap = 0.1
 ztr_demography_saturation = 3
 ztr_demography_saturation_start = 1836
 ztr_demography_saturation_years = 100
@@ -150,12 +152,13 @@ ztr_demography_effective_growth_threshold = {
 	min = 0.001
 }
 
-# Ke/D0 * L * A * max(D-D0, (Lr-1)*D0), once the history is complete.
+# Ke/D0 * L * A * max(min(D, Dmax)-D0, (Lr-1)*D0), once the history is complete.
 ztr_demography_raw_economy_change = {
 	value = 0
 	if = {
 		limit = { has_variable = ztr_demography_growth_var }
 		value = var:ztr_demography_growth_var
+		max = ztr_demography_growth_cap
 		subtract = ztr_demography_effective_growth_threshold
 		min = {
 			value = ztr_demography_recession_floor
@@ -245,7 +248,7 @@ ztr_demography_slavery_change = {
 	}
 }
 
-# Settler regions: North America and Australasia, Latin America weaker
+# Settler regions: North America and Australasia before stage 7, Latin America weaker at every stage
 ztr_demography_region_change = {
 	value = 0
 	if = {
@@ -255,7 +258,10 @@ ztr_demography_region_change = {
 				is_in_geographic_region = geographic_region_australasia
 			}
 		}
-		value = -1.5
+		if = {
+			limit = { ztr_demography_continuous_stage < 6 }
+			value = -2
+		}
 	}
 	else_if = {
 		limit = { is_in_geographic_region = geographic_region_latin_america }
@@ -484,14 +490,6 @@ ztr_demography_shown_economy = {
 	}
 }
 
-ztr_demography_shown_extra = {
-	value = 0
-	if = {
-		limit = { has_variable = ztr_demography_extra_change_var }
-		value = var:ztr_demography_extra_change_var
-	}
-}
-
 ztr_demography_shown_healthcare = {
 	value = 0
 	if = {
@@ -538,4 +536,110 @@ ztr_demography_shown_region = {
 		limit = { has_variable = ztr_demography_region_change_var }
 		value = var:ztr_demography_region_change_var
 	}
+}
+
+ztr_demography_shown_extra = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_demography_extra_change_var }
+		value = var:ztr_demography_extra_change_var
+	}
+}
+
+# Five-year growth behind Social Momentum; ready = 1 once the history is complete.
+ztr_demography_shown_growth = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_demography_growth_var }
+		value = var:ztr_demography_growth_var
+	}
+}
+
+# 1 when the five-year growth is above the counted maximum.
+ztr_demography_shown_growth_capped = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ztr_demography_growth_var
+			var:ztr_demography_growth_var > ztr_demography_growth_cap
+		}
+		value = 1
+	}
+}
+
+ztr_demography_shown_growth_ready = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_demography_growth_var }
+		value = 1
+	}
+}
+
+# Recorded change before the yearly limits.
+ztr_demography_shown_uncapped = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ztr_demography_formula_change_var
+			has_variable = ztr_demography_extra_change_var
+		}
+		value = var:ztr_demography_formula_change_var
+		add = var:ztr_demography_extra_change_var
+	}
+}
+
+# Part cut by the yearly limits.
+ztr_demography_shown_limit_raw = {
+	value = ztr_demography_recorded_yearly_change
+	subtract = ztr_demography_shown_uncapped
+}
+
+# Within 0.05 it is fixed-point remainder, not a cut.
+ztr_demography_shown_limit = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				ztr_demography_shown_limit_raw > 0.05
+				ztr_demography_shown_limit_raw < -0.05
+			}
+		}
+		value = ztr_demography_shown_limit_raw
+	}
+}
+
+# Demographic Factors split by sign, for the gain and loss blocks of the JE tooltip.
+ztr_demography_shown_extra_gain = {
+	value = 0
+	if = { limit = { ztr_demography_shown_healthcare > 0 } add = ztr_demography_shown_healthcare }
+	if = { limit = { ztr_demography_shown_slavery > 0 } add = ztr_demography_shown_slavery }
+	if = { limit = { ztr_demography_shown_immigration > 0 } add = ztr_demography_shown_immigration }
+	if = { limit = { ztr_demography_shown_pronatalism > 0 } add = ztr_demography_shown_pronatalism }
+	if = { limit = { ztr_demography_shown_traditional > 0 } add = ztr_demography_shown_traditional }
+	if = { limit = { ztr_demography_shown_region > 0 } add = ztr_demography_shown_region }
+}
+
+ztr_demography_shown_extra_loss = {
+	value = 0
+	if = { limit = { ztr_demography_shown_healthcare < 0 } add = ztr_demography_shown_healthcare }
+	if = { limit = { ztr_demography_shown_slavery < 0 } add = ztr_demography_shown_slavery }
+	if = { limit = { ztr_demography_shown_immigration < 0 } add = ztr_demography_shown_immigration }
+	if = { limit = { ztr_demography_shown_pronatalism < 0 } add = ztr_demography_shown_pronatalism }
+	if = { limit = { ztr_demography_shown_traditional < 0 } add = ztr_demography_shown_traditional }
+	if = { limit = { ztr_demography_shown_region < 0 } add = ztr_demography_shown_region }
+}
+
+# Block totals: gain + loss = recorded yearly change.
+ztr_demography_shown_gain = {
+	value = ztr_demography_shown_extra_gain
+	if = { limit = { ztr_demography_shown_drift > 0 } add = ztr_demography_shown_drift }
+	if = { limit = { ztr_demography_shown_economy > 0 } add = ztr_demography_shown_economy }
+	if = { limit = { ztr_demography_shown_limit > 0 } add = ztr_demography_shown_limit }
+}
+
+ztr_demography_shown_loss = {
+	value = ztr_demography_shown_extra_loss
+	if = { limit = { ztr_demography_shown_drift < 0 } add = ztr_demography_shown_drift }
+	if = { limit = { ztr_demography_shown_economy < 0 } add = ztr_demography_shown_economy }
+	if = { limit = { ztr_demography_shown_limit < 0 } add = ztr_demography_shown_limit }
 }

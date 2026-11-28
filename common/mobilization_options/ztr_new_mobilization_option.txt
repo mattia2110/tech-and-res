@@ -325,7 +325,7 @@ mobilization_option_penicillin_medical_support = {
 		goods_input_water_add = 1
 	}
 	unit_modifier = {
-		unit_recovery_rate_add = 0.6
+		unit_recovery_rate_add = 0.3
 	}
 	ai_weight = {
 		value = 1
@@ -622,13 +622,14 @@ mobilization_option_awacs_support = {
 mobilization_option_nuclear_artillery = {
 	texture = "gfx/interface/icons/mobilization_options/nuclear_artillery.dds"
 	possible = {
+		# The technology is only the blueprint (D23): the tested weapon is the capability
+		has_modifier = nuclear_capability
 		custom_tooltip = {
 			text = has_not_signed_nuclear_non_proliferation_treaty_tt
 			NOT = {
 				has_variable = signed_nuclear_non_proliferation_treaty
 			}
 		}
-		has_law_or_variant = law_type:law_uranium_full_usage
 		scope:military_formation = {
 			NOR = {
 				has_mobilization_option = mobilization_option:mobilization_option_icbms_artillery
@@ -661,8 +662,9 @@ mobilization_option_nuclear_artillery = {
 			}
 		}
 	}
+	# Scalable yields of the thermonuclear generation; the weapon itself is nuclear_capability
 	unlocking_technologies = {
-		atomic_bomb
+		hydrogen_bomb
 	}
 	upkeep_modifier = {
 		goods_input_artillery_add = 3
@@ -681,10 +683,14 @@ mobilization_option_nuclear_artillery = {
 mobilization_option_icbms_artillery = {
 	texture = "gfx/interface/icons/mobilization_options/icbms_artillery.dds"
 	possible = {
+		# Thermonuclear warheads, the payload of an ICBM (D23)
+		custom_tooltip = {
+			text = ztr_thermonuclear_capability_tt
+			has_variable = thermonuclear_capability_var
+		}
 		NOT = {
 			has_variable = signed_nuclear_non_proliferation_treaty
 		}
-		has_law_or_variant = law_type:law_uranium_full_usage
 		scope:military_formation = {
 			NOR = {
 				has_mobilization_option = mobilization_option:mobilization_option_nuclear_artillery

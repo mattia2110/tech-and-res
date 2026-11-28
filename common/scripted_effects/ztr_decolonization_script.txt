@@ -1015,3 +1015,125 @@ ztr_calculate_global_decolonization_pressure = {
 		}
 	}
 }
+
+# Raises ztr_release_culture_tier_var to how close this country's primary cultures are to $CULTURE$:
+# 5 same culture, 4 heritage and language, 3 one of them, 2 both trait groups, 1 one group or a tradition.
+ztr_release_culture_tier_effect = {
+	if = {
+		limit = { country_has_primary_culture = $CULTURE$ }
+		ztr_release_raise_culture_tier_effect = { TIER = 5 }
+	}
+	else_if = {
+		limit = {
+			any_primary_culture = {
+				shares_heritage_trait_with_culture = $CULTURE$
+				shares_language_trait_with_culture = $CULTURE$
+			}
+		}
+		ztr_release_raise_culture_tier_effect = { TIER = 4 }
+	}
+	else_if = {
+		limit = {
+			any_primary_culture = {
+				OR = {
+					shares_heritage_trait_with_culture = $CULTURE$
+					shares_language_trait_with_culture = $CULTURE$
+				}
+			}
+		}
+		ztr_release_raise_culture_tier_effect = { TIER = 3 }
+	}
+	else_if = {
+		limit = {
+			any_primary_culture = {
+				shares_heritage_trait_group_with_culture = $CULTURE$
+				shares_language_trait_group_with_culture = $CULTURE$
+			}
+		}
+		ztr_release_raise_culture_tier_effect = { TIER = 2 }
+	}
+	else_if = {
+		limit = {
+			any_primary_culture = {
+				OR = {
+					shares_heritage_trait_group_with_culture = $CULTURE$
+					shares_language_trait_group_with_culture = $CULTURE$
+					shares_tradition_trait_with_culture = $CULTURE$
+				}
+			}
+		}
+		ztr_release_raise_culture_tier_effect = { TIER = 1 }
+	}
+}
+
+ztr_release_raise_culture_tier_effect = {
+	if = {
+		limit = { var:ztr_release_culture_tier_var < $TIER$ }
+		set_variable = { name = ztr_release_culture_tier_var value = $TIER$ }
+	}
+}
+
+# Root = country releasing its $REGION$ states. They go to the country with its capital in $REGION$
+# closest in culture to $CULTURE$ or $NATIVE$, then the most prestigious; with no capital there, to $TAG$.
+ztr_release_settler_region_effect = {
+	hidden_effect = {
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				capital ?= { is_in_geographic_region = $REGION$ }
+			}
+			set_variable = { name = ztr_release_culture_tier_var value = 0 }
+			ztr_release_culture_tier_effect = { CULTURE = $CULTURE$ }
+			ztr_release_culture_tier_effect = { CULTURE = $NATIVE$ }
+			# Culture tier first, prestige breaks ties
+			change_variable = { name = ztr_release_culture_tier_var multiply = 100000 }
+			change_variable = { name = ztr_release_culture_tier_var add = prestige }
+		}
+		ordered_country = {
+			limit = { has_variable = ztr_release_culture_tier_var }
+			order_by = var:ztr_release_culture_tier_var
+			save_scope_as = ztr_release_heir
+		}
+		every_country = {
+			limit = { has_variable = ztr_release_culture_tier_var }
+			remove_variable = ztr_release_culture_tier_var
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_release_heir } }
+			if = {
+				limit = { NOT = { exists = c:$TAG$ } }
+				ordered_scope_state = {
+					limit = { is_in_geographic_region = $REGION$ }
+					order_by = gdp
+					save_scope_as = ztr_state_finder
+				}
+				create_country = {
+					tag = $TAG$
+					origin = this
+					state = scope:ztr_state_finder
+					on_created = {
+						set_country_type = recognized
+						set_variable = { name = keep_current_ruler_var days = 7 }	# no ruler to pick yet (get_ruler_for)
+						activate_law = law_type:law_parliamentary_republic
+						activate_law = law_type:law_universal_suffrage
+						activate_law = law_type:law_public_schools
+						activate_law = law_type:law_public_health_insurance
+					}
+				}
+			}
+			c:$TAG$ = { save_scope_as = ztr_release_heir }
+		}
+		every_scope_state = {
+			limit = { is_in_geographic_region = $REGION$ }
+			set_state_owner = scope:ztr_release_heir
+		}
+		scope:ztr_release_heir = { ztr_demography_initialize = yes }
+	}
+	ztr_decolonization_renounce_claims_effect = { COUNTRY = scope:ztr_release_heir }
+	hidden_effect = {
+		create_bidirectional_truce = {
+			country = scope:ztr_release_heir
+			months = 120
+		}
+	}
+}

@@ -68,9 +68,20 @@ ztr_decolonization_age_active = {
 }
 
 # Building Triggers
+# The Research Center belongs to the country (ztr_has_research_center); the building is only its seat
 has_research_center = {
-	any_scope_state = {
-		has_research_center_target = yes
+	custom_tooltip = {
+		text = has_research_center_tt
+		OR = {
+			has_variable = ztr_has_research_center
+			# Centers older than the variable, until the first monthly pulse
+			AND = {
+				NOT = { has_global_variable = ztr_rc_institution_set }
+				any_scope_state = {
+					has_research_center_target = yes
+				}
+			}
+		}
 	}
 }
 
@@ -81,13 +92,11 @@ has_research_center_target = {
 	}
 }
 
-# Research Center philosophy (ztr_rc_philosophy, set by je_research_center)
-ztr_rc_has_independent_philosophy = {
-	var:ztr_rc_philosophy ?= flag:independent
-}
-
-ztr_rc_has_absorption_philosophy = {
-	var:ztr_rc_philosophy ?= flag:absorption
+has_fusion_reactor_target = {
+	any_scope_building = {
+		is_building_type = building_fusion_power_plant
+		is_under_construction = no
+	}
 }
 
 # Research center site, same for every rank: urban center 15+ and a university
@@ -98,8 +107,17 @@ ztr_state_can_host_research_center = {
 		is_building_type = building_urban_center
 		level >= 15
 	}
-	any_scope_building = {
-		is_building_type = building_university
+	# A UNESCO member needs no university in the state (the vanilla AI may never build one)
+	OR = {
+		any_scope_building = {
+			is_building_type = building_university
+		}
+		custom_tooltip = {
+			text = ztr_rc_site_unesco_tt
+			owner = {
+				ztr_is_un_institution_member = { INSTITUTION = unesco }
+			}
+		}
 	}
 }
 
@@ -119,13 +137,6 @@ ztr_country_research_center_bureaucracy = {
 	}
 	trigger_else = {
 		produced_bureaucracy > 300
-	}
-}
-
-has_fusion_reactor_target = {
-	any_scope_building = {
-		is_building_type = building_fusion_power_plant
-		is_under_construction = no
 	}
 }
 
@@ -422,6 +433,18 @@ ztr_both_democratic = {
 	}
 }
 
+# Reactionary pole, or no pole yet (before political_agitation) with laws in its quadrant
+ztr_unify_is_traditionalist = {
+	OR = {
+		ztrpol_is_reactionary_pole = yes
+		AND = {
+			NOT = { has_variable = ztrpol_pole_set }
+			ztr_is_not_democratic = yes
+			NOT = { ztr_is_egalitarian = yes }
+		}
+	}
+}
+
 # Master trigger: every rigid precondition for a peaceful country unification.
 ztr_countries_can_unify_trigger = {
 	# The target must be a small leftover country, not a peer or superior.
@@ -439,6 +462,21 @@ ztr_countries_can_unify_trigger = {
 	ztr_both_democratic = yes
 	# Geographic prerequisite: actor's homeland must border or overlap target's territory
 	ztr_countries_state_contiguity = yes
+	ztr_countries_share_land_border = yes
+}
+
+# Land border between scope:actor and scope:target_country (neighbouring states exclude sea crossings)
+ztr_countries_share_land_border = {
+	custom_tooltip = {
+		text = ztr_tooltip_countries_share_land_border
+		scope:actor = {
+			any_scope_state = {
+				any_neighbouring_state = {
+					owner = scope:target_country
+				}
+			}
+		}
+	}
 }
 
 # Development gates shared by modern law groups and ideology tiers
@@ -453,5 +491,31 @@ ztr_dev_4_or_higher = {
 	custom_tooltip = {
 		text = ztr_tooltip_dev_4_or_higher
 		ztr_development_level_at_least = { LEVEL = 4 }
+	}
+}
+
+# A strategic technology can be used: developed, or licensed by a treaty article in force (D37). Scope: country
+ztr_strategic_licence_supplied = {
+	save_temporary_scope_as = ztr_licence_holder
+	OR = {
+		has_variable = $DEVELOPER$
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = $ARTICLE$
+				target_country = scope:ztr_licence_holder
+			}
+		}
+	}
+}
+
+# Two licence articles of the same technology already supply the country. Scope: country
+ztr_strategic_licence_has_two_suppliers = {
+	save_temporary_scope_as = ztr_licence_holder
+	any_scope_treaty = {
+		count >= 2
+		any_scope_article = {
+			has_type = $ARTICLE$
+			target_country = scope:ztr_licence_holder
+		}
 	}
 }

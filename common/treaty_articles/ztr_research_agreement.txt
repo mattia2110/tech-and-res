@@ -1,5 +1,5 @@
 ﻿# Scientific cooperation between two countries with a Research Center.
-# Both parties pay the cost and gain Research Capacity from each other (ztr_research_agreement_weight).
+# Both parties pay the cost and gain agreement points from each other (ztr_research_agreement_weight), +1% tech spread each.
 ztr_research_agreement = {
 	kind = mutual
 	cost = 100
@@ -155,12 +155,13 @@ ztr_research_agreement = {
 			value = 1
 			add = {
 				value = ztr_research_agreement_ai_gain
-				multiply = 4
+				multiply = 2
 			}
 			if = {
 				limit = { ztr_ra_score_leadership > 0 }
 				add = 1
 			}
+			add = ztr_ra_propose_bonus
 		}
 
 		inherent_accept_score = {
@@ -177,7 +178,7 @@ ztr_research_agreement = {
 				value = ztr_ra_score_base
 			}
 			add = {
-				desc = "ZTR_ACCEPTANCE_RESEARCH_CAPACITY"
+				desc = "ZTR_ACCEPTANCE_RESEARCH_POINTS"
 				value = ztr_ra_score_gain
 			}
 			if = {
@@ -252,6 +253,20 @@ ztr_research_agreement = {
 				add = {
 					desc = "DIPLOMATIC_ACCEPTANCE_DIFFERENT_POWER_BLOC"
 					value = ztr_ra_score_bloc
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_bloc_leader > 0 }
+				add = {
+					desc = "ZTR_ACCEPTANCE_BLOC_LEADER"
+					value = ztr_ra_score_bloc_leader
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_pupil > 0 }
+				add = {
+					desc = "ZTR_ACCEPTANCE_PUPIL"
+					value = ztr_ra_score_pupil
 				}
 			}
 			if = {

@@ -54,6 +54,20 @@
 				is_diplomatic_play_enemy_of = scope:target_country
 			}
 		}
+
+		# No ultimatum over a war that forbids a negotiated peace (same plays as the end_play limits)
+		NOT = {
+			any_diplomatic_play = {
+				ztr_play_forbids_negotiated_peace = yes
+				any_scope_play_involved = { this = scope:target_country }
+				any_scope_play_involved = {
+					OR = {
+						this = scope:actor
+						has_diplomatic_pact = { who = scope:actor type = station_nuclear_weapons is_initiator = no }
+					}
+				}
+			}
+		}
 	}
 
 	possible = {
@@ -79,7 +93,8 @@
 			text = enter_into_a_white_peace.tt
 			every_diplomatic_play = {
 				limit = {
-					OR = { 
+					ztr_play_forbids_negotiated_peace = no
+					OR = {
 						AND = { initiator_is = scope:target_country target_is = scope:actor }
 						AND = { initiator_is = scope:actor target_is = scope:target_country }
 						AND = { 
@@ -117,7 +132,8 @@
 						text = enter_into_a_white_peace_umbrella.tt
 						every_diplomatic_play = {
 							limit = {
-								OR = { 
+								ztr_play_forbids_negotiated_peace = no
+								OR = {
 									AND = { initiator_is = scope:target_country target_is = scope:THIS_umbrella_country_scope }
 									AND = { initiator_is = scope:THIS_umbrella_country_scope target_is = scope:target_country }
 									AND = { 

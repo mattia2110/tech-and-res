@@ -28,7 +28,7 @@ P(SoL)= bonus potenziale del tenore di vita (raccordo e iperbole sotto)
 w     = clamp(u - 5, 0, 1)
 V     = P(SoL) * w
 drift = Kd * (Ld * L + min(Ls * SoL, Lm) - u + k) + V
-econ  = (Ke / D0) * L * A(u,y) * max(D - D0, (Lr - 1) * D0)
+econ  = (Ke / D0) * L * A(u,y) * max(min(D, Dmax) - D0, (Lr - 1) * D0)
 econ  = econ * R se econ < 0 e u < 6
 g     = clamp((SoLn - G0) / (G1 - G0), 0, 1)
 econ  = econ * g
@@ -37,7 +37,7 @@ dX    = clamp(F + extra, Lo, Hi)
 Y(t+1)= clamp(Y(t) + dX, 0, 1000)
 ```
 
-`L` è la literacy tra 0 e 1; `F` è il contributo annuo della formula prima degli extra e dei limiti. `D` è la media delle variazioni relative sul periodo: 0,05 significa 5%, senza annualizzazione. `V` è espresso in punti di `X` all'anno: +1,5 equivale a +0,015 a `u`, non a +1,5 fasi. Si aggiunge dopo la moltiplicazione per `Kd`. Il SoL corrente determina P(SoL); la variazione quinquennale di SoL e PIL pro capite determina D. Il contributo diretto del SoL nel drift raggiunge il massimo a 20; il bonus aggiuntivo entra sopra quella soglia.
+`L` è la literacy tra 0 e 1; `F` è il contributo annuo della formula prima degli extra e dei limiti. `D` è la media delle variazioni relative sul periodo: 0,05 significa 5%, senza annualizzazione. Oltre `Dmax` (10%) conta come `Dmax`, come la recessione sotto `Lr*D0`: una ripresa dopo un crollo o il primo campione di un paese appena nato non spingono più del 10% di crescita. `V` è espresso in punti di `X` all'anno: +1,5 equivale a +0,015 a `u`, non a +1,5 fasi. Si aggiunge dopo la moltiplicazione per `Kd`. Il SoL corrente determina P(SoL); la variazione quinquennale di SoL e PIL pro capite determina D. Il contributo diretto del SoL nel drift raggiunge il massimo a 20; il bonus aggiuntivo entra sopra quella soglia.
 
 Con i valori predefiniti:
 
@@ -46,7 +46,7 @@ k     = clamp((anno - 1880) / 30, 0, 5)
 V     = P(SoL) * clamp((X - 500) / 100, 0, 1)
 drift = 1.5 * (2L + min(0.15 * SoL, 3) - u + k) + V
 s(y)  = 3 * clamp((anno - 1836) / 100, 0, 1)
-econ  = 75 * L * min(u / (3 + s(y)), 1) * (6 - u) * max(D - 0.04, -0.06)
+econ  = 75 * L * min(u / (3 + s(y)), 1) * (6 - u) * max(min(D, 0.10) - 0.04, -0.06)
 econ  = econ * 0.5 se econ < 0 e u < 6
 econ  = econ * clamp((SoLn - 8) / 2, 0, 1)
 dX    = clamp(drift + econ + extra, -5, +15)
@@ -54,7 +54,7 @@ dX    = clamp(drift + econ + extra, -5, +15)
 
 Il contributo economico negativo viene moltiplicato per R solo sotto X=600; quello positivo resta invariato. Con C=6 e R=0,5, sotto 600 attenua recessione, stagnazione e crescita inferiore al 4%; da 600 il freno della crescita superiore al 4% si applica integralmente. A X=600 il termine economico è zero. Il coefficiente agisce prima della somma con drift ed extra e dei limiti annuali.
 
-La forma compatta usa lo scostamento D-D0 dalla crescita di riferimento. È algebricamente equivalente a `Ke*L*A*(max(D/D0,Lr)-1)` per D0>0; 75 è il rapporto Ke/D0 e -0,06 è (Lr-1)*D0 con i default. Il codice ricava questi valori dai parametri e usa sempre D0 effettivo = max(growth_threshold, 0,001), anche nella sottrazione e nel limite inferiore. Durante la raccolta dello storico il contributo economico resta zero.
+La forma compatta usa lo scostamento D-D0 dalla crescita di riferimento. È algebricamente equivalente a `Ke*L*A*(max(min(D,Dmax)/D0,Lr)-1)` per D0>0; 75 è il rapporto Ke/D0 e -0,06 è (Lr-1)*D0 con i default. Il codice ricava questi valori dai parametri e usa sempre D0 effettivo = max(growth_threshold, 0,001), anche nella sottrazione e nel limite inferiore. Durante la raccolta dello storico il contributo economico resta zero.
 
 ### Soglia di SoL del termine economico
 
@@ -103,7 +103,7 @@ La soglia di saturazione economica sale da 3 nel 1836 a 4,5 nel 1886 e 6 nel 193
 | `w` | Attivazione lineare da 0 a 1 fra X=500 e X=600. |
 | `V` | Bonus annuo effettivo P(SoL)*w, aggiunto al drift dopo la scala `Kd`. |
 | `drift` | Richiamo strutturale determinato da literacy, SoL ed epoca, più `V`. |
-| `econ` | Spinta economica: positiva con `D > D0`, negativa sotto, con verso invertito oltre `C`. La recessione pesa fino a `D = Lr*D0` (-2%), dove il fattore tocca `Lr - 1 = -1,5`. |
+| `econ` | Spinta economica: positiva con `D > D0`, negativa sotto, con verso invertito oltre `C`. La recessione pesa fino a `D = Lr*D0` (-2%), dove il fattore tocca `Lr - 1 = -1,5`; la crescita conta fino a `Dmax` (10%), dove il fattore tocca +1,5. |
 | `R` | Quota del contributo economico negativo conservata sotto X=600: 0,5 con i default; da 600 resta integrale. |
 | `extra` | Correttivi additivi di `ztr_demography_extra_change`: sanità (+), cultura (religione di stato sunnita o sciita, oppure sistema delle caste imposto o codificato per legge), schiavitù, Nord America, immigrazione e pronatalismo coercitivo (-2/-3/-4 negli stadi 5/6/7+) (-). |
 | `dX` | Variazione annua applicata a `X`. |
@@ -118,6 +118,7 @@ La soglia di saturazione economica sale da 3 nel 1836 a 4,5 nel 1886 e 6 nel 193
 | `Lm` — contributo massimo del SoL | 3 | Alza il tetto del SoL nel drift; con i default si raggiunge a SoL 20. |
 | `Ke` — velocità economica | 3 | Rafforza la risposta alla crescita, in entrambi i versi, senza toccare il drift. |
 | `D0` — soglia di crescita | 0,04 | Alza la crescita quinquennale richiesta per annullare il termine tra parentesi; la stagnazione resta invariata. Deve essere positiva (minimo tecnico 0,001). |
+| `Dmax` — tetto della crescita | 0,10 | Conta di più le crescite forti, in entrambi i versi: sotto C spingono avanti, oltre C frenano. Con 0,10 lo scarto massimo da `D0` è +6%, simmetrico al -6% del pavimento. |
 | `Lr` — pavimento della recessione | -0,5 | Più vicino a 0 riduce la penalità extra della recessione: a 0 si torna a trattare ogni `D` negativo come stagnazione. |
 | `H` — finestra in anni | 5 | Fissa nel buffer storico; cambiarla richiede adattare campioni e aggiornamento, oltre a ritarare `D0`. |
 | `S` — saturazione iniziale | 3 | Riduce il peso economico iniziale e ne ritarda la saturazione. |
@@ -138,7 +139,7 @@ La soglia di saturazione economica sale da 3 nel 1836 a 4,5 nel 1886 e 6 nel 193
 
 Per il bilanciamento ordinario modificare soprattutto `Kd`, `Ld`, `Ls` e `Ke`. Con `Ld=5` e `Ls=0` il richiamo strutturale usa literacy ed epoca; il bonus aggiuntivo P(SoL) resta attivo.
 
-I parametri sono in `common/script_values/ztr_demography_values.txt`: `Kd=drift_scale`, `Ld=drift_literacy`, `Ls=drift_sol`, `Lm=drift_sol_max`, `Ke=speed`, `D0=growth_threshold`, `Lr=recession_floor`, `S=saturation`, `Ss=saturation_start`, `Sp=saturation_years`, `Sm=saturation_gain`, `C=turning_point`, `Hi=max_gain`, `Lo=max_loss`, `Ks=era_start`, `Kp=era_step`, `kmin=era_min`, `kmax=era_max`, tutti con prefisso `ztr_demography_`. L'epoca `k` è `ztr_demography_era`.
+I parametri sono in `common/script_values/ztr_demography_values.txt`: `Kd=drift_scale`, `Ld=drift_literacy`, `Ls=drift_sol`, `Lm=drift_sol_max`, `Ke=speed`, `D0=growth_threshold`, `Dmax=growth_cap`, `Lr=recession_floor`, `S=saturation`, `Ss=saturation_start`, `Sp=saturation_years`, `Sm=saturation_gain`, `C=turning_point`, `Hi=max_gain`, `Lo=max_loss`, `Ks=era_start`, `Kp=era_step`, `kmin=era_min`, `kmax=era_max`, tutti con prefisso `ztr_demography_`. L'epoca `k` è `ztr_demography_era`.
 
 Anche `R=late_economy_brake`, `Vp=development_peak_gain`, `G0=economy_sol_floor` e `G1=economy_sol_full` usano lo stesso prefisso. Le soglie SoL=20/25, il numeratore iperbolico 10 e l'attivazione X=500–600 sono espliciti nei value `development_potential` e `development_change`. La chiave storica `late_economy_brake` è conservata per il pannello di controllo, ma ora R si applica ai contributi economici negativi solo sotto X=600.
 
@@ -198,7 +199,7 @@ Per esempio, un paese con literacy 100% e SoL 20 o più ha riferimento struttura
 Il punteggio iniziale `Y` segue il SoL nazionale: 100 sotto SoL 11 (fuori dall'Europa, prima del 1900 o in Africa), poi 200, 300, 400, 500, 600 e 700 sopra SoL 25. Fanno eccezione:
 
 - **Paesi del 1836** nell'Africa subsahariana: 0; in India e nel Sud-Est asiatico, Indonesia compresa: 50. Valgono a prescindere dal SoL e solo a inizio partita. In questa fascia il drift è sempre positivo, quindi l'effetto è un ritardo della transizione, non una natalità diversa: tutta la fascia 0–200 è lo stadio 1.
-- **Stati della decolonizzazione** (`ztr_demography_start_100`): 100, il vecchio 0.
+- **Stati della decolonizzazione** (`ztr_demography_start_decolonized`): 0 in Africa e Medio Oriente, 100 altrove, solo per un paese nuovo o rinato. Israele: 100 (`ztr_demography_start_100`).
 - **Francia, Gran Bretagna e Spagna**: 300, 250 e 225, cioè `X` 200, 150 e 125.
 
 ### Partenze storiche europee
@@ -221,13 +222,13 @@ In stagnazione, per `S+s(y)<=u<6`, senza bonus di sviluppo la pendenza di `F` è
 
 Da `u>=6`, in stagnazione, la pendenza di `F` rispetto a `u` è `-Kd + Ke*L`, cioè `-1,5 + 3L`: è positiva oltre il 50% di literacy; in recessione piena diventa `-1,5 + 4,5L`, positiva oltre il 33%. Quando il saldo è positivo e le condizioni restano fisse, questa pendenza può accelerare l'avanzamento verso 900, entro il limite annuale. Una pendenza positiva da sola non garantisce un saldo positivo; inoltre gli extra possono cambiare alle soglie di fase.
 
-Da u>=6 il bonus `V=P(SoL)` sposta il livello di F senza cambiarne la pendenza, a SoL fisso. Con anno>=1936, u>=6, D>D0 e C=6, l'equilibrio senza extra è:
+Da u>=6 il bonus `V=P(SoL)` sposta il livello di F senza cambiarne la pendenza, a SoL fisso. Con anno>=1936, u>=6, D0<D<=Dmax e C=6 (oltre `Dmax` si usa `D=Dmax`), l'equilibrio senza extra è:
 
 ```text
 u_eq = 6 + (Kd * (u0 - 6) + V) / (Kd + Ke * L * (D / D0 - 1))
 ```
 
-La formula vale se l'equilibrio appartiene al ramo considerato; X resta limitato a 900. Nel 2000, con literacy 100%, SoL>=20, D=12% ed extra nulli, l'equilibrio è X=660 senza bonus, 680 con SoL=25, circa 673,33 con SoL=30 e 666,67 con SoL=40. R non interviene in questo ramo. Sono equilibri a condizioni congelate, non valori garantiti a una data di partita. Il tempo di avvicinamento e i correttivi sociali restano rilevanti.
+La formula vale se l'equilibrio appartiene al ramo considerato; X resta limitato a 900. Nel 2000, con literacy 100%, SoL>=20, D=10% (il massimo contato) ed extra nulli, l'equilibrio è X=675 senza bonus, 700 con SoL=25, circa 691,67 con SoL=30 e 683,33 con SoL=40. R non interviene in questo ramo. Sono equilibri a condizioni congelate, non valori garantiti a una data di partita. Il tempo di avvicinamento e i correttivi sociali restano rilevanti.
 
 I limiti annuali impongono almeno 6,7 anni per percorrere 100 punti in avanti e 20 all'indietro. Si applicano alla somma di drift, economia ed extra: anche una crescita economica forte può attivarli.
 

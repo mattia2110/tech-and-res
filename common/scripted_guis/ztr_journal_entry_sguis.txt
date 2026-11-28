@@ -318,9 +318,87 @@ je_research_center_agreements_sgui = {
 				}
 				custom_tooltip_no_bullet = "JE_RESEARCH_CENTER_AGREEMENTS_CAP"
 			}
+			# Laws and Research Center production methods, after the cap
+			if = {
+				limit = {
+					ztr_research_agreements_from_mult > 0
+				}
+				custom_tooltip_no_bullet = "JE_RESEARCH_CENTER_AGREEMENTS_MULT"
+			}
 		}
 		else = {
 			custom_tooltip_no_bullet = "JE_RESEARCH_CENTER_NO_AGREEMENTS"
+		}
+	}
+}
+
+# Partners that already own the current research (ztr_ra_shared_partners), in ztr_ra_shared_tt
+ztr_ra_shared_sgui = {
+	scope = country
+
+	effect = {
+		every_in_list = {
+			variable = ztr_ra_shared_partners
+			save_temporary_scope_as = ztr_ra_partner
+			save_temporary_scope_value_as = {
+				name = ztr_ra_partner_speed
+				value = {
+					value = root.ztr_research_agreement_weight
+					multiply = 5
+				}
+			}
+			custom_tooltip_no_bullet = "ztr_ra_shared_entry"
+		}
+		if = {
+			limit = { ztr_research_agreements_shared_from_mult > 0 }
+			save_temporary_scope_value_as = {
+				name = ztr_ra_shared_from_mult
+				value = ztr_research_agreements_shared_from_mult
+			}
+			custom_tooltip_no_bullet = "ztr_ra_shared_mult"
+		}
+	}
+}
+
+# Addends of country_ztr_research_agreements_mult, in ztr_ra_mult_tt
+ztr_ra_mult_sgui = {
+	scope = country
+
+	effect = {
+		if = {
+			limit = { has_law = law_type:law_compulsory_secondary_school }
+			custom_tooltip_no_bullet = "ztr_ra_mult_secondary_school"
+		}
+		if = {
+			limit = { has_law = law_type:law_public_universities }
+			custom_tooltip_no_bullet = "ztr_ra_mult_universities"
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_research_center
+					has_active_production_method = pm_research_center_medium
+				}
+			}
+			custom_tooltip_no_bullet = "ztr_ra_mult_rc_medium"
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_research_center
+					has_active_production_method = pm_research_center_advanced
+				}
+			}
+			custom_tooltip_no_bullet = "ztr_ra_mult_rc_advanced"
+		}
+		# Sources not listed above
+		if = {
+			limit = { NOT = { ztr_research_agreements_mult_other_pct = 0 } }
+			save_temporary_scope_value_as = {
+				name = ztr_ra_mult_other
+				value = ztr_research_agreements_mult_other_pct
+			}
+			custom_tooltip_no_bullet = "ztr_ra_mult_other"
 		}
 	}
 }

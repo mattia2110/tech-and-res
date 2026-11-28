@@ -1,5 +1,21 @@
 # Tech & Res
 
+## [b]Version 1.7.4[/b]
+[i]NOT SAVE COMPATIBLE[/i]
+[i]NEED LOCALIZATION UPDATE[/i]
+
+- Updated mod to align with Vic 3 1.15.2 changes.
+- [b]Research:[/b] every country files patents in 14 sectors; with a Research Center they speed up the research of their sectors and can be steered with a Research Focus. Research Capacity and Research Philosophy removed. Research Agreementsnow give technology spread, plus research speed on technologies a partner already owns.
+- [b]Strategic Technologies:[/b] atomic bomb, hydrogen bomb, nuclear reactor and fusion are now just blueprints anyone can research; their use comes only from their Research Center programmes.
+- [b]Technology Licences:[/b] new treaty articles let the developers of Civil Strategic Technologies licence it to countries that researched it.
+- [b]Nuclear Power:[/b] the Nuclear Power Plant is a separate building and Fusion Power Plants are ordinary ones, both limited to the capital and the richest states; new Nuclear Moratorium law. Only countries that developed the reactor themselves can build plants abroad.
+- [b]AI:[/b] founds tech companies and industrializes East Asia earlier.
+- Technology Costs changed.
+- Reworked demography panel and transition speed.
+- New decolonization events for Haiti, Dominican Republic, Papua New Guinea, Australia (Or Aboriginal) and New Zealand (Or Māori).
+- When decolonization is first researched, all unclaimed land in the world is automatically claimed by the closest country.
+- Fixed the Social Revolution JE and Russo-Baltic Wagon missing the aircraft industry.
+
 ## [b]Version 1.7.3[/b]
 - [b]IAEA Inspections:[/b] UN members with a nuclear weapons program can be investigated and must dismantle it or face condemnation and expulsion.
 - [b]IMF Rework:[/b] yearly aid in money and standard of living to the poorest members; UN dues capped by development level.

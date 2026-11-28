@@ -475,7 +475,14 @@ russian_collapse_effect = {
 			}
 		}
 	}
+	# Only the collapsing country's own plays (root: the JE owner)
 	every_diplomatic_play = {
+		limit = {
+			OR = {
+				initiator_is = root
+				target_is = root
+			}
+		}
 		end_play = yes
 	}
 	# Poland gain liberty

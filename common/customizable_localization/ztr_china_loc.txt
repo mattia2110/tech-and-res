@@ -1,0 +1,71 @@
+﻿# Crossroads of the Middle Kingdom (ztr_je_the_future_of_china): leading faction and runner-up,
+# tie order as in the_future_of_china.100 (Corporatists, Nationalists, Techno-Confucians)
+ztr_china_leading_faction = {
+	type = country
+	text = {
+		trigger = {
+			var:ztr_china_corporate_var >= var:ztr_china_federation_var
+			var:ztr_china_corporate_var >= var:ztr_china_technoconfucian_var
+		}
+		localization_key = ztr_china_corporatists
+	}
+	text = {
+		trigger = {
+			var:ztr_china_federation_var >= var:ztr_china_technoconfucian_var
+		}
+		localization_key = ztr_china_nationalists
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = ztr_china_techno_confucians
+	}
+}
+
+ztr_china_runner_up_faction = {
+	type = country
+	# Corporatists lead
+	text = {
+		trigger = {
+			var:ztr_china_corporate_var >= var:ztr_china_federation_var
+			var:ztr_china_corporate_var >= var:ztr_china_technoconfucian_var
+			var:ztr_china_federation_var >= var:ztr_china_technoconfucian_var
+		}
+		localization_key = ztr_china_nationalists
+	}
+	text = {
+		trigger = {
+			var:ztr_china_corporate_var >= var:ztr_china_federation_var
+			var:ztr_china_corporate_var >= var:ztr_china_technoconfucian_var
+		}
+		localization_key = ztr_china_techno_confucians
+	}
+	# Nationalists lead
+	text = {
+		trigger = {
+			var:ztr_china_federation_var >= var:ztr_china_technoconfucian_var
+			var:ztr_china_corporate_var >= var:ztr_china_technoconfucian_var
+		}
+		localization_key = ztr_china_corporatists
+	}
+	text = {
+		trigger = {
+			var:ztr_china_federation_var >= var:ztr_china_technoconfucian_var
+		}
+		localization_key = ztr_china_techno_confucians
+	}
+	# Techno-Confucians lead
+	text = {
+		trigger = {
+			var:ztr_china_corporate_var >= var:ztr_china_federation_var
+		}
+		localization_key = ztr_china_corporatists
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = ztr_china_nationalists
+	}
+}

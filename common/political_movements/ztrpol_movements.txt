@@ -304,11 +304,11 @@ movement_ztrpol_antinuclear = {
 			multiply = 2
 		}
 		if = {
-			limit = { has_law_or_variant = law_type:law_uranium_full_usage }
+			limit = { has_law_or_variant = law_type:law_uranium_civil_usage }
 			multiply = 2
 		}
 		else_if = {
-			limit = { has_law_or_variant = law_type:law_uranium_civil_usage }
+			limit = { has_law_or_variant = law_type:law_ztr_nuclear_moratorium }
 			multiply = 1.5
 		}
 		#TODO x1.25 after a nuclear power plant accident event
@@ -344,6 +344,7 @@ movement_ztrpol_antinuclear = {
 		movement_support_clerks
 		movement_support_shopkeepers
 		movement_support_clergymen
+		movement_support_ztrpol_nuclear_deterrent
 	}
 
 	pop_support_weight = {
@@ -437,6 +438,14 @@ movement_ztrpol_antinuclear = {
 			add = {
 				value = 3
 				desc = "LOWER_NO_ICON"
+			}
+		}
+
+		if = {
+			limit = { owner = { has_modifier = nuclear_capability } }
+			multiply = {
+				value = 0.85
+				desc = "ztrpol_movement_nuclear_deterrent"
 			}
 		}
 
