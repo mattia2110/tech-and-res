@@ -1,6 +1,6 @@
 # Tech & Res
 
-## [b]Version 1.7.4[/b]
+## [b]Version 1.8.0[/b]
 [i]NOT SAVE COMPATIBLE[/i]
 [i]NEED LOCALIZATION UPDATE[/i]
 
