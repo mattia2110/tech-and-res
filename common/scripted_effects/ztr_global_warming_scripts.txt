@@ -217,7 +217,7 @@ ztr_global_warming_yearly_update = {
 		name = ztr_global_warming_temperature_previous_var
 		value = global_var:ztr_global_warming_temperature_anomaly
 	}
-	# === Temperature anomaly: growth from pollution minus 1% yearly decay ===
+	# === Temperature anomaly: growth from pollution minus 3% yearly decay ===
 	set_global_variable = {
 		name = ztr_global_warming_yearly_temperature_change_var
 		value = 0
@@ -230,19 +230,19 @@ ztr_global_warming_yearly_update = {
 			name = ztr_global_warming_yearly_temperature_change_var
 			value = global_var:ztr_global_warming_total_pollution_var
 		}
-		# At 1% decay, equilibrium is pollution / 30000.
+		# At 3% decay, equilibrium is pollution / 90000.
 		change_global_variable = {
 			name = ztr_global_warming_yearly_temperature_change_var
 			divide = 3000000
 		}
-		# Absorption: 1% of the accumulated anomaly decays each year
+		# Absorption: 3% of the accumulated anomaly decays each year
 		set_global_variable = {
 			name = ztr_global_warming_temperature_decay_var
 			value = global_var:ztr_global_warming_temperature_anomaly
 		}
 		change_global_variable = {
 			name = ztr_global_warming_temperature_decay_var
-			multiply = 0.01
+			multiply = 0.03
 		}
 		change_global_variable = {
 			name = ztr_global_warming_yearly_temperature_change_var
@@ -292,14 +292,14 @@ ztr_global_warming_yearly_update = {
 		add = 13.8
 	}
 	# === Projected equilibrium: where the anomaly settles at constant pollution ===
-	# Growth cancels the 1% decay at pollution / (divisor / 100). Shown in the JE.
+	# Growth cancels the 3% decay at pollution / (divisor x 0.03). Shown in the JE.
 	set_global_variable = {
 		name = ztr_global_warming_equilibrium_temperature_var
 		value = global_var:ztr_global_warming_total_pollution_var
 	}
 	change_global_variable = {
 		name = ztr_global_warming_equilibrium_temperature_var
-		divide = 30000
+		divide = 90000
 	}
 	if = {
 		limit = {
@@ -441,7 +441,7 @@ ztr_assign_hurricane_name = {
 
 # Simulates country-wide pollution reduction, which has no native modifier.
 # Each eligible source is applied independently to the country's raw pollution.
-# Mirrored in ztrpol_pollution_reduction_mult (scripts/politics/ztrpol_gen_movements.py): keep in sync.
+# Mirrored in ztrpol_pollution_reduction_mult (ztrpol_gen_movements.py, skill ztr_politics): keep in sync.
 ztr_global_warming_apply_country_pollution_reductions = {
 	if = {
 		limit = {
