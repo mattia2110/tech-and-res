@@ -6441,6 +6441,21 @@ ztr_patent_ai_tech_offset_printing = {
 		}
 	}
 }
+ztr_patent_ai_tech_offshore_drilling = {
+	value = 1
+	if = {
+		limit = { has_research_center = yes }
+		add = {
+			value = 0
+			if = {
+				limit = { has_variable = ztr_patent_pos_extraction }
+				add = var:ztr_patent_pos_extraction
+			}
+			divide = ztr_patent_position_bonus
+			multiply = ztr_patent_ai_weight
+		}
+	}
+}
 ztr_patent_ai_tech_oil_distillation = {
 	value = 1
 	if = {

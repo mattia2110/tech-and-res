@@ -248,6 +248,7 @@ natural_gas_extraction = {
 	modifier = {
 		country_allow_everywhere_gas_extraction_bool = yes
 		building_natural_gas_rig_throughput_add = 0.05
+		building_offshore_gas_rig_throughput_add = 0.05
 		building_group_bg_oil_extraction_throughput_add = 0.05
 	}
 	ai_weight = {
@@ -981,6 +982,20 @@ gas_liquefaction = {
 	ai_weight = {
 		value = 1
 		multiply = ztr_patent_ai_tech_gas_liquefaction # patents: strong sectors first (ztr_modern_research)
+	}
+}
+
+offshore_drilling = {
+	# Unlocks the Offshore Gas Rig; first research anywhere opens the offshore gas quota (ztr_extraction)
+	era = era_7
+	texture = "gfx/interface/icons/invention_icons/offshore_drilling.dds"
+	category = production
+	unlocking_technologies = {
+		gas_liquefaction
+	}
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_offshore_drilling # patents: strong sectors first (ztr_modern_research)
 	}
 }
 

@@ -152,6 +152,12 @@ ztr_patent_scan_country = {
 						}
 					}
 					else_if = {
+						limit = { is_building_type = building_offshore_gas_rig }
+						scope:ztr_patent_country = {
+							change_variable = { name = ztr_patent_base_extraction add = scope:ztr_patent_building.ztr_patent_occupied_levels }
+						}
+					}
+					else_if = {
 						limit = { is_building_type = building_rare_earths_mine }
 						scope:ztr_patent_country = {
 							change_variable = { name = ztr_patent_base_extraction add = scope:ztr_patent_building.ztr_patent_occupied_levels }
@@ -2089,7 +2095,7 @@ ztr_patent_set_active_sectors = {
 		set_variable = { name = ztr_patent_active_2 value = 12 }
 	}
 	else_if = {
-		limit = { OR = { is_researching_technology = horizontal_drilling is_researching_technology = selective_mineral_extraction } }
+		limit = { OR = { is_researching_technology = horizontal_drilling is_researching_technology = offshore_drilling is_researching_technology = selective_mineral_extraction } }
 		set_variable = { name = ztr_patent_active_1 value = 4 }
 	}
 	else_if = {
