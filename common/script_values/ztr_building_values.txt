@@ -17,3 +17,24 @@ ztr_airport_max_level = {
 ztr_nuclear_state_gdp_threshold = 10000000
 
 ztr_fusion_state_gdp_threshold = 80000000
+
+# State scope: AI value of a power plant where electricity is short (10% above base price);
+# vanilla 1.15.3 power plant term, a quarter of it and capped at 2500
+ztr_power_demand_ai_value = {
+	value = 0
+	if = {
+		limit = {
+			sg:electricity = { state_goods_pricier >= 0.1 }
+		}
+		add = {
+			value = "state_has_building_group_levels(bg_manufacturing)"
+			multiply = 25
+			multiply = {
+				value = state_population
+				divide = 1000000
+				max = 2
+			}
+			max = 2500
+		}
+	}
+}

@@ -4,7 +4,7 @@
 [i]NOT SAVE COMPATIBLE[/i]
 [i]NEED LOCALIZATION UPDATE[/i]
 
-- Updated mod to align with Vic 3 1.15.2 changes.
+- Updated mod to align with Vic 3 1.15.3 changes.
 - [b]Research:[/b] every country files patents in 14 sectors; with a Research Center they speed up the research of their sectors and can be steered with a Research Focus. Research Capacity and Research Philosophy removed. Research Agreementsnow give technology spread, plus research speed on technologies a partner already owns.
 - [b]Strategic Technologies:[/b] atomic bomb, hydrogen bomb, nuclear reactor and fusion are now just blueprints anyone can research; their use comes only from their Research Center programmes.
 - [b]Technology Licences:[/b] new treaty articles let the developers of Civil Strategic Technologies licence it to countries that researched it.
