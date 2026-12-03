@@ -10,6 +10,8 @@
 - [b]Technology Licences:[/b] new treaty articles let the developers of Civil Strategic Technologies licence it to countries that researched it.
 - [b]Nuclear Power:[/b] the Nuclear Power Plant is a separate building and Fusion Power Plants are ordinary ones, both limited to the capital and the richest states; new Nuclear Moratorium law. Only countries that developed the reactor themselves can build plants abroad.
 - [b]AI:[/b] founds tech companies and industrializes East Asia earlier.
+- [b]Extraction:[/b] mineral, gas and oil deposits now open worldwide in steps when the first country researches an extraction technology, announced by events. Gas deposits revised on real basins; new oil fields open in waves (Persian Gulf, inland, offshore, shale), new iron and copper giants in Australia, Chile and Brazil.
+- [b]Offshore Gas Rig:[/b] new building and Offshore Drilling technology, holding the gas of 51 coastal states. Gas fracking now yields more gas and less oil.
 - Technology Costs changed.
 - Reworked demography panel and transition speed.
 - New decolonization events for Haiti, Dominican Republic, Papua New Guinea, Australia (Or Aboriginal) and New Zealand (Or Māori).

@@ -9063,6 +9063,7 @@ pm_launched_guided_projectiles = {
 }
 
 # Recycling
+# Single goods: worth about the same at base prices (steel, aluminium 140; paper, plastics 120), the market picks
 
 pm_no_recycling = {
 	texture = "gfx/interface/icons/production_method_icons/no_recycling.dds"
@@ -9112,8 +9113,8 @@ pm_steel_recycling = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_electricity_add = 1
-			goods_output_steel_add = 3 #150
+			goods_input_electricity_add = 2 #60
+			goods_output_steel_add = 4 #200
 		}
 	}
 
@@ -9131,8 +9132,8 @@ pm_aluminium_recycling = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_electricity_add = 1
-			goods_output_aluminium_add = 3 #150
+			goods_input_electricity_add = 2 #60
+			goods_output_aluminium_add = 4 #200
 		}
 	}
 
@@ -9150,8 +9151,8 @@ pm_paper_recycling = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_electricity_add = 1
-			goods_output_paper_add = 4 #120
+			goods_input_electricity_add = 2 #60
+			goods_output_paper_add = 6 #180
 		}
 	}
 
@@ -9169,64 +9170,70 @@ pm_plastic_recycling = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_electricity_add = 1
+			goods_input_electricity_add = 2 #60
+			goods_output_plastics_add = 4 #180
+		}
+	}
+
+	disallowing_laws = {
+		law_no_protection
+	}
+}
+
+# Integrated recycling, only with active restoration
+# All four goods, less of each than its own method: 165 at base prices
+pm_mixed_recycling = {
+	texture = "gfx/interface/icons/production_method_icons/mixed_recycling.dds"
+
+	unlocking_technologies = {
+		plastic_recovery
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 2 #60
+			goods_output_steel_add = 2 #100
+			goods_output_aluminium_add = 1 #50
+			goods_output_paper_add = 1 #30
+			goods_output_plastics_add = 1 #45
+		}
+	}
+
+	disallowing_laws = {
+		law_no_protection
+		law_basic_protection
+	}
+}
+
+# Last tier: 310 at base prices
+pm_enzymatic_upcycling = {
+	texture = "gfx/interface/icons/production_method_icons/pm_enzymatic_upcycling.dds"
+
+	unlocking_technologies = {
+		biorefining
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = -1
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 3 #90
+			goods_output_steel_add = 3 #150
+			goods_output_aluminium_add = 2 #100
+			goods_output_paper_add = 2 #60
 			goods_output_plastics_add = 2 #90
 		}
 	}
 
 	disallowing_laws = {
 		law_no_protection
+		law_basic_protection
 	}
 }
-
-pm_mixed_recycling = {
-	texture = "gfx/interface/icons/production_method_icons/mixed_recycling.dds"
-
-	unlocking_technologies = {
-		urban_sustainability
-	}
-
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_electricity_add = 1
-			goods_output_steel_add = 1
-			goods_output_aluminium_add = 1
-			goods_output_paper_add = 1
-			goods_output_plastics_add = 0.5
-		}
-	}
-
-	disallowing_laws = {
-		law_no_protection
-	}
-}
-
-# pm_enzymatic_upcycling = {
-# 	texture = "gfx/interface/icons/production_method_icons/mixed_recycling.dds"
-
-# 	unlocking_technologies = {
-# 		biorefining
-# 	}
-
-# 	state_modifiers = {
-# 		workforce_scaled = {
-# 			state_pollution_generation_add = -5
-# 		}
-# 	}
-
-# 	building_modifiers = {
-# 		workforce_scaled = {
-# 			goods_input_electricity_add = 2
-# 			goods_output_paper_add = 2
-# 			goods_output_plastics_add = 3
-# 			goods_output_fertilizer_add = 1
-# 		}
-# 	}
-
-# 	disallowing_laws = {
-# 		law_no_protection
-# 	}
-# }
 
 #Media/Publishing Industry
 

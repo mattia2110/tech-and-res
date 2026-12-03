@@ -1093,7 +1093,45 @@ ztrpol_tier_apply_env = {
 					var:ztr_env_ideology_tier = 1
 				}
 			}
-			ztrpol_tier_clear_env = yes
+			if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_collectivist_core = yes
+					}
+				}
+				ztrpol_tier_clear_env = yes
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_collectivist_pole = yes
+					}
+				}
+				ztrpol_tier_clear_env = yes
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_reactionary_core = yes
+					}
+				}
+				ztrpol_tier_clear_env = yes
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_reactionary_pole = yes
+					}
+				}
+				ztrpol_tier_clear_env = yes
+			}
+			else = {
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_moderate_ambientalist }
+			}
 		}
 		else_if = {
 			limit = {
@@ -1101,7 +1139,45 @@ ztrpol_tier_apply_env = {
 					var:ztr_env_ideology_tier = 2
 				}
 			}
-			ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_collectivist_core = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_collectivist_pole = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_reactionary_core = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_reactionary_pole = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else = {
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_moderate_ambientalist }
+			}
 		}
 		else_if = {
 			limit = {
@@ -1109,7 +1185,54 @@ ztrpol_tier_apply_env = {
 					var:ztr_env_ideology_tier = 3
 				}
 			}
-			ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_collectivist_core = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_collectivist_pole = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_reactionary_core = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_reactionary_pole = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neg_ambientalist }
+			}
+			else_if = {
+				limit = {
+					owner = {
+						ztrpol_pole_ideologies_enabled_trigger = yes
+						ztrpol_is_liberal_pole = yes
+					}
+				}
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_neoliberal_ambientalist }
+			}
+			else = {
+				ztrpol_tier_set_env = { IDEOLOGY = ideology_moderate_ambientalist }
+			}
 		}
 	}
 	else_if = {
