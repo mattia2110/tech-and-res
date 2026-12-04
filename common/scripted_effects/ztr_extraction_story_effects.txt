@@ -1,0 +1,96 @@
+﻿# Extraction story events (events/ztr_extraction_story_events.txt). Root = country.
+
+# Events 2-9: 5-year timer shared by the whole group
+ztr_ex_story_start_timer = {
+	set_variable = {
+		name = ztr_ex_story_timer_var
+		years = 5
+	}
+}
+
+# 1. The Deeper Lode: +10 potential of the chosen mine's resource in its state region
+ztr_ex_lode_add_potential = {
+	if = {
+		limit = {
+			exists = scope:ztr_ex_lode_mine
+			scope:ztr_ex_lode_mine = { is_building_type = building_iron_mine }
+		}
+		scope:ztr_ex_lode_state.state_region = {
+			change_resource_potential = { type = building_iron_mine amount = 10 }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:ztr_ex_lode_mine
+			scope:ztr_ex_lode_mine = { is_building_type = building_copper_mine }
+		}
+		scope:ztr_ex_lode_state.state_region = {
+			change_resource_potential = { type = building_copper_mine amount = 10 }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:ztr_ex_lode_mine
+			scope:ztr_ex_lode_mine = { is_building_type = building_commonores_mine }
+		}
+		scope:ztr_ex_lode_state.state_region = {
+			change_resource_potential = { type = building_commonores_mine amount = 10 }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:ztr_ex_lode_mine
+			scope:ztr_ex_lode_mine = { is_building_type = building_sulfur_mine }
+		}
+		scope:ztr_ex_lode_state.state_region = {
+			change_resource_potential = { type = building_sulfur_mine amount = 10 }
+		}
+	}
+}
+
+# 9. Oil Concession: the oil of the state is revealed, with room for the new rigs
+ztr_ex_concession_reveal = {
+	scope:ztr_ex_story_state = {
+		force_resource_discovery = building_oil_rig
+		state_region = {
+			change_resource_potential = { type = building_oil_rig amount = 5 }
+		}
+	}
+}
+
+# 9a. The rigs of the concession, owned by the foreign power
+ztr_ex_concession_build = {
+	ztr_ex_concession_reveal = yes
+	if = {
+		limit = { exists = scope:ztr_ex_concession_power }
+		scope:ztr_ex_story_state = {
+			create_building = {
+				building = building_oil_rig
+				add_ownership = {
+					country = {
+						country = scope:ztr_ex_concession_power
+						levels = 5
+					}
+				}
+				reserves = 1
+			}
+		}
+	}
+}
+
+# 9b. The same rigs, owned by the country itself
+ztr_ex_concession_build_national = {
+	ztr_ex_concession_reveal = yes
+	scope:ztr_ex_story_state = {
+		create_building = {
+			building = building_oil_rig
+			add_ownership = {
+				country = {
+					country = root
+					levels = 5
+				}
+			}
+			reserves = 1
+		}
+	}
+}

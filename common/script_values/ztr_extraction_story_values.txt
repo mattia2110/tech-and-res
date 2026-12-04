@@ -1,0 +1,32 @@
+﻿# Extraction story events: weekly spending multipliers for country_expenses_add = 1 modifiers.
+# Built like vanilla money_amount_multiplier_* (event_values.txt): medium is GDP x 0.00025 a week, normal here is one fifth of it.
+
+# About 0.25% of GDP a year, rounded to nearest 100
+ztr_ex_cost_normal = {
+	value = root.gdp
+	divide = 1000000
+	multiply = 0.5
+	round = yes
+	multiply = 100
+	min = 20
+}
+
+# About 0.15% of GDP a year, rounded to nearest 100
+ztr_ex_cost_low = {
+	value = root.gdp
+	divide = 1000000
+	multiply = 0.3
+	round = yes
+	multiply = 100
+	min = 10
+}
+
+# About 0.5% of GDP a year (twice normal), rounded to nearest 100
+ztr_ex_cost_high = {
+	value = root.gdp
+	divide = 1000000
+	multiply = 1
+	round = yes
+	multiply = 100
+	min = 40
+}

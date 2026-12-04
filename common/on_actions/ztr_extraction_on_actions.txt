@@ -1,0 +1,56 @@
+﻿# Extraction story events (events/ztr_extraction_story_events.txt)
+# Event 8 is called from ztr_on_harvest_condition_started_in_country (ztr_harvest_condition_on_actions.txt)
+
+on_yearly_pulse_country = {
+	on_actions = {
+		ztr_ex_lode_on_yearly_pulse_country
+		ztr_ex_story_on_yearly_pulse_country
+	}
+}
+
+# 1. The Deeper Lode: own roll, about once every 10 years while the conditions hold
+ztr_ex_lode_on_yearly_pulse_country = {
+	trigger = {
+		has_global_variable = ztr_quota_initialized_var
+		NOT = { has_variable = ztr_ex_lode_timer_var }
+	}
+	random_events = {
+		chance_to_happen = 10
+		100 = ztr_extraction_story.1
+	}
+}
+
+# 2-7 and 9: one yearly roll, then the 5-year timer of the group
+ztr_ex_story_on_yearly_pulse_country = {
+	trigger = {
+		has_game_started = yes
+		ztr_ex_story_ready = yes
+	}
+	random_events = {
+		chance_to_happen = 10
+		100 = ztr_extraction_story.2
+		100 = ztr_extraction_story.3
+		100 = ztr_extraction_story.4
+		100 = ztr_extraction_story.5
+		100 = ztr_extraction_story.6
+		100 = ztr_extraction_story.7
+		100 = ztr_extraction_story.9
+	}
+}
+
+# 8. Water for the Mines: root = country, scope:state = most affected state
+ztr_ex_story_on_harvest_condition = {
+	trigger = {
+		ztr_ex_story_ready = yes
+		scope:state = { ztr_ex_water_state = yes }
+	}
+	effect = {
+		scope:state = {
+			save_scope_as = ztr_ex_drought_state
+		}
+		trigger_event = {
+			id = ztr_extraction_story.8
+			days = 1
+		}
+	}
+}

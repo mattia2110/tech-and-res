@@ -1,0 +1,332 @@
+﻿# Extraction story events (events/ztr_extraction_story_events.txt). Root = country unless noted.
+
+# Company types whose buildings include iron, copper, sulfur or common ores mines (mod and vanilla). Scope: company
+ztr_ex_is_mining_company = {
+	OR = {
+		is_company_type = company_bhp
+		is_company_type = company_rio_tinto
+		is_company_type = company_Glencore
+		is_company_type = company_southern_copper_corp
+		is_company_type = company_union_miniere_du_haut_katanga
+		is_company_type = company_kaiping_mining
+		is_company_type = company_kirgizian_mining_company
+		is_company_type = company_lkab
+		is_company_type = company_mines_anzin
+		is_company_type = company_william_sandford
+		is_company_type = company_mitsubishi
+		is_company_type = company_altos_hornos_de_vizcaya
+		is_company_type = company_anglo_sicilian_sulphur_company
+		is_company_type = company_basic_metal_mining
+		is_company_type = company_basic_mineral_mining
+		is_company_type = company_bolckow_vaughan
+		is_company_type = company_broken_hill_proprietary_company
+		is_company_type = company_ccci
+		is_company_type = company_csfa
+		is_company_type = company_duro_y_compania
+		is_company_type = company_estanifera_llallagua
+		is_company_type = company_fiskars
+		is_company_type = company_fundicao_ipanema
+		is_company_type = company_ilva
+		is_company_type = company_john_hughes
+		is_company_type = company_lilpop
+		is_company_type = company_oesterreichisch_alpine_montangesellschaft
+		is_company_type = company_office_cherifien_des_phosphates
+		is_company_type = company_resita_works
+		is_company_type = company_societe_mokta_el_hadid
+		is_company_type = company_sumitomo
+		is_company_type = company_us_steel
+		is_company_type = company_witkowitzer_bergbau_und_huttengewerkschaft
+		is_company_type = company_yasuda
+	}
+}
+
+# Sulfur mines can be built only without a restrictive mining law (mirror of their possible block)
+ztr_ex_sulfur_mining_allowed = {
+	NOR = {
+		has_law_or_variant = law_type:law_mining_restrict_hazardous
+		has_law_or_variant = law_type:law_mining_strategic
+		has_law_or_variant = law_type:law_polluting_mining_banned
+	}
+}
+
+# Test event running: conditions skipped (remove before release)
+ztr_ex_story_test = {
+	has_variable = ztr_ex_story_test_var
+}
+
+# Events 2-9 share a 5-year timer
+ztr_ex_story_ready = {
+	NOT = { has_variable = ztr_ex_story_timer_var }
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: building. bg_mining without the water plant (bg_water_farms is a child of bg_mining)
+ztr_ex_is_mine = {
+	is_building_group = bg_mining
+	NOT = { is_building_type = building_water_plant }
+}
+
+########## 1. The Deeper Lode ##########
+
+# Scope: building
+ztr_ex_lode_mine = {
+	level >= 20
+	occupancy >= 0.75
+	OR = {
+		is_building_type = building_iron_mine
+		is_building_type = building_copper_mine
+		is_building_type = building_commonores_mine
+		AND = {
+			is_building_type = building_sulfur_mine
+			state = {
+				owner = { ztr_ex_sulfur_mining_allowed = yes }
+			}
+		}
+	}
+}
+
+# Scope: state
+ztr_ex_lode_state = {
+	is_incorporated = yes
+	turmoil < 0.3
+	any_scope_building = { ztr_ex_lode_mine = yes }
+}
+
+ztr_ex_lode_possible = {
+	has_global_variable = ztr_quota_initialized_var
+	NOT = { has_variable = ztr_ex_lode_timer_var }
+	has_technology_researched = selective_mineral_extraction
+	NOT = { has_law_or_variant = law_type:law_polluting_mining_banned }
+	any_company = {
+		ztr_ex_is_mining_company = yes
+		company_is_prosperous = yes
+	}
+	any_scope_state = { ztr_ex_lode_state = yes }
+}
+
+########## 2. Ore for the World ##########
+
+# Scope: building. A large iron or copper mine whose ore is cheap in the owner's market
+ztr_ex_export_mine = {
+	level >= 30
+	OR = {
+		AND = {
+			is_building_type = building_iron_mine
+			state = {
+				owner = {
+					market = {
+						mg:iron = { market_goods_cheaper >= 0.1 }
+					}
+				}
+			}
+		}
+		AND = {
+			is_building_type = building_copper_mine
+			state = {
+				owner = {
+					market = {
+						mg:copper = { market_goods_cheaper >= 0.1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+ztr_ex_export_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_export_done_var }
+	has_technology_researched = heavy_machinery
+	OR = {
+		has_law_or_variant = law_type:law_protectionism
+		has_law_or_variant = law_type:law_isolationism
+	}
+	any_scope_state = {
+		is_incorporated = yes
+		any_scope_building = { ztr_ex_export_mine = yes }
+	}
+}
+
+########## 3. The Development Corridor ##########
+
+# Scope: state. Large mine in a thinly peopled state short of infrastructure
+ztr_ex_corridor_state = {
+	is_incorporated = yes
+	state_population < 1000000
+	OR = {
+		market_access < 1
+		state_infrastructure_balance < 0
+	}
+	any_scope_building = {
+		ztr_ex_is_mine = yes
+		level >= 20
+	}
+	state_region = {
+		NOT = { has_variable = ztr_ex_corridor_done_var }
+	}
+}
+
+ztr_ex_corridor_possible = {
+	ztr_ex_story_ready = yes
+	has_technology_researched = heavy_machinery
+	any_scope_state = { ztr_ex_corridor_state = yes }
+}
+
+########## 4. Tailings Dam Collapse ##########
+
+# Scope: building
+ztr_ex_tailings_mine = {
+	level >= 20
+	OR = {
+		is_building_type = building_copper_mine
+		is_building_type = building_iron_mine
+		is_building_type = building_commonores_mine
+		is_building_type = building_bauxite_mine
+	}
+}
+
+# Scope: state
+ztr_ex_tailings_state = {
+	state_region = { pollution_amount >= 50 }
+	any_scope_building = { ztr_ex_tailings_mine = yes }
+}
+
+ztr_ex_tailings_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_tailings_done_var }
+	has_technology_researched = heavy_machinery
+	any_scope_state = { ztr_ex_tailings_state = yes }
+}
+
+########## 5. The Pit Closures ##########
+
+# Scope: building. Large coal mine losing money or half empty
+ztr_ex_pit_mine = {
+	is_building_type = building_coal_mine
+	level >= 20
+	OR = {
+		weekly_profit < 0
+		occupancy < 0.5
+	}
+}
+
+ztr_ex_pit_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_pit_done_var }
+	has_technology_researched = natural_gas_extraction
+	any_scope_state = {
+		is_incorporated = yes
+		any_scope_building = { ztr_ex_pit_mine = yes }
+	}
+}
+
+########## 6. The Petroleum Fund ##########
+
+# Scope: building. Large oil or gas field in profit
+ztr_ex_fund_field = {
+	OR = {
+		is_building_type = building_oil_rig
+		is_building_type = building_natural_gas_rig
+		is_building_type = building_offshore_gas_rig
+	}
+	level >= 20
+	weekly_profit > 0
+}
+
+ztr_ex_fund_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_fund_done_var }
+	OR = {
+		has_technology_researched = natural_gas_extraction
+		has_technology_researched = thermal_cracking
+	}
+	in_default = no
+	NOT = { scaled_debt >= 0.5 }
+	any_scope_state = {
+		any_scope_building = { ztr_ex_fund_field = yes }
+	}
+}
+
+########## 7. The Town in the Way ##########
+
+# Scope: building. A very large mine, gas rigs excluded
+ztr_ex_town_mine = {
+	ztr_ex_is_mine = yes
+	NOR = {
+		is_building_type = building_natural_gas_rig
+		is_building_type = building_offshore_gas_rig
+	}
+	level >= 40
+}
+
+# Scope: state. A very large mine next to a large city
+ztr_ex_town_state = {
+	is_incorporated = yes
+	any_scope_building = { ztr_ex_town_mine = yes }
+	any_scope_building = {
+		is_building_type = building_urban_center
+		level >= 20
+	}
+	NOT = { has_state_trait = state_trait_ztr_cleared_seam }
+	state_region = {
+		NOT = { has_variable = ztr_ex_town_done_var }
+	}
+}
+
+ztr_ex_town_possible = {
+	ztr_ex_story_ready = yes
+	has_technology_researched = high_pressure_grinding_rolls
+	any_scope_state = { ztr_ex_town_state = yes }
+}
+
+########## 8. Water for the Mines ##########
+
+# Scope: state hit by the megadrought
+ztr_ex_water_state = {
+	state_region = {
+		has_harvest_condition = ztr_megadrought
+		NOT = { has_variable = ztr_ex_water_done_var }
+	}
+	any_scope_building = {
+		OR = {
+			is_building_type = building_copper_mine
+			is_building_type = building_iron_mine
+		}
+		level >= 10
+	}
+}
+
+########## 9. Oil Concession ##########
+
+# Scope: state. Oil in the ground, none of it found yet, no well
+ztr_ex_concession_state = {
+	has_potential_resource = building_oil_rig
+	NOT = { has_building = building_oil_rig }
+	NOT = {
+		state_region = {
+			remaining_undepleted = {
+				type = building_oil_rig
+				amount >= 1
+			}
+		}
+	}
+}
+
+# Scope: a foreign country, compared with root
+ztr_ex_concession_power = {
+	country_rank = rank_value:great_power
+	has_technology_researched = pumpjacks
+	NOT = { has_war_with = root }
+	OR = {
+		has_interest_marker_in_region = root.capital.region
+		relations:root >= relations_threshold:neutral
+	}
+}
+
+ztr_ex_concession_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_concession_done_var }
+	NOT = { has_technology_researched = pumpjacks }
+	any_scope_state = { ztr_ex_concession_state = yes }
+	any_country = { ztr_ex_concession_power = yes }
+}
