@@ -49,11 +49,6 @@ ztr_ex_sulfur_mining_allowed = {
 	}
 }
 
-# Test event running: conditions skipped (remove before release)
-ztr_ex_story_test = {
-	has_variable = ztr_ex_story_test_var
-}
-
 # Events 2-9 share a 5-year timer
 ztr_ex_story_ready = {
 	NOT = { has_variable = ztr_ex_story_timer_var }
@@ -321,6 +316,7 @@ ztr_ex_concession_state = {
 ztr_ex_concession_power = {
 	country_rank = rank_value:great_power
 	has_technology_researched = pumpjacks
+	has_technology_researched = oil_turbine # era 5: concessions after the oil age begins
 	NOT = { has_war_with = root }
 	OR = {
 		has_interest_marker_in_region = root.capital.region

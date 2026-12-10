@@ -95,7 +95,7 @@ ztr_ex_concession_build_national = {
 	}
 }
 
-# Events 10-19: IG reactions by stance on a law ($LAW$ = law key), ±1 approval for 5 years
+# IG reactions by stance on a law ($LAW$ = law key), ±1 approval for 5 years
 ztr_ex_ig_favour_pleased = {
 	every_interest_group = {
 		limit = {
@@ -136,6 +136,21 @@ ztr_ex_ig_oppose_displeased = {
 		}
 		add_modifier = {
 			name = ztr_ex_ig_displeased
+			days = normal_modifier_time
+		}
+	}
+}
+
+ztr_ex_ig_oppose_pleased = {
+	every_interest_group = {
+		limit = {
+			law_stance = {
+				law = law_type:$LAW$
+				value < neutral
+			}
+		}
+		add_modifier = {
+			name = ztr_ex_ig_pleased
 			days = normal_modifier_time
 		}
 	}

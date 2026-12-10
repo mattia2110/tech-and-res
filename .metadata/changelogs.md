@@ -12,6 +12,8 @@
 - [b]AI:[/b] founds tech companies and industrializes East Asia earlier.
 - [b]Extraction:[/b] mineral, gas and oil deposits now open worldwide in steps when the first country researches an extraction technology, announced by events. Gas deposits revised on real basins; new oil fields open in waves (Persian Gulf, inland, offshore, shale), new iron and copper giants in Australia, Chile and Brazil.
 - [b]Offshore Gas Rig:[/b] new building and Offshore Drilling technology, holding the gas of 51 coastal states. Gas fracking now yields more gas and less oil.
+- [b]Extraction Events:[/b] 19 new events on mines, oil and gas (deeper lodes, tailings dams, oil concessions, royalties, radon, sacred mountains and more), firing wherever the game state fits.
+- [b]Recycling:[/b] Urban Center recycling rebalanced (steel, aluminium, paper, plastic of similar value), new Mixed Recycling and Enzymatic Upcycling under Active Restoration.
 - Technology Costs changed.
 - Reworked demography panel and transition speed.
 - New decolonization events for Haiti, Dominican Republic, Papua New Guinea, Australia (Or Aboriginal) and New Zealand (Or Māori).

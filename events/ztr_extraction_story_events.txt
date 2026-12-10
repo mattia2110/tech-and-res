@@ -4,96 +4,6 @@ namespace = ztr_extraction_story
 # Callers: common/on_actions/ztr_extraction_on_actions.txt (1-7, 9-14, 16-19 yearly; 8 from the climate harvest hook; 15 from on_law_activated).
 # Conditions: common/scripted_triggers/ztr_extraction_triggers.txt. 2-14 and 16-19 share a 5-year timer per country.
 
-# TEST EVENT, REMOVE BEFORE RELEASE: console "event ztr_extraction_story.99" fires 1-19 on the player, conditions skipped
-ztr_extraction_story.99 = {
-	type = country_event
-	hidden = yes
-
-	immediate = {
-		set_variable = {
-			name = ztr_ex_story_test_var
-			days = 30
-		}
-		if = {
-			limit = { has_variable = ztr_ex_lode_timer_var }
-			remove_variable = ztr_ex_lode_timer_var
-		}
-		if = {
-			limit = { has_variable = ztr_ex_story_timer_var }
-			remove_variable = ztr_ex_story_timer_var
-		}
-		if = {
-			limit = { has_variable = ztr_ex_green_rules_timer_var }
-			remove_variable = ztr_ex_green_rules_timer_var
-		}
-		random_scope_state = {
-			limit = {
-				any_scope_building = {
-					OR = {
-						is_building_type = building_copper_mine
-						is_building_type = building_iron_mine
-					}
-				}
-			}
-			save_scope_as = ztr_ex_drought_state
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_drought_state } }
-			capital = { save_scope_as = ztr_ex_drought_state }
-		}
-		trigger_event = { id = ztr_extraction_story.1 days = 1 popup = yes }
-		trigger_event = { id = ztr_extraction_story.2 days = 2 popup = yes }
-		trigger_event = { id = ztr_extraction_story.3 days = 3 popup = yes }
-		trigger_event = { id = ztr_extraction_story.4 days = 4 popup = yes }
-		trigger_event = { id = ztr_extraction_story.5 days = 5 popup = yes }
-		trigger_event = { id = ztr_extraction_story.6 days = 6 popup = yes }
-		trigger_event = { id = ztr_extraction_story.7 days = 7 popup = yes }
-		trigger_event = { id = ztr_extraction_story.8 days = 8 popup = yes }
-		trigger_event = { id = ztr_extraction_story.9 days = 9 popup = yes }
-		trigger_event = { id = ztr_extraction_story.10 days = 10 popup = yes }
-		trigger_event = { id = ztr_extraction_story.11 days = 11 popup = yes }
-		trigger_event = { id = ztr_extraction_story.12 days = 12 popup = yes }
-		trigger_event = { id = ztr_extraction_story.13 days = 13 popup = yes }
-		trigger_event = { id = ztr_extraction_story.14 days = 14 popup = yes }
-		trigger_event = { id = ztr_extraction_story.15 days = 15 popup = yes }
-		trigger_event = { id = ztr_extraction_story.16 days = 16 popup = yes }
-		trigger_event = { id = ztr_extraction_story.17 days = 17 popup = yes }
-		trigger_event = { id = ztr_extraction_story.18 days = 18 popup = yes }
-		trigger_event = { id = ztr_extraction_story.19 days = 19 popup = yes }
-	}
-}
-
-# TEST EVENT, REMOVE BEFORE RELEASE: console "event ztr_extraction_story.98" fires only 10-19, one a day
-ztr_extraction_story.98 = {
-	type = country_event
-	hidden = yes
-
-	immediate = {
-		set_variable = {
-			name = ztr_ex_story_test_var
-			days = 30
-		}
-		if = {
-			limit = { has_variable = ztr_ex_story_timer_var }
-			remove_variable = ztr_ex_story_timer_var
-		}
-		if = {
-			limit = { has_variable = ztr_ex_green_rules_timer_var }
-			remove_variable = ztr_ex_green_rules_timer_var
-		}
-		trigger_event = { id = ztr_extraction_story.10 days = 1 popup = yes }
-		trigger_event = { id = ztr_extraction_story.11 days = 2 popup = yes }
-		trigger_event = { id = ztr_extraction_story.12 days = 3 popup = yes }
-		trigger_event = { id = ztr_extraction_story.13 days = 4 popup = yes }
-		trigger_event = { id = ztr_extraction_story.14 days = 5 popup = yes }
-		trigger_event = { id = ztr_extraction_story.15 days = 6 popup = yes }
-		trigger_event = { id = ztr_extraction_story.16 days = 7 popup = yes }
-		trigger_event = { id = ztr_extraction_story.17 days = 8 popup = yes }
-		trigger_event = { id = ztr_extraction_story.18 days = 9 popup = yes }
-		trigger_event = { id = ztr_extraction_story.19 days = 10 popup = yes }
-	}
-}
-
 # 1. The Deeper Lode: a prosperous mining company finds a deeper ore body under a mine worked hard
 ztr_extraction_story.1 = {
 	type = country_event
@@ -110,10 +20,7 @@ ztr_extraction_story.1 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_lode_possible = yes
-		}
+		ztr_ex_lode_possible = yes
 	}
 
 	immediate = {
@@ -136,28 +43,6 @@ ztr_extraction_story.1 = {
 				save_scope_as = ztr_ex_lode_mine
 			}
 		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_lode_company } }
-			random_company = { save_scope_as = ztr_ex_lode_company }
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_lode_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { is_building_type = building_iron_mine }
-				}
-				save_scope_as = ztr_ex_lode_state
-				random_scope_building = {
-					limit = { is_building_type = building_iron_mine }
-					save_scope_as = ztr_ex_lode_mine
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_lode_state } }
-			capital = { save_scope_as = ztr_ex_lode_state }
-		}
 	}
 
 	option = { # Concession to the company
@@ -176,22 +61,30 @@ ztr_extraction_story.1 = {
 				value = medium_radicals
 			}
 		}
-		ig:ig_industrialists ?= {
-			add_modifier = {
-				name = ztr_ex_ig_pleased
-				days = normal_modifier_time
-			}
+		# IG reactions by stance on mining and environment laws; named IGs before the environmental ideologies
+		if = {
+			limit = { has_variable = ztr_env_ideology_tier }
+			ztr_ex_ig_favour_pleased = { LAW = law_mining_unrestricted }
+			ztr_ex_ig_oppose_displeased = { LAW = law_no_protection }
 		}
-		ig:ig_trade_unions ?= {
-			add_modifier = {
-				name = ztr_ex_ig_displeased
-				days = normal_modifier_time
+		else = {
+			ig:ig_industrialists ?= {
+				add_modifier = {
+					name = ztr_ex_ig_pleased
+					days = normal_modifier_time
+				}
 			}
-		}
-		ig:ig_rural_folk ?= {
-			add_modifier = {
-				name = ztr_ex_ig_displeased
-				days = normal_modifier_time
+			ig:ig_trade_unions ?= {
+				add_modifier = {
+					name = ztr_ex_ig_displeased
+					days = normal_modifier_time
+				}
+			}
+			ig:ig_rural_folk ?= {
+				add_modifier = {
+					name = ztr_ex_ig_displeased
+					days = normal_modifier_time
+				}
 			}
 		}
 		# Push for stricter mining laws (the environmentalist movement strongly approves the ban)
@@ -209,10 +102,17 @@ ztr_extraction_story.1 = {
 
 	option = { # Leave the lode
 		name = ztr_extraction_story.1.b
-		ig:ig_intelligentsia ?= {
-			add_modifier = {
-				name = ztr_ex_ig_pleased
-				days = normal_modifier_time
+		# IG reactions by stance on mining and environment laws; named IGs before the environmental ideologies
+		if = {
+			limit = { has_variable = ztr_env_ideology_tier }
+			ztr_ex_ig_oppose_pleased = { LAW = law_no_protection }
+		}
+		else = {
+			ig:ig_intelligentsia ?= {
+				add_modifier = {
+					name = ztr_ex_ig_pleased
+					days = normal_modifier_time
+				}
 			}
 		}
 		ai_chance = {
@@ -237,10 +137,7 @@ ztr_extraction_story.2 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_export_possible = yes
-		}
+		ztr_ex_export_possible = yes
 	}
 
 	immediate = {
@@ -256,24 +153,6 @@ ztr_extraction_story.2 = {
 				limit = { ztr_ex_export_mine = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { is_building_type = building_iron_mine }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { is_building_type = building_iron_mine }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -337,10 +216,7 @@ ztr_extraction_story.3 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_corridor_possible = yes
-		}
+		ztr_ex_corridor_possible = yes
 	}
 
 	immediate = {
@@ -359,27 +235,6 @@ ztr_extraction_story.3 = {
 				}
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { ztr_ex_is_mine = yes }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { ztr_ex_is_mine = yes }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
-		}
-		scope:ztr_ex_story_state.state_region = {
-			set_variable = ztr_ex_corridor_done_var
 		}
 	}
 
@@ -456,10 +311,7 @@ ztr_extraction_story.4 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_tailings_possible = yes
-		}
+		ztr_ex_tailings_possible = yes
 	}
 
 	immediate = {
@@ -472,24 +324,6 @@ ztr_extraction_story.4 = {
 				limit = { ztr_ex_tailings_mine = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { ztr_ex_is_mine = yes }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { ztr_ex_is_mine = yes }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -525,16 +359,23 @@ ztr_extraction_story.4 = {
 				add_devastation = 15
 			}
 		}
-		ig:ig_trade_unions ?= {
-			add_modifier = {
-				name = ztr_ex_ig_displeased
-				days = normal_modifier_time
-			}
+		# IG reactions by stance on mining and environment laws; named IGs before the environmental ideologies
+		if = {
+			limit = { has_variable = ztr_env_ideology_tier }
+			ztr_ex_ig_favour_displeased = { LAW = law_mining_restrict_hazardous }
 		}
-		ig:ig_intelligentsia ?= {
-			add_modifier = {
-				name = ztr_ex_ig_displeased
-				days = normal_modifier_time
+		else = {
+			ig:ig_trade_unions ?= {
+				add_modifier = {
+					name = ztr_ex_ig_displeased
+					days = normal_modifier_time
+				}
+			}
+			ig:ig_intelligentsia ?= {
+				add_modifier = {
+					name = ztr_ex_ig_displeased
+					days = normal_modifier_time
+				}
 			}
 		}
 		ai_chance = {
@@ -551,22 +392,30 @@ ztr_extraction_story.4 = {
 		scope:ztr_ex_story_state.state_region = {
 			add_devastation = 15
 		}
-		ig:ig_industrialists ?= {
-			add_modifier = {
-				name = ztr_ex_ig_displeased
-				days = normal_modifier_time
-			}
+		# IG reactions by stance on mining and environment laws; named IGs before the environmental ideologies
+		if = {
+			limit = { has_variable = ztr_env_ideology_tier }
+			ztr_ex_ig_favour_pleased = { LAW = law_mining_restrict_hazardous }
+			ztr_ex_ig_favour_displeased = { LAW = law_mining_unrestricted }
 		}
-		ig:ig_intelligentsia ?= {
-			add_modifier = {
-				name = ztr_ex_ig_pleased
-				days = normal_modifier_time
+		else = {
+			ig:ig_industrialists ?= {
+				add_modifier = {
+					name = ztr_ex_ig_displeased
+					days = normal_modifier_time
+				}
 			}
-		}
-		ig:ig_trade_unions ?= {
-			add_modifier = {
-				name = ztr_ex_ig_pleased
-				days = normal_modifier_time
+			ig:ig_intelligentsia ?= {
+				add_modifier = {
+					name = ztr_ex_ig_pleased
+					days = normal_modifier_time
+				}
+			}
+			ig:ig_trade_unions ?= {
+				add_modifier = {
+					name = ztr_ex_ig_pleased
+					days = normal_modifier_time
+				}
 			}
 		}
 		ai_chance = {
@@ -591,10 +440,7 @@ ztr_extraction_story.5 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_pit_possible = yes
-		}
+		ztr_ex_pit_possible = yes
 	}
 
 	immediate = {
@@ -606,20 +452,6 @@ ztr_extraction_story.5 = {
 				any_scope_building = { ztr_ex_pit_mine = yes }
 			}
 			save_scope_as = ztr_ex_story_state
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { is_building_type = building_coal_mine }
-				}
-				save_scope_as = ztr_ex_story_state
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -704,10 +536,7 @@ ztr_extraction_story.6 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_fund_possible = yes
-		}
+		ztr_ex_fund_possible = yes
 	}
 
 	immediate = {
@@ -722,24 +551,6 @@ ztr_extraction_story.6 = {
 				limit = { ztr_ex_fund_field = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { is_building_type = building_oil_rig }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { is_building_type = building_oil_rig }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -797,10 +608,7 @@ ztr_extraction_story.7 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_town_possible = yes
-		}
+		ztr_ex_town_possible = yes
 	}
 
 	immediate = {
@@ -812,27 +620,6 @@ ztr_extraction_story.7 = {
 				limit = { ztr_ex_town_mine = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { ztr_ex_is_mine = yes }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { ztr_ex_is_mine = yes }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
-		}
-		scope:ztr_ex_story_state.state_region = {
-			set_variable = ztr_ex_town_done_var
 		}
 	}
 
@@ -853,6 +640,8 @@ ztr_extraction_story.7 = {
 		scope:ztr_ex_story_state.state_region = {
 			add_state_trait = state_trait_ztr_cleared_seam
 		}
+		ztr_ex_ig_favour_pleased = { LAW = law_mining_unrestricted }
+		ztr_ex_ig_oppose_displeased = { LAW = law_no_protection }
 		ai_chance = {
 			base = 55
 		}
@@ -869,6 +658,8 @@ ztr_extraction_story.7 = {
 				days = very_long_modifier_time
 			}
 		}
+		ztr_ex_ig_favour_displeased = { LAW = law_mining_unrestricted }
+		ztr_ex_ig_oppose_pleased = { LAW = law_no_protection }
 		ai_chance = {
 			base = 45
 		}
@@ -893,13 +684,8 @@ ztr_extraction_story.8 = {
 
 	trigger = {
 		exists = scope:ztr_ex_drought_state
-		OR = {
-			ztr_ex_story_test = yes
-			AND = {
-				ztr_ex_story_ready = yes
-				scope:ztr_ex_drought_state = { ztr_ex_water_state = yes }
-			}
-		}
+		ztr_ex_story_ready = yes
+		scope:ztr_ex_drought_state = { ztr_ex_water_state = yes }
 	}
 
 	immediate = {
@@ -1003,10 +789,7 @@ ztr_extraction_story.9 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_concession_possible = yes
-		}
+		ztr_ex_concession_possible = yes
 	}
 
 	immediate = {
@@ -1019,28 +802,6 @@ ztr_extraction_story.9 = {
 		random_country = {
 			limit = { ztr_ex_concession_power = yes }
 			save_scope_as = ztr_ex_concession_power
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = { has_potential_resource = building_oil_rig }
-				save_scope_as = ztr_ex_story_state
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_concession_power } }
-			random_country = {
-				limit = {
-					has_technology_researched = pumpjacks
-					NOT = { this = root }
-				}
-				save_scope_as = ztr_ex_concession_power
-			}
 		}
 	}
 
@@ -1117,10 +878,7 @@ ztr_extraction_story.10 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_licensing_possible = yes
-		}
+		ztr_ex_licensing_possible = yes
 	}
 
 	immediate = {
@@ -1129,18 +887,6 @@ ztr_extraction_story.10 = {
 		random_scope_state = {
 			limit = { ztr_ex_licensing_state = yes }
 			save_scope_as = ztr_ex_story_state
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = { is_coastal = yes }
-				save_scope_as = ztr_ex_story_state
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -1206,10 +952,7 @@ ztr_extraction_story.11 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_oil_shock_possible = yes
-		}
+		ztr_ex_oil_shock_possible = yes
 	}
 
 	immediate = {
@@ -1284,10 +1027,7 @@ ztr_extraction_story.12 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_royalties_possible = yes
-		}
+		ztr_ex_royalties_possible = yes
 	}
 
 	immediate = {
@@ -1302,24 +1042,6 @@ ztr_extraction_story.12 = {
 				limit = { ztr_ex_royalties_field = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { is_building_type = building_oil_rig }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { is_building_type = building_oil_rig }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -1377,10 +1099,7 @@ ztr_extraction_story.13 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_haul_possible = yes
-		}
+		ztr_ex_haul_possible = yes
 	}
 
 	immediate = {
@@ -1395,24 +1114,6 @@ ztr_extraction_story.13 = {
 				limit = { ztr_ex_haul_mine = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { ztr_ex_is_mine = yes }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { ztr_ex_is_mine = yes }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -1491,10 +1192,7 @@ ztr_extraction_story.14 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_radon_possible = yes
-		}
+		ztr_ex_radon_possible = yes
 	}
 
 	immediate = {
@@ -1509,24 +1207,6 @@ ztr_extraction_story.14 = {
 				limit = { ztr_ex_radon_mine = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { ztr_ex_is_mine = yes }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { ztr_ex_is_mine = yes }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -1606,10 +1286,7 @@ ztr_extraction_story.15 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_green_rules_possible = yes
-		}
+		ztr_ex_green_rules_possible = yes
 	}
 
 	immediate = {
@@ -1622,20 +1299,6 @@ ztr_extraction_story.15 = {
 				any_scope_building = { ztr_ex_town_mine = yes }
 			}
 			save_scope_as = ztr_ex_story_state
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { ztr_ex_is_mine = yes }
-				}
-				save_scope_as = ztr_ex_story_state
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -1724,10 +1387,7 @@ ztr_extraction_story.16 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_scrap_possible = yes
-		}
+		ztr_ex_scrap_possible = yes
 	}
 
 	immediate = {
@@ -1741,20 +1401,6 @@ ztr_extraction_story.16 = {
 				}
 			}
 			save_scope_as = ztr_ex_story_state
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { is_building_type = building_steel_mill }
-				}
-				save_scope_as = ztr_ex_story_state
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -1896,10 +1542,7 @@ ztr_extraction_story.17 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_sacred_possible = yes
-		}
+		ztr_ex_sacred_possible = yes
 	}
 
 	immediate = {
@@ -1915,30 +1558,6 @@ ztr_extraction_story.17 = {
 			random_scope_culture = {
 				limit = { ztr_ex_sacred_culture = yes }
 				save_scope_as = ztr_ex_sacred_culture
-			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { ztr_ex_is_mine = yes }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { ztr_ex_is_mine = yes }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_sacred_culture } }
-			scope:ztr_ex_story_state = {
-				random_scope_culture = { save_scope_as = ztr_ex_sacred_culture }
 			}
 		}
 	}
@@ -2039,10 +1658,7 @@ ztr_extraction_story.18 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_wellhead_possible = yes
-		}
+		ztr_ex_wellhead_possible = yes
 	}
 
 	immediate = {
@@ -2057,24 +1673,6 @@ ztr_extraction_story.18 = {
 				limit = { ztr_ex_wellhead_field = yes }
 				save_scope_as = ztr_ex_story_building
 			}
-		}
-		# Fallbacks for the test event only
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			random_scope_state = {
-				limit = {
-					any_scope_building = { is_building_type = building_oil_rig }
-				}
-				save_scope_as = ztr_ex_story_state
-				random_scope_building = {
-					limit = { is_building_type = building_oil_rig }
-					save_scope_as = ztr_ex_story_building
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:ztr_ex_story_state } }
-			capital = { save_scope_as = ztr_ex_story_state }
 		}
 	}
 
@@ -2146,10 +1744,7 @@ ztr_extraction_story.19 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			ztr_ex_story_test = yes
-			ztr_ex_consultants_possible = yes
-		}
+		ztr_ex_consultants_possible = yes
 	}
 
 	immediate = {
