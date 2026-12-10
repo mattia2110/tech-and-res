@@ -30,3 +30,24 @@ ztr_ex_cost_high = {
 	multiply = 100
 	min = 40
 }
+
+# One-time payments for add_treasury (the values above are weekly)
+# 0.5% of GDP, two years of ztr_ex_cost_normal, rounded to nearest 1000
+ztr_ex_payment_normal = {
+	value = root.gdp
+	divide = 1000000
+	multiply = 5
+	round = yes
+	multiply = 1000
+	min = 1000
+}
+
+# 1.5% of GDP, six years of ztr_ex_cost_normal, rounded to nearest 1000
+ztr_ex_payment_high = {
+	value = root.gdp
+	divide = 1000000
+	multiply = 15
+	round = yes
+	multiply = 1000
+	min = 3000
+}

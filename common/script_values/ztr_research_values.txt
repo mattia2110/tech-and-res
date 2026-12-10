@@ -83,6 +83,12 @@ ztr_research_rank_step = {
 # Agreements a country can keep in force: 2 up to minor powers, 3 major,
 # 5 great, 8 superpower; UNESCO members get two more.
 ztr_research_agreements_max = {
+	value = ztr_research_agreements_max_rank
+	add = ztr_research_agreements_max_unesco
+}
+
+# Parts of ztr_research_agreements_max
+ztr_research_agreements_max_rank = {
 	if = {
 		limit = { ztr_research_rank_step >= 4 }
 		value = 8
@@ -98,19 +104,28 @@ ztr_research_agreements_max = {
 	else = {
 		value = 2
 	}
+}
+
+ztr_research_agreements_max_unesco = {
+	value = 0
 	if = {
 		limit = { ztr_is_un_institution_member = { INSTITUTION = unesco } }
-		add = 2
+		value = 2
 	}
 }
 
 # Ceiling on the agreement points (1 point = +1% tech spread): 25, +2 per full 50 million inhabitants (D28)
 ztr_research_agreements_cap = {
+	value = ztr_research_agreements_cap_population
+	add = 25
+}
+
+# Population part of the cap
+ztr_research_agreements_cap_population = {
 	value = total_population
 	divide = 50000000
 	floor = yes
 	multiply = 2
-	add = 25
 }
 
 # Weekly cost of the agreements in force: 0.05% of the yearly GDP each (D28), scales ztr_research_agreement_cost_modifier
@@ -125,6 +140,14 @@ ztr_research_agreements_cost = {
 # 4 from an equal partner, 4 + 2 per rank step from a larger one, 4 - 1 per rank step (at least 1) from a smaller one,
 # times 0.25 at neutral relations up to 1 at 100.
 ztr_research_agreement_weight = {
+	value = ztr_research_agreement_weight_rank
+	add = ztr_research_agreement_weight_know_how
+	multiply = ztr_research_agreement_relations_factor
+}
+
+# Parts of ztr_research_agreement_weight, also shown per partner in je_research_center_agreements_sgui
+# Rank part: 4, +2 per step from a larger partner, -1 per step from a smaller one (at least 1)
+ztr_research_agreement_weight_rank = {
 	value = 4
 	if = {
 		limit = { ztr_research_rank_step < scope:ztr_ra_partner.ztr_research_rank_step }
@@ -142,7 +165,11 @@ ztr_research_agreement_weight = {
 		}
 		min = 1
 	}
-	# Know-how: +1 per 15 technologies the partner is ahead, at most 8; not for an AI without industrial expansion (D7)
+}
+
+# Know-how part: not for an AI without industrial expansion (D7)
+ztr_research_agreement_weight_know_how = {
+	value = 0
 	if = {
 		limit = {
 			OR = {
@@ -152,13 +179,20 @@ ztr_research_agreement_weight = {
 		}
 		add = ztr_research_agreement_know_how
 	}
-	multiply = {
-		value = "relations(scope:ztr_ra_partner)"
-		min = 0
-		max = 100
-		multiply = 0.0075
-		add = 0.25
-	}
+}
+
+# Relations factor: 0.25 at neutral relations up to 1 at 100
+ztr_research_agreement_relations_factor = {
+	value = ztr_research_agreement_relations
+	min = 0
+	max = 100
+	multiply = 0.0075
+	add = 0.25
+}
+
+# Relations with scope:ztr_ra_partner
+ztr_research_agreement_relations = {
+	value = "relations(scope:ztr_ra_partner)"
 }
 
 # Technologies the partner is ahead, in points: 1 per 15, 0-8
@@ -279,17 +313,14 @@ ztr_research_agreements_mult_pct = {
 	multiply = 100
 }
 
-# Part of it listed in ztr_ra_mult_sgui: keep in step with the laws (ztr_advanced_education.txt) and the Research Center PMs
+# Part of it listed in ztr_ra_mult_tt (ztr_ra_mult_line_*, ztr_research_agreement_custom_loc.txt): keep in step with international_travel, Higher Education (ztr_advanced_education.txt) and the Research Center PMs
 ztr_research_agreements_mult_known_pct = {
 	value = 0
 	if = {
-		limit = { has_law = law_type:law_compulsory_secondary_school }
+		limit = { has_technology_researched = international_travel }
 		add = 10
 	}
-	if = {
-		limit = { has_law = law_type:law_public_universities }
-		add = 25
-	}
+	add = ztr_research_agreements_higher_education_pct
 	if = {
 		limit = {
 			any_scope_building = {
@@ -310,6 +341,30 @@ ztr_research_agreements_mult_known_pct = {
 	}
 }
 
+# Investment level of Higher Education (0 without the institution)
+ztr_higher_education_level = {
+	value = 0
+	if = {
+		limit = { has_institution = institution_higher_education }
+		value = "institution_investment_level(institution_higher_education)"
+	}
+}
+
+# Higher Education part of country_ztr_research_agreements_mult (%): per level, as in ztr_advanced_education.txt
+ztr_research_agreements_higher_education_pct = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_compulsory_secondary_school }
+		value = ztr_higher_education_level
+		multiply = 3
+	}
+	else_if = {
+		limit = { has_law = law_type:law_public_universities }
+		value = ztr_higher_education_level
+		multiply = 6
+	}
+}
+
 # Sources the tooltip does not list by name
 ztr_research_agreements_mult_other_pct = {
 	value = ztr_research_agreements_mult_pct
@@ -322,6 +377,12 @@ ztr_research_agreements_spread = {
 }
 
 # Points lost to the cap, shown in the je_research_center breakdown
+# Points within the cap, before country_ztr_research_agreements_mult: X of "X/cap" in je_research_center
+ztr_research_agreements_capped = {
+	value = ztr_research_agreements_raw
+	max = ztr_research_agreements_cap
+}
+
 ztr_research_agreements_over_cap = {
 	value = ztr_research_agreements_raw
 	subtract = ztr_research_agreements_cap

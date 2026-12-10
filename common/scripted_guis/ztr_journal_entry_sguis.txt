@@ -332,6 +332,63 @@ je_research_center_agreements_sgui = {
 	}
 }
 
+# Points of scope:ztr_ra_viewer from its partner split by part, in ztr_ra_partner_points_tt; root is the partner (the tooltip's country)
+ztr_ra_partner_points_sgui = {
+	scope = country
+
+	effect = {
+		hidden_effect = {
+			save_temporary_scope_value_as = {
+				name = ztr_ra_pp_total
+				value = scope:ztr_ra_viewer.ztr_research_agreement_weight
+			}
+			save_temporary_scope_value_as = {
+				name = ztr_ra_pp_rank
+				value = scope:ztr_ra_viewer.ztr_research_agreement_weight_rank
+			}
+			save_temporary_scope_value_as = {
+				name = ztr_ra_pp_know_how
+				value = scope:ztr_ra_viewer.ztr_research_agreement_weight_know_how
+			}
+			# Points lost to relations, so the lines add up to the total
+			save_temporary_scope_value_as = {
+				name = ztr_ra_pp_relations_loss
+				value = {
+					value = scope:ztr_ra_viewer.ztr_research_agreement_weight_rank
+					add = scope:ztr_ra_viewer.ztr_research_agreement_weight_know_how
+					multiply = {
+						value = scope:ztr_ra_viewer.ztr_research_agreement_relations_factor
+						subtract = 1
+					}
+				}
+			}
+			save_temporary_scope_value_as = {
+				name = ztr_ra_pp_relations
+				value = scope:ztr_ra_viewer.ztr_research_agreement_relations
+			}
+		}
+		# One tooltip line only: with two or more the game prints the country's name above them
+		if = {
+			limit = {
+				scope:ztr_ra_pp_know_how > 0
+				scope:ztr_ra_pp_relations_loss < 0
+			}
+			custom_tooltip_no_bullet = "ztr_ra_partner_points_body_kr"
+		}
+		else_if = {
+			limit = { scope:ztr_ra_pp_know_how > 0 }
+			custom_tooltip_no_bullet = "ztr_ra_partner_points_body_k"
+		}
+		else_if = {
+			limit = { scope:ztr_ra_pp_relations_loss < 0 }
+			custom_tooltip_no_bullet = "ztr_ra_partner_points_body_r"
+		}
+		else = {
+			custom_tooltip_no_bullet = "ztr_ra_partner_points_body"
+		}
+	}
+}
+
 # Partners that already own the current research (ztr_ra_shared_partners), in ztr_ra_shared_tt
 ztr_ra_shared_sgui = {
 	scope = country
@@ -356,49 +413,6 @@ ztr_ra_shared_sgui = {
 				value = ztr_research_agreements_shared_from_mult
 			}
 			custom_tooltip_no_bullet = "ztr_ra_shared_mult"
-		}
-	}
-}
-
-# Addends of country_ztr_research_agreements_mult, in ztr_ra_mult_tt
-ztr_ra_mult_sgui = {
-	scope = country
-
-	effect = {
-		if = {
-			limit = { has_law = law_type:law_compulsory_secondary_school }
-			custom_tooltip_no_bullet = "ztr_ra_mult_secondary_school"
-		}
-		if = {
-			limit = { has_law = law_type:law_public_universities }
-			custom_tooltip_no_bullet = "ztr_ra_mult_universities"
-		}
-		if = {
-			limit = {
-				any_scope_building = {
-					is_building_type = building_research_center
-					has_active_production_method = pm_research_center_medium
-				}
-			}
-			custom_tooltip_no_bullet = "ztr_ra_mult_rc_medium"
-		}
-		if = {
-			limit = {
-				any_scope_building = {
-					is_building_type = building_research_center
-					has_active_production_method = pm_research_center_advanced
-				}
-			}
-			custom_tooltip_no_bullet = "ztr_ra_mult_rc_advanced"
-		}
-		# Sources not listed above
-		if = {
-			limit = { NOT = { ztr_research_agreements_mult_other_pct = 0 } }
-			save_temporary_scope_value_as = {
-				name = ztr_ra_mult_other
-				value = ztr_research_agreements_mult_other_pct
-			}
-			custom_tooltip_no_bullet = "ztr_ra_mult_other"
 		}
 	}
 }

@@ -46,8 +46,8 @@ military_encryption = {
 	category = military
 	
 	modifier = {
-		ship_ship_type_submarine_hull_damage_mult = 0.1
-		ship_ship_type_nuclear_submarine_hull_damage_mult = 0.1
+		ship_ship_type_submarine_hull_damage_mult = 0.05
+		ship_ship_type_nuclear_submarine_hull_damage_mult = 0.05
 		military_formation_organization_gain_mult = 0.05
 	}
 	
@@ -497,10 +497,14 @@ modular_shipbuilding = {
 	texture = "gfx/interface/icons/invention_icons/modular_shipbuilding.dds"
 	category = military
 	
-	unlocking_technologies = {	
+	unlocking_technologies = {
 		advanced_harbor_facilities
 	}
-	
+
+	modifier = {
+		country_ship_construction_efficiency_add = 0.15
+	}
+
 	ai_weight = {
 		value = 1
 		multiply = ztr_patent_ai_tech_modular_shipbuilding # patents: strong sectors first (ztr_modern_research)
@@ -569,11 +573,11 @@ radar = {
 	category = military
 
 	modifier = {
-		ship_armor_mult = 0.25
-		ship_hull_damage_mult = 0.25
+		ship_armor_mult = 0.15
+		ship_hull_damage_mult = 0.1
 		character_convoy_protection_mult = 0.15
-		ship_ship_type_submarine_hull_damage_mult = 0.1
-		ship_ship_type_nuclear_submarine_hull_damage_mult = 0.1
+		ship_ship_type_submarine_hull_damage_mult = 0.05
+		ship_ship_type_nuclear_submarine_hull_damage_mult = 0.05
 		country_military_wages_mult = 0.25
 		increase_nuclear_strike_defence_bool_tt = yes
 	}
@@ -730,8 +734,8 @@ modern_naval_doctrine = {
 	category = military
 
 	modifier = {
-		ship_hull_damage_mult = 0.15
-		ship_armor_mult = 0.2
+		ship_hull_damage_mult = 0.1
+		ship_armor_mult = 0.1
 		country_military_wages_mult = 0.15
 	}
 
@@ -764,7 +768,7 @@ modern_battleships = {
 	}
 
 	modifier = {
-		ship_armor_mult = 0.15
+		ship_armor_mult = 0.05
 		country_military_goods_cost_mult = 0.15
 		ship_crew_experience_gain_mult = 0.1
 	}
@@ -1094,9 +1098,7 @@ cyber_warfare = {
 		character_convoy_protection_mult = 0.2
 		unit_army_offense_mult = 0.1
 		unit_army_defense_mult = 0.15
-		ship_hull_damage_mult = 0.1
-		ship_armor_mult = 0.15
-		country_military_wages_mult = 0.25
+		country_military_wages_mult = 0.15
 		increase_nuclear_strike_power_bool_tt = yes
 	}
 
@@ -1123,8 +1125,8 @@ precision_strike_doctrine = {
 	}
 
 	modifier = {
-		ship_armor_mult = 0.35
-		ship_hull_damage_mult = 0.2
+		ship_armor_mult = 0.15
+		ship_hull_damage_mult = 0.1
 		country_military_goods_cost_mult = 0.25
 	}
 
@@ -1240,6 +1242,23 @@ directed_energy_weapons = {
 		multiply = ztr_patent_ai_tech_directed_energy_weapons # patents: strong sectors first (ztr_modern_research)
 	}
 }
+
+# Postponed (F30): unlocks the advanced destroyer (ztr_military design.md §5.4)
+# cooperative_engagement = {
+# 	era = era_9
+# 	texture = "gfx/interface/icons/invention_icons/network_centric_warfare.dds" # placeholder icon
+# 	category = military
+
+# 	unlocking_technologies = {
+# 		precision_strike_doctrine
+# 		network_centric_warfare
+# 	}
+
+# 	ai_weight = {
+# 		value = 1
+# 		multiply = ztr_patent_ai_tech_cooperative_engagement # patents: strong sectors first (ztr_modern_research)
+# 	}
+# }
 
 # ERA 10
 

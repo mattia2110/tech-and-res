@@ -256,7 +256,6 @@ building_nuclear_power_plant = {
 		pmg_base_building_nuclear_power_plant
 		pmg_refining_building_nuclear_power_plant
 		pmg_automation_building_nuclear_power_plant
-		pmg_power_transmission_nuclear
 	}
 	required_construction = construction_cost_heavy_modern
 	# The capital and the states with GDP >= ztr_nuclear_state_gdp_threshold, as soon as the licence is held (D32)
@@ -292,6 +291,16 @@ building_nuclear_power_plant = {
 		}
 		# Industrialized and populous states short of electricity
 		add = ztr_power_demand_ai_value
+		# Output is mostly national electricity: no plants before the grid conversion starts
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_no_national_electric_system
+					NOT = { has_journal_entry = je_national_electric_system }
+				}
+			}
+			multiply = 0
+		}
 	}
 	possible = {
 		owner = {

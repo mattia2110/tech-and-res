@@ -377,7 +377,8 @@ gas_turbine = {
 		natural_gas_extraction
 	}
 	modifier = {
-		building_group_bg_natural_gas_extraction_throughput_add = 0.05
+		building_natural_gas_rig_throughput_add = 0.05
+		building_offshore_gas_rig_throughput_add = 0.05
 		state_building_hydroelectric_power_plant_max_level_add = 2
 	}
 	ai_weight = {
@@ -696,7 +697,7 @@ high_voltage_transmission = {
 }
 
 fast_modular_furniture = {
-	# Unlocks PM fast modular furniture in Glassworks
+	# Unlocks PMs fast modular furniture and designers collections in Furniture Manufactories, engineered wood mills in Logging Camps
 	era = era_7
 	texture = "gfx/interface/icons/invention_icons/fast_modular_furniture.dds"
 	category = production
@@ -1408,6 +1409,22 @@ controlled_environment_agriculture = {
 	}
 }
 
+food_biotechnology = {
+	# Unlocks PM single-cell proteins in Chemical Plant (Food Chemistry)
+	era = era_8
+	texture = "gfx/interface/icons/invention_icons/food_biotechnology.dds"
+	category = production
+	unlocking_technologies = {
+		fast_food
+	}
+	modifier = {
+	}
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_food_biotechnology # patents: strong sectors first (ztr_modern_research)
+	}
+}
+
 mine_precision_blasting = {
 	era = era_8
 	texture = "gfx/interface/icons/invention_icons/mine_precision_blasting.dds"
@@ -1471,23 +1488,6 @@ autonomous_and_remote_ops_mining = {
 	ai_weight = {
 		value = 1
 		multiply = ztr_patent_ai_tech_autonomous_and_remote_ops_mining # patents: strong sectors first (ztr_modern_research)
-	}
-}
-
-on_demand_delivery = {
-	era = era_9
-	texture = "gfx/interface/icons/invention_icons/on_demand_delivery.dds"
-	category = production
-	unlocking_technologies = {
-		home_delivery_networks
-		automated_industrial_robots
-	}
-	modifier = {
-		interest_group_ig_petty_bourgeoisie_pol_str_mult = -0.2
-	}
-	ai_weight = {
-		value = 1
-		multiply = ztr_patent_ai_tech_on_demand_delivery # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -1642,6 +1642,21 @@ third_nuclear_reactor = {
 	ai_weight = {
 		value = 1
 		multiply = ztr_patent_ai_tech_third_nuclear_reactor # patents: strong sectors first (ztr_modern_research)
+	}
+}
+
+advanced_nuclear_fuel_cycle = {
+	# Unlocks the sodium and thorium fuel PMs of the nuclear power plant; thorium comes from rare earth refining
+	era = era_9
+	texture = "gfx/interface/icons/invention_icons/sodium_thorium.dds"
+	category = production
+	unlocking_technologies = {
+		third_nuclear_reactor
+		rare_earths_advanced_purification
+	}
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_advanced_nuclear_fuel_cycle # patents: strong sectors first (ztr_modern_research)
 	}
 }
 
@@ -2030,13 +2045,27 @@ autonomous_road_vehicles = {
 	}
 }
 
+fourth_nuclear_reactor = {
+	# Unlocks the Generation IV PM of the nuclear power plant
+	era = era_10
+	texture = "gfx/interface/icons/invention_icons/fourth_nuclear_reactor.dds"
+	category = production
+	unlocking_technologies = {
+		advanced_nuclear_fuel_cycle
+	}
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_fourth_nuclear_reactor # patents: strong sectors first (ztr_modern_research)
+	}
+}
+
 nuclear_fusion_reactor = {
 	# Blueprint only: fusion plants need the programme or a licence treaty (ztr_fusion_licence)
 	era = era_11
 	texture = "gfx/interface/icons/invention_icons/nuclear_fusion_reactor.dds"
 	category = production
 	unlocking_technologies = {
-		third_nuclear_reactor
+		fourth_nuclear_reactor
 		smart_energy_grid
 	}
 	ai_weight = {

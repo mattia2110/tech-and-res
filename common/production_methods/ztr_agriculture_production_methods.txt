@@ -130,8 +130,9 @@ pm_synthetic_pesticides_building_rice_farm = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_fertilizer_add = 25
+			goods_input_fertilizer_add = 35
 			goods_input_oil_add = 5
+			goods_input_pharmaceuticals_add = 2
 
 			goods_output_grain_add = 170
 		}
@@ -201,13 +202,19 @@ pm_hormonal_feedlots = {
 		fast_food
 	}
 
+	# Temporary gate, until the dedicated law exists
+	disallowing_laws = {
+		law_active_restoration
+	}
+
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_pharmaceuticals_add = 2 #50
-		}
-		unscaled = {
-			building_throughput_add = 1
+			goods_input_pharmaceuticals_add = 2		# x50 = 100
+			goods_input_grain_add = 10				# x20 = 200
+
+			# output goods
+			goods_output_meat_add = 15				# x30 = 450
 		}
 	}
 }
@@ -222,10 +229,12 @@ pm_genetic_analysis_breeding = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_electroniccomponents_add = 2 #80
-		}
-		unscaled = {
-			building_throughput_add = 0.5
+			goods_input_electroniccomponents_add = 2	# x80 = 160
+			goods_input_pharmaceuticals_add = 2		# x50 = 100
+			goods_input_grain_add = 10				# x20 = 200
+
+			# output goods
+			goods_output_meat_add = 25				# x30 = 750
 		}
 	}
 }
@@ -973,7 +982,7 @@ drone_assisted_agriculture_building_coffee_plantation = {
 			goods_input_telecommunications_add = 8
 			goods_input_robotics_add = 3
 			goods_input_electricity_add = 2
-			goods_output_coffee_add = 80
+			goods_output_coffee_add = 90
 		}
 
 		level_scaled = {
@@ -1117,4 +1126,43 @@ pm_continuous_diffusion_sugar_beet_refining = {
 			goods_output_sugar_add = 20
 		}
 	}
+}
+
+# Fishing: farmed fish on top of the fuel trawler catch
+
+pm_fish_farming = {
+	texture = "gfx/interface/icons/production_method_icons/pm_fish_farming.dds"
+
+	unlocking_technologies = {
+		acquafarm_systems
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_steamers_add = 10			# x70 = 700
+			goods_input_heavy_fuel_add = 5			# x70 = 350
+			goods_input_grain_add = 10				# x20 = 200
+			goods_input_pharmaceuticals_add = 2		# x50 = 100
+			goods_input_electricity_add = 2			# x30 =  60
+
+			# output goods
+			goods_output_fish_add = 160				# x20 = 3200
+		}
+
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 750
+			building_employment_engineers_add = 400
+		}
+	}
+
+	required_input_goods = electricity
 }

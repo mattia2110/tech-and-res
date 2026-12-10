@@ -159,6 +159,7 @@ socialdemocracy = {
 		state_dependent_wage_mult = 0.25
 		building_minimum_wage_mult = 0.25
 		country_institution_social_security_max_investment_add = 1
+		country_institution_higher_education_max_investment_add = 3
 		interest_group_ig_intelligentsia_pol_str_mult = 1
 		interest_group_ig_trade_unions_pol_str_mult = 0.5
 	}
@@ -215,8 +216,7 @@ international_travel = {
 	category = society
 	modifier = {
 		country_free_charters_add = 1
-		country_production_tech_spread_mult = 0.5
-		country_society_tech_spread_mult = 0.5
+		country_ztr_research_agreements_mult = 0.1
 		state_pollution_reduction_health_mult = 0.05
 	}
 	unlocking_technologies = {
@@ -490,7 +490,7 @@ cognitive_sciences = {
 	}
 
 	modifier = {
-		country_influence_mult = 0.05
+		country_institution_higher_education_max_investment_add = 1
 		building_university_throughput_add = 0.1
 	}
 
@@ -664,8 +664,8 @@ counterculture = {
 		country_institution_environmental_policy_max_investment_add = 1
 		country_infamy_generation_mult = 0.2
 		country_infamy_generation_against_unrecognized_mult = 0.2
-		interest_group_ig_devout_pol_str_mult = -0.5
-		interest_group_ig_intelligentsia_pol_str_mult = 1
+		interest_group_ig_devout_pol_str_mult = -0.4
+		interest_group_ig_intelligentsia_pol_str_mult = 0.75
 		interest_group_ig_trade_unions_pol_str_mult = 0.5
 		state_expected_sol_from_literacy = 2
 		state_working_adult_ratio_add = 0.05
@@ -1107,6 +1107,27 @@ ambientalism = {
 	}
 }
 
+freight_village = {
+    era = era_8
+    texture = "gfx/interface/icons/invention_icons/freight_village.dds"
+    category = society
+
+    unlocking_technologies = {
+        modern_city_transport
+    }
+
+    modifier = {
+        building_port_throughput_add = 0.05
+		state_market_access_price_impact = 0.05
+		state_building_construction_sector_max_level_add = 15
+		military_formation_mobilization_speed_mult = 0.1
+    }
+
+	ai_weight = {
+		value = 1
+	}
+}
+
 # Era 9
 
 genomic_sequencing = {
@@ -1126,27 +1147,6 @@ genomic_sequencing = {
 	ai_weight = {
 		value = 1
 		multiply = ztr_patent_ai_tech_genomic_sequencing # patents: strong sectors first (ztr_modern_research)
-	}
-}
-
-freight_village = {
-    era = era_9
-    texture = "gfx/interface/icons/invention_icons/freight_village.dds"
-    category = society
-
-    unlocking_technologies = {
-        modern_city_transport
-    }
-
-    modifier = {
-        building_port_throughput_add = 0.05
-		state_market_access_price_impact = 0.05
-		state_building_construction_sector_max_level_add = 15
-		military_formation_mobilization_speed_mult = 0.1
-    }
-
-	ai_weight = {
-		value = 1
 	}
 }
 
@@ -1212,6 +1212,7 @@ internet = {
 	modifier = {
 		state_expected_sol_from_literacy = 2
 		state_education_access_add = 0.05
+		country_institution_higher_education_max_investment_add = 1
 	}
 	
 	unlocking_technologies = {
@@ -1287,6 +1288,22 @@ crispr_gene_editing = {
 	}
 }
 
+cellular_agriculture = {
+	# Unlocks PM cultured meat in Chemical Plant (Food Chemistry)
+	era = era_10
+	texture = "gfx/interface/icons/invention_icons/cellular_agriculture.dds"
+	category = society
+	unlocking_technologies = {
+		targeted_immunotherapy
+	}
+	modifier = {
+	}
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_cellular_agriculture # patents: strong sectors first (ztr_modern_research)
+	}
+}
+
 artificial_intelligence = {
 	# Introduce AI per l'automazione e l'ottimizzazione dei processi
 	era = era_10
@@ -1310,6 +1327,23 @@ artificial_intelligence = {
 	}
 }
 
+on_demand_delivery = {
+	# Unlocks E-Commerce Logistics
+	era = era_9
+	texture = "gfx/interface/icons/invention_icons/on_demand_delivery.dds"
+	category = society
+	unlocking_technologies = {
+		freight_village
+	}
+	modifier = {
+		interest_group_ig_petty_bourgeoisie_pol_str_mult = -0.2
+	}
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_on_demand_delivery # patents: strong sectors first (ztr_modern_research)
+	}
+}
+
 e_commerce = {
 	era = era_9
 	texture = "gfx/interface/icons/invention_icons/e_commerce.dds"
@@ -1317,7 +1351,7 @@ e_commerce = {
 
 	unlocking_technologies = {
 		internet
-		freight_village
+		on_demand_delivery
 	}
 
 	modifier = {

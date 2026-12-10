@@ -205,6 +205,12 @@
 		subtract = diplomatic_pact_expense_ratio
 	}
 
+	# T&R: budget cap on the modern army (skill ztr_military)
+	if = {
+		limit = { ztr_army_cap_active = yes }
+		max = ztr_army_cap_barracks
+	}
+
 	min = {
 		value = 1
 
@@ -368,6 +374,12 @@ REPLACE:wanted_navy_size_script_value = {
 		subtract = diplomatic_pact_expense_ratio
 	}
 
+	# T&R: naval administration follows the crews of the modern navy (skill ztr_military)
+	if = {
+		limit = { ztr_navy_cap_active = yes }
+		max = ztr_navy_cap_levels
+	}
+
 	# Journal related AI behaviours, choose this if you DO care about the exact number of ships
 	if = {
 		limit = {
@@ -452,4 +464,93 @@ ztr_tech_company_ai_weight_region = {
 		add = 6
 	}
 	add = ztr_tech_company_ai_weight_great_power
+}
+
+# Army budget cap (skill ztr_military)
+
+# Modern military technologies of eras 6 and 7 researched, 0 to 4
+ztr_army_modern_techs = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = mechanized_infantry }
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = main_battle_tank }
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = radar }
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = precision_ammunition }
+		add = 1
+	}
+}
+
+# Share of fixed income the army may cost: 25% at the first modern technology, 15% with all four
+ztr_army_cap_share = {
+	value = 0.25
+	subtract = {
+		value = ztr_army_modern_techs
+		subtract = 1
+		min = 0
+		multiply = 0.1
+		divide = 3
+	}
+	if = {
+		limit = { ztr_army_power_pole = yes }
+		multiply = 2
+	}
+	else_if = {
+		limit = { ztr_army_under_superpower = yes }
+		divide = 1.5
+	}
+}
+
+# Weekly cost of a battalion: military expenses per battalion, a naval administration level counting as 0.65
+ztr_army_battalion_cost = {
+	value = military_expenses
+	divide = {
+		value = ztr_naval_administration_levels
+		multiply = 0.65
+		add = army_size_including_conscripts
+		min = 1
+	}
+	min = 1
+}
+
+# Barracks levels the army budget allows
+ztr_army_cap_barracks = {
+	value = fixed_income
+	multiply = ztr_army_cap_share
+	divide = ztr_army_battalion_cost
+	if = { # No cut during a war
+		limit = { is_at_war = yes }
+		min = army_size
+	}
+}
+
+# Navy cap (skill ztr_military)
+
+# Levels of naval administration the country has
+ztr_naval_administration_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_naval_administration }
+		add = this.level
+	}
+}
+
+# Levels of naval administration the crews need: 1000 sailors a level, +20% margin (crew ratio 0.83: AI disbands obsolete ships above 0.8)
+ztr_navy_cap_levels = {
+	value = total_crew_needed
+	divide = 1000
+	multiply = 1.2
+	min = 5
+	if = { # No cut during a war
+		limit = { is_at_war = yes }
+		min = ztr_naval_administration_levels
+	}
 }

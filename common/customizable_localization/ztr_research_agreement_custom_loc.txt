@@ -1,0 +1,74 @@
+﻿# Lines of ztr_ra_mult_tt, chosen here so the tooltip is one text (a scripted GUI printing two or more lines
+# adds the country's name above them)
+
+# Addends of country_ztr_research_agreements_mult: keep in step with ztr_research_agreements_mult_known_pct
+
+ztr_ra_mult_line_international_travel = {
+	type = country
+	text = {
+		trigger = { has_technology_researched = international_travel }
+		localization_key = ztr_ra_mult_international_travel
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_ra_empty
+	}
+}
+
+ztr_ra_mult_line_higher_education = {
+	type = country
+	text = {
+		trigger = { ztr_research_agreements_higher_education_pct > 0 }
+		localization_key = ztr_ra_mult_higher_education
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_ra_empty
+	}
+}
+
+ztr_ra_mult_line_rc_medium = {
+	type = country
+	text = {
+		trigger = {
+			any_scope_building = {
+				is_building_type = building_research_center
+				has_active_production_method = pm_research_center_medium
+			}
+		}
+		localization_key = ztr_ra_mult_rc_medium
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_ra_empty
+	}
+}
+
+ztr_ra_mult_line_rc_advanced = {
+	type = country
+	text = {
+		trigger = {
+			any_scope_building = {
+				is_building_type = building_research_center
+				has_active_production_method = pm_research_center_advanced
+			}
+		}
+		localization_key = ztr_ra_mult_rc_advanced
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_ra_empty
+	}
+}
+
+ztr_ra_mult_line_other = {
+	type = country
+	text = {
+		trigger = { NOT = { ztr_research_agreements_mult_other_pct = 0 } }
+		localization_key = ztr_ra_mult_other
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_ra_empty
+	}
+}

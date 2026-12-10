@@ -1339,7 +1339,18 @@ ztr_define_zambia = {
 	cu:lunda = {
 		save_scope_as = ztr_minor_primary_culture
 	}
-		ztr_state_finder_script = yes
+		# Capital in its own region: STATE_KAZEMBE is Malawi's, STATE_ZAMBIA is Zambia's
+		ordered_scope_state = {
+			limit = {
+				NOT = { is_homeland_of_country_cultures = root }
+				state_region = {
+					is_in_geographic_region = geographic_region_congo_old
+					is_homeland = scope:ztr_minor_primary_culture
+				}
+			}
+			order_by = gdp
+			save_scope_as = ztr_state_finder
+		}
 		if = {
 			limit = { NOT = { exists = c:ZZM } }
 			create_country = {
@@ -1365,7 +1376,6 @@ ztr_define_zambia = {
 				state_region = {
 					OR = {
 						is_in_geographic_region = geographic_region_congo_old
-						is_in_geographic_region = geographic_region_zanj_old
 					}
 					is_homeland = scope:ztr_minor_primary_culture
 				}
@@ -1417,7 +1427,18 @@ ztr_define_malawi = {
 	cu:chewa = {
 		save_scope_as = ztr_minor_primary_culture
 	}
-		ztr_state_finder_script = yes
+		# Capital in its own region: STATE_KAZEMBE is Malawi's, STATE_ZAMBIA is Zambia's
+		ordered_scope_state = {
+			limit = {
+				NOT = { is_homeland_of_country_cultures = root }
+				state_region = {
+					is_in_geographic_region = geographic_region_zanj_old
+					is_homeland = scope:ztr_minor_primary_culture
+				}
+			}
+			order_by = gdp
+			save_scope_as = ztr_state_finder
+		}
 		if = {
 			limit = { NOT = { exists = c:ZMW } }
 			create_country = {

@@ -57,3 +57,43 @@ ztr_is_north_america_or_east_asia = {
 		}
 	}
 }
+
+# Army budget cap (skill ztr_military)
+
+# The army cap starts with the first modern military technology
+ztr_army_cap_active = {
+	has_technology_researched = mechanized_infantry
+}
+
+# The navy cap starts with the first modern naval technology
+ztr_navy_cap_active = {
+	has_technology_researched = naval_oil_propulsion
+}
+
+# Member, not leader, of a power bloc led by a superpower
+ztr_in_superpower_bloc = {
+	is_in_power_bloc = yes
+	is_power_bloc_leader = no
+	power_bloc ?= {
+		power_bloc_leader = { has_modifier = ztr_superpower }
+	}
+}
+
+# Superpower, or great power outside the superpowers' blocs: double army cap
+ztr_army_power_pole = {
+	OR = {
+		has_modifier = ztr_superpower
+		AND = {
+			country_rank = rank_value:great_power
+			has_technology_researched = international_organizations
+			ztr_in_superpower_bloc = no
+		}
+	}
+}
+
+# Lesser country under a superpower's bloc: army cap divided by 1.5
+ztr_army_under_superpower = {
+	country_rank < rank_value:great_power
+	NOT = { has_modifier = ztr_superpower }
+	ztr_in_superpower_bloc = yes
+}

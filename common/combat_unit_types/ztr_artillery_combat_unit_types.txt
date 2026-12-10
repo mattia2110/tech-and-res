@@ -2,6 +2,7 @@
 	upgrades = {
 		combat_unit_type_self_propelled_artillery
 		combat_unit_type_rocket_artillery
+		combat_unit_type_advanced_rocket_artillery
 	}
 }
 
@@ -25,8 +26,8 @@ combat_unit_type_self_propelled_artillery = {
         unit_naval_invasion_efficiency_mult = -0.25
 	}
 	formation_modifier = {
-		military_formation_mobilization_speed_mult = -0.15
-		military_formation_army_movement_speed_mult = -0.15
+		military_formation_mobilization_speed_mult = -0.1
+		military_formation_army_movement_speed_mult = -0.1
 	}
 	unlocking_technologies = {
 		mechanized_infantry
@@ -36,6 +37,7 @@ combat_unit_type_self_propelled_artillery = {
 	}
 	upgrades = {
 		combat_unit_type_rocket_artillery
+		combat_unit_type_advanced_rocket_artillery
 	}
 }
 
@@ -69,5 +71,42 @@ combat_unit_type_rocket_artillery = {
 	combat_unit_image = {
 		# fallback
 		texture = "gfx/unit_illustrations/artillery_rocket.dds"
+	}
+	upgrades = {
+		combat_unit_type_advanced_rocket_artillery
+	}
+}
+
+combat_unit_type_advanced_rocket_artillery = {
+	group = combat_unit_group_artillery
+	max_manpower = 600
+	supply_capacity = 35
+	upkeep_modifier = {
+		goods_input_artillery_add = 3		#210
+		goods_input_tanks_add = 1		#80
+		goods_input_ammunition_add = 8		#400
+		goods_input_light_fuel_add = 1		#70
+		goods_input_radios_add = 1		#80
+		goods_input_electroniccomponents_add = 2		#160
+		goods_input_processors_add = 1		#130 #1130
+	}
+	battle_modifier = {
+		unit_offense_add = 140
+		unit_defense_add = 50
+		unit_morale_loss_add = 6
+		unit_kill_rate_add = 0.35
+		unit_morale_damage_mult = 0.15
+		unit_devastation_mult = 0.15
+		unit_naval_invasion_efficiency_mult = -0.25
+	}
+	formation_modifier = {
+		military_formation_mobilization_speed_mult = -0.05
+		military_formation_army_movement_speed_mult = -0.05
+	}
+	unlocking_technologies = {
+		cannon_launched_guided_projectiles
+	}
+	combat_unit_image = {
+		texture = "gfx/unit_illustrations/artillery_advanced_rocket.dds"
 	}
 }

@@ -147,7 +147,12 @@ ztr_nuclear_defence_strength = {
 	}
 
 	if = {
-		limit = { country_army_unit_type_fraction = { target = unit_type:combat_unit_type_rocket_artillery value > 0 } }
+		limit = {
+			OR = {
+				country_army_unit_type_fraction = { target = unit_type:combat_unit_type_rocket_artillery value > 0 }
+				country_army_unit_type_fraction = { target = unit_type:combat_unit_type_advanced_rocket_artillery value > 0 }
+			}
+		}
 		every_scope_state = {
 			limit = { any_scope_building = { ztr_is_operational_nuclear_silo = yes } }
 			add = 0.5

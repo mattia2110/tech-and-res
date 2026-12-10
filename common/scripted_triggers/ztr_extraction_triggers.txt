@@ -168,6 +168,7 @@ ztr_ex_corridor_state = {
 
 ztr_ex_corridor_possible = {
 	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_corridor_timer_var }
 	has_technology_researched = heavy_machinery
 	any_scope_state = { ztr_ex_corridor_state = yes }
 }
@@ -185,16 +186,20 @@ ztr_ex_tailings_mine = {
 	}
 }
 
-# Scope: state
+# Scope: state. Any state with a large mine (a pollution test picked industrial states)
 ztr_ex_tailings_state = {
-	state_region = { pollution_amount >= 50 }
 	any_scope_building = { ztr_ex_tailings_mine = yes }
 }
 
+# The strictest mining and environment laws prevent the collapse
 ztr_ex_tailings_possible = {
 	ztr_ex_story_ready = yes
 	NOT = { has_variable = ztr_ex_tailings_done_var }
 	has_technology_researched = heavy_machinery
+	NOR = {
+		has_law_or_variant = law_type:law_polluting_mining_banned
+		has_law_or_variant = law_type:law_active_restoration
+	}
 	any_scope_state = { ztr_ex_tailings_state = yes }
 }
 
@@ -329,4 +334,223 @@ ztr_ex_concession_possible = {
 	NOT = { has_technology_researched = pumpjacks }
 	any_scope_state = { ztr_ex_concession_state = yes }
 	any_country = { ztr_ex_concession_power = yes }
+}
+
+########## 10. The Licensing Round ##########
+
+# Scope: state. Offshore gas still undrilled
+ztr_ex_licensing_state = {
+	has_potential_resource = building_offshore_gas_rig
+	NOT = {
+		any_scope_building = {
+			is_building_type = building_offshore_gas_rig
+			level >= 5
+		}
+	}
+}
+
+ztr_ex_licensing_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_licensing_done_var }
+	has_technology_researched = offshore_drilling
+	NOT = { has_law_or_variant = law_type:law_polluting_mining_banned }
+	market = {
+		mg:gas = { market_goods_pricier >= 0.1 }
+	}
+	any_scope_state = { ztr_ex_licensing_state = yes }
+}
+
+########## 11. Oil Shock at the Pump ##########
+
+ztr_ex_oil_shock_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_oil_shock_done_var }
+	has_technology_researched = thermal_cracking
+	is_at_war = no
+	market = {
+		mg:oil = { market_goods_pricier >= 0.5 }
+	}
+	NOT = {
+		any_scope_state = {
+			any_scope_building = {
+				is_building_type = building_oil_rig
+				level >= 10
+			}
+		}
+	}
+}
+
+########## 12. The Royalties Question ##########
+
+# Scope: building. A large oil field in profit
+ztr_ex_royalties_field = {
+	is_building_type = building_oil_rig
+	level >= 30
+	weekly_profit > 0
+}
+
+ztr_ex_royalties_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_royalties_done_var }
+	NOT = { has_law_or_variant = law_type:law_command_economy }
+	market = {
+		mg:oil = {
+			NOT = { market_goods_cheaper >= 0.05 }
+		}
+	}
+	any_scope_state = {
+		any_scope_building = { ztr_ex_royalties_field = yes }
+	}
+}
+
+########## 13. The Driverless Haul Trucks ##########
+
+# Scope: building. A large mine, gas rigs excluded
+ztr_ex_haul_mine = {
+	ztr_ex_is_mine = yes
+	NOR = {
+		is_building_type = building_natural_gas_rig
+		is_building_type = building_offshore_gas_rig
+	}
+	level >= 30
+}
+
+ztr_ex_haul_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_haul_done_var }
+	has_technology_researched = autonomous_and_remote_ops_mining
+	ig:ig_trade_unions ?= { is_marginal = no }
+	any_scope_state = {
+		any_scope_building = { ztr_ex_haul_mine = yes }
+	}
+}
+
+########## 14. Radon in the Shafts ##########
+
+# Scope: building
+ztr_ex_radon_mine = {
+	is_building_type = building_uranium_mine
+	level >= 10
+}
+
+# Labour laws gate it as they gate the vanilla mining accident
+ztr_ex_radon_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_radon_done_var }
+	has_technology_researched = nuclear_reactor
+	NOR = {
+		has_law_or_variant = law_type:law_worker_protections
+		has_law_or_variant = law_type:law_regulatory_bodies
+		has_law_or_variant = law_type:law_uranium_ban
+	}
+	any_scope_state = {
+		any_scope_building = { ztr_ex_radon_mine = yes }
+	}
+}
+
+########## 15. Miners Against the Green Rules ##########
+
+# Own 10-year timer, outside the shared one: fired by on_law_activated
+ztr_ex_green_rules_possible = {
+	NOT = { has_variable = ztr_ex_green_rules_timer_var }
+	NOT = { is_country_type = decentralized }
+	OR = {
+		has_law_or_variant = law_type:law_basic_protection
+		has_law_or_variant = law_type:law_active_restoration
+		has_law_or_variant = law_type:law_mining_strategic
+		has_law_or_variant = law_type:law_polluting_mining_banned
+	}
+	any_scope_state = {
+		any_scope_building = { ztr_ex_town_mine = yes }
+	}
+}
+
+# Scope: building. A mine of 20+ levels, gas rigs excluded
+ztr_ex_large_mine = {
+	ztr_ex_is_mine = yes
+	NOR = {
+		is_building_type = building_natural_gas_rig
+		is_building_type = building_offshore_gas_rig
+	}
+	level >= 20
+}
+
+# Scope: state. Mining states hit by the law
+ztr_ex_green_rules_state = {
+	any_scope_building = { ztr_ex_large_mine = yes }
+}
+
+########## 16. The Scrap Drive ##########
+
+ztr_ex_scrap_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_scrap_done_var }
+	has_technology_researched = heavy_machinery
+	market = {
+		mg:iron = { market_goods_pricier >= 0.2 }
+	}
+	any_scope_state = {
+		any_scope_building = {
+			is_building_type = building_steel_mill
+			level >= 20
+		}
+	}
+}
+
+########## 17. The Mountain Is Sacred ##########
+
+# Scope: culture, prev = the state. A homeland culture that is not primary and not fully accepted
+ztr_ex_sacred_culture = {
+	has_homeland = prev
+	NOT = { is_primary_culture_of = root }
+	root = {
+		cultural_acceptance_base = {
+			target = prev
+			value < acceptance_status_5
+		}
+	}
+}
+
+# Scope: state
+ztr_ex_sacred_state = {
+	any_scope_building = { ztr_ex_large_mine = yes }
+	any_scope_culture = { ztr_ex_sacred_culture = yes }
+}
+
+ztr_ex_sacred_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_sacred_done_var }
+	NOT = { has_law_or_variant = law_type:law_polluting_mining_banned }
+	any_scope_state = { ztr_ex_sacred_state = yes }
+}
+
+########## 18. Carbon at the Wellhead ##########
+
+# Scope: building
+ztr_ex_wellhead_field = {
+	is_building_type = building_oil_rig
+	level >= 20
+}
+
+ztr_ex_wellhead_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_wellhead_done_var }
+	has_technology_researched = carbon_capture_storage
+	ztr_global_warming_stage_2 = yes
+	is_target_in_global_variable_list = {
+		name = ztr_gw_polluters_list
+		target = root
+	}
+	any_scope_state = {
+		any_scope_building = { ztr_ex_wellhead_field = yes }
+	}
+}
+
+########## 19. The Mining Consultants ##########
+
+ztr_ex_consultants_possible = {
+	ztr_ex_story_ready = yes
+	NOT = { has_variable = ztr_ex_consultants_done_var }
+	has_global_variable = ztr_patent_leader_extraction
+	this = global_var:ztr_patent_leader_extraction
 }

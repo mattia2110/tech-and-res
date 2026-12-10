@@ -1,10 +1,10 @@
-﻿namespace = ztr_extraction_story
+namespace = ztr_extraction_story
 
 # Extraction story events (ztr_extraction skill). No tag or state list: each fires wherever the game state fits.
-# Callers: common/on_actions/ztr_extraction_on_actions.txt (1-7, 9 yearly; 8 from the climate harvest hook).
-# Conditions: common/scripted_triggers/ztr_extraction_triggers.txt. 2-9 share a 5-year timer per country.
+# Callers: common/on_actions/ztr_extraction_on_actions.txt (1-7, 9-14, 16-19 yearly; 8 from the climate harvest hook; 15 from on_law_activated).
+# Conditions: common/scripted_triggers/ztr_extraction_triggers.txt. 2-14 and 16-19 share a 5-year timer per country.
 
-# TEST EVENT, REMOVE BEFORE RELEASE: console "event ztr_extraction_story.99" fires 1-9 on the player, conditions skipped
+# TEST EVENT, REMOVE BEFORE RELEASE: console "event ztr_extraction_story.99" fires 1-19 on the player, conditions skipped
 ztr_extraction_story.99 = {
 	type = country_event
 	hidden = yes
@@ -21,6 +21,10 @@ ztr_extraction_story.99 = {
 		if = {
 			limit = { has_variable = ztr_ex_story_timer_var }
 			remove_variable = ztr_ex_story_timer_var
+		}
+		if = {
+			limit = { has_variable = ztr_ex_green_rules_timer_var }
+			remove_variable = ztr_ex_green_rules_timer_var
 		}
 		random_scope_state = {
 			limit = {
@@ -46,6 +50,47 @@ ztr_extraction_story.99 = {
 		trigger_event = { id = ztr_extraction_story.7 days = 7 popup = yes }
 		trigger_event = { id = ztr_extraction_story.8 days = 8 popup = yes }
 		trigger_event = { id = ztr_extraction_story.9 days = 9 popup = yes }
+		trigger_event = { id = ztr_extraction_story.10 days = 10 popup = yes }
+		trigger_event = { id = ztr_extraction_story.11 days = 11 popup = yes }
+		trigger_event = { id = ztr_extraction_story.12 days = 12 popup = yes }
+		trigger_event = { id = ztr_extraction_story.13 days = 13 popup = yes }
+		trigger_event = { id = ztr_extraction_story.14 days = 14 popup = yes }
+		trigger_event = { id = ztr_extraction_story.15 days = 15 popup = yes }
+		trigger_event = { id = ztr_extraction_story.16 days = 16 popup = yes }
+		trigger_event = { id = ztr_extraction_story.17 days = 17 popup = yes }
+		trigger_event = { id = ztr_extraction_story.18 days = 18 popup = yes }
+		trigger_event = { id = ztr_extraction_story.19 days = 19 popup = yes }
+	}
+}
+
+# TEST EVENT, REMOVE BEFORE RELEASE: console "event ztr_extraction_story.98" fires only 10-19, one a day
+ztr_extraction_story.98 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		set_variable = {
+			name = ztr_ex_story_test_var
+			days = 30
+		}
+		if = {
+			limit = { has_variable = ztr_ex_story_timer_var }
+			remove_variable = ztr_ex_story_timer_var
+		}
+		if = {
+			limit = { has_variable = ztr_ex_green_rules_timer_var }
+			remove_variable = ztr_ex_green_rules_timer_var
+		}
+		trigger_event = { id = ztr_extraction_story.10 days = 1 popup = yes }
+		trigger_event = { id = ztr_extraction_story.11 days = 2 popup = yes }
+		trigger_event = { id = ztr_extraction_story.12 days = 3 popup = yes }
+		trigger_event = { id = ztr_extraction_story.13 days = 4 popup = yes }
+		trigger_event = { id = ztr_extraction_story.14 days = 5 popup = yes }
+		trigger_event = { id = ztr_extraction_story.15 days = 6 popup = yes }
+		trigger_event = { id = ztr_extraction_story.16 days = 7 popup = yes }
+		trigger_event = { id = ztr_extraction_story.17 days = 8 popup = yes }
+		trigger_event = { id = ztr_extraction_story.18 days = 9 popup = yes }
+		trigger_event = { id = ztr_extraction_story.19 days = 10 popup = yes }
 	}
 }
 
@@ -185,7 +230,7 @@ ztr_extraction_story.2 = {
 	desc = ztr_extraction_story.2.d
 	flavor = ztr_extraction_story.2.f
 
-	event_image = { video = "unspecific_signed_contract" }
+	event_image = { video = "ztr_ore_export_port" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 
@@ -266,11 +311,9 @@ ztr_extraction_story.2 = {
 
 	option = { # Ore for national industry
 		name = ztr_extraction_story.2.b
-		scope:ztr_ex_story_state = {
-			add_modifier = {
-				name = ztr_ex_national_ore
-				days = long_modifier_time
-			}
+		add_modifier = {
+			name = ztr_ex_national_ore
+			days = long_modifier_time
 		}
 		ai_chance = {
 			base = 40
@@ -287,7 +330,7 @@ ztr_extraction_story.3 = {
 	desc = ztr_extraction_story.3.d
 	flavor = ztr_extraction_story.3.f
 
-	event_image = { video = "unspecific_trains" }
+	event_image = { video = "ztr_ore_corridor" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 
@@ -302,6 +345,10 @@ ztr_extraction_story.3 = {
 
 	immediate = {
 		ztr_ex_story_start_timer = yes
+		set_variable = {
+			name = ztr_ex_corridor_timer_var
+			years = 20
+		}
 		random_scope_state = {
 			limit = { ztr_ex_corridor_state = yes }
 			save_scope_as = ztr_ex_story_state
@@ -352,7 +399,7 @@ ztr_extraction_story.3 = {
 			state_region = {
 				add_arable_land = 10
 			}
-			# +1 railway level: a new railway where there is none, otherwise one level queued for construction
+			# +1 railway level: a new railway where there is none, otherwise one level added at once
 			if = {
 				limit = { owner = { has_technology_researched = railways } }
 				if = {
@@ -402,7 +449,7 @@ ztr_extraction_story.4 = {
 	desc = ztr_extraction_story.4.d
 	flavor = ztr_extraction_story.4.f
 
-	event_image = { video = "unspecific_devastation" }
+	event_image = { video = "ztr_tailings_collapse" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_skull.dds"
 
@@ -459,6 +506,9 @@ ztr_extraction_story.4 = {
 				name = ztr_ex_tailings_cleanup
 				months = 36
 			}
+			state_region = {
+				add_devastation = 5
+			}
 		}
 		ai_chance = {
 			base = 40
@@ -470,6 +520,9 @@ ztr_extraction_story.4 = {
 		scope:ztr_ex_story_state = {
 			add_radicals_in_state = {
 				value = medium_radicals
+			}
+			state_region = {
+				add_devastation = 15
 			}
 		}
 		ig:ig_trade_unions ?= {
@@ -491,6 +544,13 @@ ztr_extraction_story.4 = {
 
 	option = { # Stricter rules
 		name = ztr_extraction_story.4.c
+		add_modifier = {
+			name = ztr_ex_mining_regulations
+			days = normal_modifier_time
+		}
+		scope:ztr_ex_story_state.state_region = {
+			add_devastation = 15
+		}
 		ig:ig_industrialists ?= {
 			add_modifier = {
 				name = ztr_ex_ig_displeased
@@ -566,7 +626,7 @@ ztr_extraction_story.5 = {
 	option = { # Close the pits
 		name = ztr_extraction_story.5.a
 		default_option = yes
-		add_treasury = money_amount_multiplier_large
+		add_treasury = ztr_ex_payment_normal
 		ig:ig_trade_unions ?= {
 			add_modifier = {
 				name = ztr_ex_ig_weakened
@@ -690,6 +750,11 @@ ztr_extraction_story.6 = {
 			name = ztr_ex_petroleum_fund
 			days = very_long_modifier_time
 		}
+		add_modifier = {
+			name = ztr_ex_fund_deposits
+			days = normal_modifier_time
+			multiplier = ztr_ex_cost_normal
+		}
 		ai_chance = {
 			base = 10
 			modifier = {
@@ -701,10 +766,10 @@ ztr_extraction_story.6 = {
 
 	option = { # Spend it now
 		name = ztr_extraction_story.6.b
-		add_treasury = money_amount_multiplier_very_large
+		add_treasury = ztr_ex_payment_high
 		add_modifier = {
 			name = ztr_ex_petroleum_windfall
-			days = long_modifier_time
+			days = normal_modifier_time
 		}
 		ai_chance = {
 			base = 10
@@ -725,7 +790,7 @@ ztr_extraction_story.7 = {
 	desc = ztr_extraction_story.7.d
 	flavor = ztr_extraction_story.7.f
 
-	event_image = { video = "asia_poor_people_moving" }
+	event_image = { video = "ztr_town_in_the_way" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 
@@ -820,7 +885,7 @@ ztr_extraction_story.8 = {
 	desc = ztr_extraction_story.8.d
 	flavor = ztr_extraction_story.8.f
 
-	event_image = { video = "asia_dead_cattle_poor_harvest" }
+	event_image = { video = "ztr_mine_drought" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/global_warming.dds"
 
@@ -907,9 +972,17 @@ ztr_extraction_story.8 = {
 					level = 1
 				}
 			}
+			add_modifier = {
+				name = ztr_ex_desalination_relief
+				days = normal_modifier_time
+			}
 		}
 		ai_chance = {
-			base = 1000
+			base = 40
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 60
+			}
 		}
 	}
 }
@@ -923,7 +996,7 @@ ztr_extraction_story.9 = {
 	desc = ztr_extraction_story.9.d
 	flavor = ztr_extraction_story.9.f
 
-	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	event_image = { video = "middleeast_oil_derricks" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 
@@ -982,7 +1055,7 @@ ztr_extraction_story.9 = {
 		hidden_effect = {
 			ztr_ex_concession_build = yes
 		}
-		add_treasury = money_amount_multiplier_large
+		add_treasury = ztr_ex_payment_normal
 		if = {
 			limit = { exists = scope:ztr_ex_concession_power }
 			change_relations = {
@@ -1019,11 +1092,1102 @@ ztr_extraction_story.9 = {
 			limit = { exists = scope:ztr_ex_concession_power }
 			change_relations = {
 				country = scope:ztr_ex_concession_power
-				value = -50
+				value = -100
 			}
 		}
 		ai_chance = {
 			base = 25
+		}
+	}
+}
+
+# 10. The Licensing Round: undrilled offshore gas while gas is dear
+ztr_extraction_story.10 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.10.t
+	desc = ztr_extraction_story.10.d
+	flavor = ztr_extraction_story.10.f
+
+	event_image = { video = "ztr_offshore_platform" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_licensing_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_licensing_done_var
+		ztr_ex_story_start_timer = yes
+		random_scope_state = {
+			limit = { ztr_ex_licensing_state = yes }
+			save_scope_as = ztr_ex_story_state
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = { is_coastal = yes }
+				save_scope_as = ztr_ex_story_state
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+	}
+
+	option = { # Private licences
+		name = ztr_extraction_story.10.a
+		default_option = yes
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_licensing_private
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # National operator
+		name = ztr_extraction_story.10.b
+		add_modifier = {
+			name = ztr_ex_national_operator_costs
+			days = normal_modifier_time
+			multiplier = ztr_ex_cost_normal
+		}
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_national_operator
+				days = moderately_long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 30
+			}
+		}
+	}
+
+	option = { # Keep the sea closed
+		name = ztr_extraction_story.10.c
+		ztr_ex_ig_favour_pleased = { LAW = law_polluting_mining_banned }
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# 11. Oil Shock at the Pump: oil far above base price in a country that drills little
+ztr_extraction_story.11 = {
+	type = country_event
+	placement = root
+
+	title = ztr_extraction_story.11.t
+	desc = ztr_extraction_story.11.d
+	flavor = ztr_extraction_story.11.f
+
+	event_image = { video = "ztr_fuel_queue" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_oil_shock_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_oil_shock_done_var
+		ztr_ex_story_start_timer = yes
+	}
+
+	option = { # Rationing and efficiency
+		name = ztr_extraction_story.11.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_ex_oil_rationing
+			days = long_modifier_time
+		}
+		ztr_ex_ig_favour_displeased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # Drill at home
+		name = ztr_extraction_story.11.b
+		add_modifier = {
+			name = ztr_ex_home_drilling
+			days = long_modifier_time
+		}
+		add_modifier = {
+			name = ztr_ex_home_drilling_costs
+			days = normal_modifier_time
+			multiplier = ztr_ex_cost_low
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 30
+			}
+		}
+	}
+
+	option = { # Ride it out
+		name = ztr_extraction_story.11.c
+		capital = {
+			add_radicals_in_state = {
+				value = small_radicals
+			}
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = -20
+			}
+		}
+	}
+}
+
+# 12. The Royalties Question: a large oil field in profit, the state taxing it as any business
+ztr_extraction_story.12 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.12.t
+	desc = ztr_extraction_story.12.d
+	flavor = ztr_extraction_story.12.f
+
+	event_image = { video = "ztr_royalties_boardroom" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_royalties_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_royalties_done_var
+		ztr_ex_story_start_timer = yes
+		random_scope_state = {
+			limit = {
+				any_scope_building = { ztr_ex_royalties_field = yes }
+			}
+			save_scope_as = ztr_ex_story_state
+			random_scope_building = {
+				limit = { ztr_ex_royalties_field = yes }
+				save_scope_as = ztr_ex_story_building
+			}
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = {
+					any_scope_building = { is_building_type = building_oil_rig }
+				}
+				save_scope_as = ztr_ex_story_state
+				random_scope_building = {
+					limit = { is_building_type = building_oil_rig }
+					save_scope_as = ztr_ex_story_building
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+	}
+
+	option = { # Raise the royalties
+		name = ztr_extraction_story.12.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_ex_royalties_raised
+			days = very_long_modifier_time
+		}
+		ztr_ex_ig_favour_displeased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { has_healthy_economy = no }
+				add = 30
+			}
+		}
+	}
+
+	option = { # Leave the rent to the companies
+		name = ztr_extraction_story.12.b
+		ztr_ex_ig_favour_pleased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # State participation
+		name = ztr_extraction_story.12.c
+		add_modifier = {
+			name = ztr_ex_state_participation
+			days = very_long_modifier_time
+		}
+		ztr_ex_ig_favour_displeased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# 13. The Driverless Haul Trucks: remote-operated machines could run the large mines with far smaller crews
+ztr_extraction_story.13 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.13.t
+	desc = ztr_extraction_story.13.d
+	flavor = ztr_extraction_story.13.f
+
+	event_image = { video = "ztr_haul_truck" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_haul_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_haul_done_var
+		ztr_ex_story_start_timer = yes
+		random_scope_state = {
+			limit = {
+				any_scope_building = { ztr_ex_haul_mine = yes }
+			}
+			save_scope_as = ztr_ex_story_state
+			random_scope_building = {
+				limit = { ztr_ex_haul_mine = yes }
+				save_scope_as = ztr_ex_story_building
+			}
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = {
+					any_scope_building = { ztr_ex_is_mine = yes }
+				}
+				save_scope_as = ztr_ex_story_state
+				random_scope_building = {
+					limit = { ztr_ex_is_mine = yes }
+					save_scope_as = ztr_ex_story_building
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+	}
+
+	option = { # Automate now
+		name = ztr_extraction_story.13.a
+		default_option = yes
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_automation_full
+				days = very_long_modifier_time
+			}
+			add_radicals_in_state = {
+				value = medium_radicals
+			}
+		}
+		ztr_ex_ig_favour_displeased = { LAW = law_worker_protections }
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = -15
+			}
+		}
+	}
+
+	option = { # Phased transition
+		name = ztr_extraction_story.13.b
+		add_modifier = {
+			name = ztr_ex_automation_costs
+			days = normal_modifier_time
+			multiplier = ztr_ex_cost_low
+		}
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_automation_phased
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # Protect the jobs
+		name = ztr_extraction_story.13.c
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_jobs_protected
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_worker_protections }
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = 15
+			}
+		}
+	}
+}
+
+# 14. Radon in the Shafts: uranium miners fall ill where labour law does not protect them
+ztr_extraction_story.14 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.14.t
+	desc = ztr_extraction_story.14.d
+	flavor = ztr_extraction_story.14.f
+
+	event_image = { video = "ztr_radon_mine" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_radon_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_radon_done_var
+		ztr_ex_story_start_timer = yes
+		random_scope_state = {
+			limit = {
+				any_scope_building = { ztr_ex_radon_mine = yes }
+			}
+			save_scope_as = ztr_ex_story_state
+			random_scope_building = {
+				limit = { ztr_ex_radon_mine = yes }
+				save_scope_as = ztr_ex_story_building
+			}
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = {
+					any_scope_building = { ztr_ex_is_mine = yes }
+				}
+				save_scope_as = ztr_ex_story_state
+				random_scope_building = {
+					limit = { ztr_ex_is_mine = yes }
+					save_scope_as = ztr_ex_story_building
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+	}
+
+	option = { # Ventilation and dosimeters
+		name = ztr_extraction_story.14.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_ex_radon_ventilation_costs
+			days = long_modifier_time
+			multiplier = ztr_ex_cost_low
+		}
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_radon_ventilation
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_worker_protections }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = { # Keep it quiet
+		name = ztr_extraction_story.14.b
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_radon_secrecy
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_favour_displeased = { LAW = law_protected_speech }
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = { # Seal the worst shafts
+		name = ztr_extraction_story.14.c
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_radon_shafts_closed
+				days = moderately_long_modifier_time
+			}
+			add_loyalists_in_state = {
+				value = medium_radicals
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = 15
+			}
+		}
+	}
+}
+
+# 15. Miners Against the Green Rules: an environmental or mining law hits the mining regions
+# Fired by ztr_ex_green_rules_on_law_activated; own 10-year timer, outside the shared one
+ztr_extraction_story.15 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.15.t
+	desc = ztr_extraction_story.15.d
+	flavor = ztr_extraction_story.15.f
+
+	event_image = { video = "ztr_strike" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_green_rules_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = ztr_ex_green_rules_timer_var
+			years = 10
+		}
+		random_scope_state = {
+			limit = {
+				any_scope_building = { ztr_ex_town_mine = yes }
+			}
+			save_scope_as = ztr_ex_story_state
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = {
+					any_scope_building = { ztr_ex_is_mine = yes }
+				}
+				save_scope_as = ztr_ex_story_state
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+	}
+
+	option = { # Transition fund
+		name = ztr_extraction_story.15.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_ex_transition_fund_costs
+			days = long_modifier_time
+			multiplier = ztr_ex_cost_normal
+		}
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_transition_fund
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_worker_protections }
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 25
+			}
+		}
+	}
+
+	option = { # Regional exemptions
+		name = ztr_extraction_story.15.b
+		every_scope_state = {
+			limit = { ztr_ex_green_rules_state = yes }
+			add_modifier = {
+				name = ztr_ex_green_exemption
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_favour_displeased = { LAW = law_polluting_mining_banned }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_ztrpol_environmentalist }
+			add_modifier = {
+				name = ztr_ex_mining_backlash
+				days = long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = 15
+			}
+		}
+	}
+
+	option = { # Hold firm
+		name = ztr_extraction_story.15.c
+		every_scope_state = {
+			limit = { ztr_ex_green_rules_state = yes }
+			add_radicals_in_state = {
+				value = medium_radicals
+			}
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_polluting_mining_banned }
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = -20
+			}
+		}
+	}
+}
+
+# 16. The Scrap Drive: dear iron and hungry steel mills
+ztr_extraction_story.16 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.16.t
+	desc = ztr_extraction_story.16.d
+	flavor = ztr_extraction_story.16.f
+
+	event_image = { video = "ztr_scrap_drive" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_scrap_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_scrap_done_var
+		ztr_ex_story_start_timer = yes
+		random_scope_state = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_steel_mill
+					level >= 20
+				}
+			}
+			save_scope_as = ztr_ex_story_state
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = {
+					any_scope_building = { is_building_type = building_steel_mill }
+				}
+				save_scope_as = ztr_ex_story_state
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+	}
+
+	option = { # National scrap drive
+		name = ztr_extraction_story.16.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_ex_scrap_drive
+			days = normal_modifier_time
+		}
+		add_modifier = {
+			name = ztr_ex_scrap_drive_costs
+			days = normal_modifier_time
+			multiplier = ztr_ex_cost_low
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = { # Ore contracts abroad
+		name = ztr_extraction_story.16.b
+		add_modifier = {
+			name = ztr_ex_ore_contracts
+			days = long_modifier_time
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_free_trade }
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # Let prices ration it
+		name = ztr_extraction_story.16.c
+		ztr_ex_ig_favour_pleased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# 17. The Mountain Is Sacred: a large mine in the homeland of a culture that is neither primary nor fully accepted
+ztr_extraction_story.17 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.17.t
+	desc = ztr_extraction_story.17.d
+	flavor = ztr_extraction_story.17.f
+
+	# Regional variants keyed to the mine state (scope saved in immediate)
+	event_image = {
+		trigger = {
+			exists = scope:ztr_ex_story_state
+			scope:ztr_ex_story_state = { is_in_geographic_region = geographic_region_north_america }
+		}
+		video = "europenorthamerica_native_american"
+	}
+	event_image = {
+		trigger = {
+			exists = scope:ztr_ex_story_state
+			scope:ztr_ex_story_state = { is_in_geographic_region = geographic_region_south_america }
+		}
+		video = "rp1_amazon_exploitation"
+	}
+	event_image = {
+		trigger = {
+			exists = scope:ztr_ex_story_state
+			scope:ztr_ex_story_state = { is_in_geographic_region = geographic_region_subsaharan_africa }
+		}
+		video = "africa_animism"
+	}
+	event_image = {
+		trigger = {
+			exists = scope:ztr_ex_story_state
+			scope:ztr_ex_story_state = { is_in_geographic_region = geographic_region_india }
+		}
+		video = "asia_hinduism_sikhism"
+	}
+	event_image = {
+		trigger = {
+			exists = scope:ztr_ex_story_state
+			scope:ztr_ex_story_state = {
+				OR = {
+					is_in_geographic_region = geographic_region_east_asia
+					is_in_geographic_region = geographic_region_south_east_asia
+				}
+			}
+		}
+		video = "asia_buddhism"
+	}
+	event_image = {
+		trigger = {
+			exists = scope:ztr_ex_story_state
+			scope:ztr_ex_story_state = {
+				OR = {
+					is_in_geographic_region = geographic_region_middle_east
+					is_in_geographic_region = geographic_region_north_africa_egypt
+				}
+			}
+		}
+		video = "ep1_ca_mountain_pass_civilian"
+	}
+	event_image = {
+		trigger = {
+			exists = scope:ztr_ex_story_state
+			scope:ztr_ex_story_state = { is_in_geographic_region = geographic_region_europe }
+		}
+		video = "ip5_countryside_procession"
+	}
+	event_image = {
+		trigger = {
+			OR = {
+				NOT = { exists = scope:ztr_ex_story_state }
+				scope:ztr_ex_story_state = {
+					NOR = {
+						is_in_geographic_region = geographic_region_north_america
+						is_in_geographic_region = geographic_region_south_america
+						is_in_geographic_region = geographic_region_subsaharan_africa
+						is_in_geographic_region = geographic_region_india
+						is_in_geographic_region = geographic_region_east_asia
+						is_in_geographic_region = geographic_region_south_east_asia
+						is_in_geographic_region = geographic_region_middle_east
+						is_in_geographic_region = geographic_region_north_africa_egypt
+						is_in_geographic_region = geographic_region_europe
+					}
+				}
+			}
+		}
+		video = "ztr_grand_canyon"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_sacred_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_sacred_done_var
+		ztr_ex_story_start_timer = yes
+		random_scope_state = {
+			limit = { ztr_ex_sacred_state = yes }
+			save_scope_as = ztr_ex_story_state
+			random_scope_building = {
+				limit = { ztr_ex_large_mine = yes }
+				save_scope_as = ztr_ex_story_building
+			}
+			random_scope_culture = {
+				limit = { ztr_ex_sacred_culture = yes }
+				save_scope_as = ztr_ex_sacred_culture
+			}
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = {
+					any_scope_building = { ztr_ex_is_mine = yes }
+				}
+				save_scope_as = ztr_ex_story_state
+				random_scope_building = {
+					limit = { ztr_ex_is_mine = yes }
+					save_scope_as = ztr_ex_story_building
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_sacred_culture } }
+			scope:ztr_ex_story_state = {
+				random_scope_culture = { save_scope_as = ztr_ex_sacred_culture }
+			}
+		}
+	}
+
+	option = { # Proceed with the expansion
+		name = ztr_extraction_story.17.a
+		default_option = yes
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_sacred_expansion
+				days = long_modifier_time
+			}
+			if = {
+				limit = { exists = scope:ztr_ex_sacred_culture }
+				add_radicals_in_state = {
+					culture = scope:ztr_ex_sacred_culture
+					value = medium_radicals
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = -15
+			}
+		}
+	}
+
+	option = { # Share the benefits
+		name = ztr_extraction_story.17.b
+		add_modifier = {
+			name = ztr_ex_benefit_sharing_costs
+			days = long_modifier_time
+			multiplier = ztr_ex_cost_low
+		}
+		if = {
+			limit = { exists = scope:ztr_ex_sacred_culture }
+			add_culture_acceptance_modifier = {
+				culture = scope:ztr_ex_sacred_culture
+				multiplier = 10
+			}
+			scope:ztr_ex_story_state = {
+				add_culture_standard_of_living_modifier = {
+					culture = scope:ztr_ex_sacred_culture
+					days = long_modifier_time
+					multiplier = 1
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 15
+			}
+		}
+	}
+
+	option = { # Halt the expansion
+		name = ztr_extraction_story.17.c
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_sacred_land_protected
+				days = very_long_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = scope:ztr_ex_sacred_culture }
+			add_loyalists = {
+				culture = scope:ztr_ex_sacred_culture
+				value = small_radicals
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { ai_avoids_radicals = yes }
+				add = 10
+			}
+		}
+	}
+}
+
+# 18. Carbon at the Wellhead: a large oil producer among the top polluters of a warming world
+ztr_extraction_story.18 = {
+	type = country_event
+	placement = scope:ztr_ex_story_state
+
+	title = ztr_extraction_story.18.t
+	desc = ztr_extraction_story.18.d
+	flavor = ztr_extraction_story.18.f
+
+	event_image = { video = "ztr_wellhead_capture" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/global_warming.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_wellhead_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_wellhead_done_var
+		ztr_ex_story_start_timer = yes
+		random_scope_state = {
+			limit = {
+				any_scope_building = { ztr_ex_wellhead_field = yes }
+			}
+			save_scope_as = ztr_ex_story_state
+			random_scope_building = {
+				limit = { ztr_ex_wellhead_field = yes }
+				save_scope_as = ztr_ex_story_building
+			}
+		}
+		# Fallbacks for the test event only
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			random_scope_state = {
+				limit = {
+					any_scope_building = { is_building_type = building_oil_rig }
+				}
+				save_scope_as = ztr_ex_story_state
+				random_scope_building = {
+					limit = { is_building_type = building_oil_rig }
+					save_scope_as = ztr_ex_story_building
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:ztr_ex_story_state } }
+			capital = { save_scope_as = ztr_ex_story_state }
+		}
+	}
+
+	option = { # Mandate carbon injection
+		name = ztr_extraction_story.18.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_ex_wellhead_capture_costs
+			days = long_modifier_time
+			multiplier = ztr_ex_cost_normal
+		}
+		scope:ztr_ex_story_state = {
+			add_modifier = {
+				name = ztr_ex_wellhead_capture
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_oppose_displeased = { LAW = law_active_restoration }
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { has_healthy_economy = yes }
+				add = 30
+			}
+		}
+	}
+
+	option = { # Carbon levy
+		name = ztr_extraction_story.18.b
+		add_modifier = {
+			name = ztr_ex_carbon_levy
+			days = long_modifier_time
+		}
+		ztr_ex_ig_favour_displeased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # Leave it to the market
+		name = ztr_extraction_story.18.c
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_ztrpol_environmentalist }
+			add_modifier = {
+				name = ztr_ex_climate_backlash
+				days = long_modifier_time
+			}
+		}
+		ztr_ex_ig_favour_pleased = { LAW = law_laissez_faire }
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+# 19. The Mining Consultants: the world leader in extraction patents
+ztr_extraction_story.19 = {
+	type = country_event
+	placement = root
+
+	title = ztr_extraction_story.19.t
+	desc = ztr_extraction_story.19.d
+	flavor = ztr_extraction_story.19.f
+
+	event_image = { video = "ip4_university_lecture" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			ztr_ex_story_test = yes
+			ztr_ex_consultants_possible = yes
+		}
+	}
+
+	immediate = {
+		set_variable = ztr_ex_consultants_done_var
+		ztr_ex_story_start_timer = yes
+	}
+
+	option = { # Export the know-how
+		name = ztr_extraction_story.19.a
+		default_option = yes
+		add_modifier = {
+			name = ztr_ex_mining_consultants
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # Keep it at home
+		name = ztr_extraction_story.19.b
+		add_modifier = {
+			name = ztr_ex_mining_know_how
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # Exchange with foreign partners
+		name = ztr_extraction_story.19.c
+		add_modifier = {
+			name = ztr_ex_know_how_exchange
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 30
 		}
 	}
 }

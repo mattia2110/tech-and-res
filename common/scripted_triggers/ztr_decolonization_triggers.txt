@@ -4,8 +4,9 @@
 
 # Trigger is altered by liberty index and not multiculturalism laws since they already modify culture acceptance score values.
 #TODO Migliorare questo trigger con condizioni più specifiche che considerano fervor, continente, tolleranza etc...
-culture_wants_to_be_decolonized = {
-	root = {
+# Culture scope. COUNTRY = the country ruling the culture; the thresholds are cultural acceptance per regime.
+ztr_culture_wants_decolonization_from = {
+	$COUNTRY$ = {
 		hidden_trigger = {
 			has_variable = liberty_index_var
 		}
@@ -14,55 +15,44 @@ culture_wants_to_be_decolonized = {
 				ztr_is_full_democratic = yes
 				cultural_acceptance_base = {
 					target = prev
-					value <= 55					#acceptance_status_3 #40
+					value <= $FULL_DEMOCRATIC$
 				}
 			}
 			AND = {
 				ztr_is_flawed_democratic = yes
 				cultural_acceptance_base = {
 					target = prev
-					value <= 60					#acceptance_status_3 #40
+					value <= $FLAWED_DEMOCRATIC$
 				}
 			}
 			AND = {
 				ztr_is_not_democratic = yes
 				cultural_acceptance_base = {
 					target = prev
-					value <= 65					#acceptance_status_5 #80
+					value <= $NOT_DEMOCRATIC$
 				}
 			}
 		}
 	}
 }
 
+# Root = the ruling country
+culture_wants_to_be_decolonized = {
+	ztr_culture_wants_decolonization_from = {
+		COUNTRY = root
+		FULL_DEMOCRATIC = 55
+		FLAWED_DEMOCRATIC = 60
+		NOT_DEMOCRATIC = 65
+	}
+}
+
+# Root = the ruling country
 culture_wants_to_be_decolonized_incorporated = {
-	root = {
-		hidden_trigger = {
-			has_variable = liberty_index_var
-		}
-		OR = {
-			AND = {
-				ztr_is_full_democratic = yes
-				cultural_acceptance_base = {
-					target = prev
-					value <= 40					#acceptance_status_3 #40
-				}
-			}
-			AND = {
-				ztr_is_flawed_democratic = yes
-				cultural_acceptance_base = {
-					target = prev
-					value <= 45					#acceptance_status_3 #40
-				}
-			}
-			AND = {
-				ztr_is_not_democratic = yes
-				cultural_acceptance_base = {
-					target = prev
-					value <= 50					#acceptance_status_5 #80
-				}
-			}
-		}
+	ztr_culture_wants_decolonization_from = {
+		COUNTRY = root
+		FULL_DEMOCRATIC = 40
+		FLAWED_DEMOCRATIC = 45
+		NOT_DEMOCRATIC = 50
 	}
 }
 
@@ -83,9 +73,13 @@ is_colonial_power = {
 }
 
 state_want_to_be_decolonized = {
+	# The owner is read from the state, so the trigger works without a root (global yearly pulse).
+	owner ?= {
+		save_temporary_scope_as = ztr_decolonizing_owner
+	}
 	# Skip states that are already homeland territory for the owner.
 	NOT = {
-		is_homeland_of_country_cultures = root
+		is_homeland_of_country_cultures = scope:ztr_decolonizing_owner
 	}
 	# Ignore tiny enclaves so decolonization pressure only tracks major possessions.
 	state_population > 1000000
@@ -93,7 +87,7 @@ state_want_to_be_decolonized = {
 	NOT = {
 		region = {
 			any_scope_state = {
-				is_homeland_of_country_cultures = root
+				is_homeland_of_country_cultures = scope:ztr_decolonizing_owner
 				count > 0
 			}
 		}
@@ -107,7 +101,12 @@ state_want_to_be_decolonized = {
 					has_homeland = prev
 				}
 				count = all
-				culture_wants_to_be_decolonized_incorporated = yes
+				ztr_culture_wants_decolonization_from = {
+					COUNTRY = scope:ztr_decolonizing_owner
+					FULL_DEMOCRATIC = 40
+					FLAWED_DEMOCRATIC = 45
+					NOT_DEMOCRATIC = 50
+				}
 			}
 		}
 		AND = {
@@ -118,7 +117,12 @@ state_want_to_be_decolonized = {
 					has_homeland = prev
 				}
 				count = all
-				culture_wants_to_be_decolonized = yes
+				ztr_culture_wants_decolonization_from = {
+					COUNTRY = scope:ztr_decolonizing_owner
+					FULL_DEMOCRATIC = 55
+					FLAWED_DEMOCRATIC = 60
+					NOT_DEMOCRATIC = 65
+				}
 			}
 		}
 	}
@@ -1855,7 +1859,6 @@ ztr_can_decolonize_zambia = {
 		state_region = {
 			OR = {
 				is_in_geographic_region = geographic_region_congo_old
-				is_in_geographic_region = geographic_region_zanj_old
 			}
 			is_homeland = cu:lunda
 		}
@@ -1863,7 +1866,6 @@ ztr_can_decolonize_zambia = {
 	}
 	OR = {
 		has_state_in_state_region = STATE_ZAMBIA
-		has_state_in_state_region = STATE_KAZEMBE
 	}
 	NOT = {
 		has_variable = ztr_zambia_decolonization_cd
@@ -2066,7 +2068,7 @@ ztr_can_decolonize_botswana = {
 ztr_can_decolonize_zimbabwe = {
 	ztr_decolonization_age_active = yes
 	ztr_decolonization_is_phase_2 = yes
-	cu:lunda = {
+	cu:shona = {
 		culture_wants_to_be_decolonized = yes
 	}
 	NOT = {

@@ -228,13 +228,41 @@ ztr_calculate_decolonization_pressure = {
 	# =============================================
 	# Poor living conditions fuel unrest across the empire.
 	# High SOL can partially offset decolonization pressure.
+	# Unweighted average over the colonial states, applied once.
+	set_variable = {
+		name = ztr_temp_colonial_sol_sum
+		value = 0
+	}
+	set_variable = {
+		name = ztr_temp_colonial_sol_count
+		value = 0
+	}
 	every_scope_state = {
 		limit = {
 			ztr_state_is_colonial = yes
 		}
+		root = {
+			change_variable = {
+				name = ztr_temp_colonial_sol_sum
+				add = prev.average_sol
+			}
+			change_variable = {
+				name = ztr_temp_colonial_sol_count
+				add = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			var:ztr_temp_colonial_sol_count > 0
+		}
+		change_variable = {
+			name = ztr_temp_colonial_sol_sum
+			divide = var:ztr_temp_colonial_sol_count
+		}
 		if = {
 			limit = {
-				average_sol < 10
+				var:ztr_temp_colonial_sol_sum < 10
 			}
 			change_variable = {
 				name = ztr_decolonization_pressure_var
@@ -243,7 +271,7 @@ ztr_calculate_decolonization_pressure = {
 		}
 		else_if = {
 			limit = {
-				average_sol < 14
+				var:ztr_temp_colonial_sol_sum < 14
 			}
 			change_variable = {
 				name = ztr_decolonization_pressure_var
@@ -252,7 +280,7 @@ ztr_calculate_decolonization_pressure = {
 		}
 		else_if = {
 			limit = {
-				average_sol >= 18
+				var:ztr_temp_colonial_sol_sum >= 18
 			}
 			change_variable = {
 				name = ztr_decolonization_pressure_var
@@ -260,6 +288,8 @@ ztr_calculate_decolonization_pressure = {
 			}
 		}
 	}
+	remove_variable = ztr_temp_colonial_sol_sum
+	remove_variable = ztr_temp_colonial_sol_count
 	# =============================================
 	# FACTOR 4: Liberty index / equality index (-4 to +5)
 	# =============================================
@@ -811,11 +841,12 @@ ztr_calculate_global_decolonization_pressure = {
 	# FACTOR 6: Average colonial major-power pressure (0-30)
 	# =============================================
 	# Average of ztr_decolonization_pressure_var across colonial major powers, scaled to 0-30
-	set_variable = {
+	# Global variables: this effect has no root.
+	set_global_variable = {
 		name = ztr_temp_colonial_pressure_sum
 		value = 0
 	}
-	set_variable = {
+	set_global_variable = {
 		name = ztr_temp_colonial_power_count
 		value = 0
 	}
@@ -824,48 +855,44 @@ ztr_calculate_global_decolonization_pressure = {
 			is_colonial_power = yes
 			country_rank >= rank_value:major_power
 		}
-		root = {
-			change_variable = {
-				name = ztr_temp_colonial_power_count
-				add = 1
-			}
+		change_global_variable = {
+			name = ztr_temp_colonial_power_count
+			add = 1
 		}
 		if = {
 			limit = {
 				has_variable = ztr_decolonization_pressure_var
 			}
-			root = {
-				change_variable = {
-					name = ztr_temp_colonial_pressure_sum
-					add = prev.var:ztr_decolonization_pressure_var
-				}
+			change_global_variable = {
+				name = ztr_temp_colonial_pressure_sum
+				add = var:ztr_decolonization_pressure_var
 			}
 		}
 	}
 	# Compute average and scale to 0-30. Guard against division by zero.
 	if = {
 		limit = {
-			var:ztr_temp_colonial_power_count > 0
+			global_var:ztr_temp_colonial_power_count > 0
 		}
-		change_variable = {
+		change_global_variable = {
 			name = ztr_temp_colonial_pressure_sum
-			divide = var:ztr_temp_colonial_power_count
+			divide = global_var:ztr_temp_colonial_power_count
 		}
 		# Scale from 0-100 average to 0-30 contribution
-		change_variable = {
+		change_global_variable = {
 			name = ztr_temp_colonial_pressure_sum
 			multiply = 0.3
 		}
 		change_global_variable = {
 			name = ztr_global_decolonization_pressure_var
-			add = var:ztr_temp_colonial_pressure_sum
+			add = global_var:ztr_temp_colonial_pressure_sum
 		}
 	}
 	# =============================================
 	# FACTOR 7: Decolonization tech spread (0-20)
 	# =============================================
 	# Each minor+ power with decolonization tech adds 2 points, capped at 20
-	set_variable = {
+	set_global_variable = {
 		name = ztr_temp_decolonization_tech_count
 		value = 0
 	}
@@ -874,25 +901,23 @@ ztr_calculate_global_decolonization_pressure = {
 			has_technology_researched = decolonization
 			country_rank >= rank_value:minor_power
 		}
-		root = {
-			change_variable = {
-				name = ztr_temp_decolonization_tech_count
-				add = 2
-			}
+		change_global_variable = {
+			name = ztr_temp_decolonization_tech_count
+			add = 2
 		}
 	}
 	if = {
 		limit = {
-			var:ztr_temp_decolonization_tech_count > 20
+			global_var:ztr_temp_decolonization_tech_count > 20
 		}
-		set_variable = {
+		set_global_variable = {
 			name = ztr_temp_decolonization_tech_count
 			value = 20
 		}
 	}
 	change_global_variable = {
 		name = ztr_global_decolonization_pressure_var
-		add = var:ztr_temp_decolonization_tech_count
+		add = global_var:ztr_temp_decolonization_tech_count
 	}
 	# =============================================
 	# FACTOR 8: Colonial holdout isolation (0-15)
@@ -901,7 +926,7 @@ ztr_calculate_global_decolonization_pressure = {
 	# 0 remaining: +15, 1: +12, 2: +9, 3: +6, 4: +3, 5+: +0
 	if = {
 		limit = {
-			var:ztr_temp_colonial_power_count = 0
+			global_var:ztr_temp_colonial_power_count = 0
 		}
 		change_global_variable = {
 			name = ztr_global_decolonization_pressure_var
@@ -910,7 +935,7 @@ ztr_calculate_global_decolonization_pressure = {
 	}
 	else_if = {
 		limit = {
-			var:ztr_temp_colonial_power_count <= 1
+			global_var:ztr_temp_colonial_power_count <= 1
 		}
 		change_global_variable = {
 			name = ztr_global_decolonization_pressure_var
@@ -919,7 +944,7 @@ ztr_calculate_global_decolonization_pressure = {
 	}
 	else_if = {
 		limit = {
-			var:ztr_temp_colonial_power_count <= 3
+			global_var:ztr_temp_colonial_power_count <= 3
 		}
 		change_global_variable = {
 			name = ztr_global_decolonization_pressure_var
@@ -928,7 +953,7 @@ ztr_calculate_global_decolonization_pressure = {
 	}
 	else_if = {
 		limit = {
-			var:ztr_temp_colonial_power_count <= 5
+			global_var:ztr_temp_colonial_power_count <= 5
 		}
 		change_global_variable = {
 			name = ztr_global_decolonization_pressure_var
@@ -937,7 +962,7 @@ ztr_calculate_global_decolonization_pressure = {
 	}
 	else_if = {
 		limit = {
-			var:ztr_temp_colonial_power_count <= 8
+			global_var:ztr_temp_colonial_power_count <= 8
 		}
 		change_global_variable = {
 			name = ztr_global_decolonization_pressure_var
@@ -990,9 +1015,9 @@ ztr_calculate_global_decolonization_pressure = {
 		}
 	}
 	# --- Cleanup temp variables ---
-	remove_variable = ztr_temp_colonial_pressure_sum
-	remove_variable = ztr_temp_colonial_power_count
-	remove_variable = ztr_temp_decolonization_tech_count
+	remove_global_variable = ztr_temp_colonial_pressure_sum
+	remove_global_variable = ztr_temp_colonial_power_count
+	remove_global_variable = ztr_temp_decolonization_tech_count
 	# Clamp to 0-100
 	if = {
 		limit = {

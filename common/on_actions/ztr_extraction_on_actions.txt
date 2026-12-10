@@ -1,5 +1,5 @@
 ﻿# Extraction story events (events/ztr_extraction_story_events.txt)
-# Event 8 is called from ztr_on_harvest_condition_started_in_country (ztr_harvest_condition_on_actions.txt)
+# Event 8 is called from ztr_on_harvest_condition_started_in_country (ztr_harvest_condition_on_actions.txt); 15 from on_law_activated
 
 on_yearly_pulse_country = {
 	on_actions = {
@@ -20,7 +20,7 @@ ztr_ex_lode_on_yearly_pulse_country = {
 	}
 }
 
-# 2-7 and 9: one yearly roll, then the 5-year timer of the group
+# 2-7, 9-14 and 16-19: one yearly roll, then the 5-year timer of the group
 ztr_ex_story_on_yearly_pulse_country = {
 	trigger = {
 		has_game_started = yes
@@ -35,6 +35,15 @@ ztr_ex_story_on_yearly_pulse_country = {
 		100 = ztr_extraction_story.6
 		100 = ztr_extraction_story.7
 		100 = ztr_extraction_story.9
+		100 = ztr_extraction_story.10
+		100 = ztr_extraction_story.11
+		100 = ztr_extraction_story.12
+		100 = ztr_extraction_story.13
+		100 = ztr_extraction_story.14
+		100 = ztr_extraction_story.16
+		100 = ztr_extraction_story.17
+		100 = ztr_extraction_story.18
+		100 = ztr_extraction_story.19
 	}
 }
 
@@ -51,6 +60,38 @@ ztr_ex_story_on_harvest_condition = {
 		trigger_event = {
 			id = ztr_extraction_story.8
 			days = 1
+		}
+	}
+}
+
+# 15. Miners Against the Green Rules: root = the activated law
+on_law_activated = {
+	on_actions = {
+		ztr_ex_green_rules_on_law_activated
+	}
+}
+
+ztr_ex_green_rules_on_law_activated = {
+	trigger = {
+		has_game_started = yes
+		OR = {
+			type = law_type:law_basic_protection
+			type = law_type:law_active_restoration
+			type = law_type:law_mining_strategic
+			type = law_type:law_polluting_mining_banned
+		}
+		owner ?= {
+			# Not for a law imposed by the UN
+			NOT = { has_variable = ztr_un_law_imposed_var }
+			ztr_ex_green_rules_possible = yes
+		}
+	}
+	effect = {
+		owner = {
+			trigger_event = {
+				id = ztr_extraction_story.15
+				days = 1
+			}
 		}
 	}
 }

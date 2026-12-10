@@ -84,7 +84,7 @@ pm_basic_electric_control_building_general = {
 }
 
 pm_advanced_electric_control_building_general = {
-	texture = "gfx/interface/icons/production_method_icons/pm_microprocessors.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds"
 	
 	unlocking_technologies = {
 		embedded_control_systems
@@ -576,7 +576,7 @@ pm_euv_photolithography = {
 #Food
 
 pm_delivering_disabled = {
-	texture = "gfx/interface/icons/production_method_icons/no_rail_transport.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_delivering_disabled.dds"
 }
 
 pm_delivering_bakery = {
@@ -2020,7 +2020,7 @@ pm_iot_building_ecommerce_logistics = {
 #BYPRODUCT EXTRACTION
 
 pm_no_byproduct_extraction = {
-	texture = "gfx/interface/icons/production_method_icons/disabled_purple.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_no_byproduct_extraction.dds"
 }
 
 # Basic byproducts - agassiz_geology_tech
@@ -3567,7 +3567,7 @@ pm_autonomous_and_remote_ops_building_rare_earths_mine = {
 # Refineries
 
 pm_fractional_distillation = {
-	texture = "gfx/interface/icons/production_method_icons/patent_stills.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_fractional_distillation.dds"
 	state_modifiers = {
 		workforce_scaled = {
 			state_pollution_generation_add = 10
@@ -4713,7 +4713,7 @@ pm_advanced_personal_computers = {
 #Processors
 
 pm_integrated_circuit = {
-	texture = "gfx/interface/icons/production_method_icons/processors.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_integrated_circuit.dds"
 
 	unlocking_technologies = {
         integrated_circuits
@@ -4748,7 +4748,7 @@ pm_integrated_circuit = {
 }
 
 pm_microprocessor = {
-	texture = "gfx/interface/icons/production_method_icons/microprocessors.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor.dds"
 
 	unlocking_technologies = {
         micro_processors
@@ -5657,7 +5657,7 @@ pm_no_aluminium_production = {
 }
 
 pm_wohler_deville_process = {
-	texture = "gfx/interface/icons/production_method_icons/blister_steel_process.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_wohler_deville_process.dds"
 	
 	state_modifiers = {
 		workforce_scaled = {
@@ -6606,7 +6606,7 @@ pm_hydroponic_conventional_farming = {
 }
 
 pm_hydroponic_controlled_environment = {
-    texture = "gfx/interface/icons/production_method_icons/pm_microprocessors.dds" # Placeholder icon
+    texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds" # Placeholder icon
 	unlocking_technologies = {
 		controlled_environment_agriculture
 	}
@@ -6665,7 +6665,7 @@ pm_hydroponic_fruit = {
 	}
 	building_modifiers = {
         workforce_scaled = {
-			goods_output_fruit_add = 60
+			goods_output_fruit_add = 80
         }
     }
 }
@@ -6677,7 +6677,7 @@ pm_hydroponic_dye = {
 	}
 	building_modifiers = {
         workforce_scaled = {
-			goods_output_dye_add = 45
+			goods_output_dye_add = 60
         }
     }
 }
@@ -6689,7 +6689,7 @@ pm_hydroponic_cotton = {
 	}
 	building_modifiers = {
         workforce_scaled = {
-			goods_output_fabric_add = 90
+			goods_output_fabric_add = 120
         }
     }
 }
@@ -6705,7 +6705,7 @@ pm_hydroponic_tea = {
 	}
 	building_modifiers = {
         workforce_scaled = {
-			goods_output_tea_add = 36
+			goods_output_tea_add = 48
         }
     }
 }
@@ -6721,7 +6721,7 @@ pm_hydroponic_coffee = {
 	}
 	building_modifiers = {
         workforce_scaled = {
-			goods_output_coffee_add = 36
+			goods_output_coffee_add = 48
         }
     }
 }
@@ -7283,9 +7283,9 @@ pm_beverages_cola = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_sugar_add = 55				# x30 =   750
+			goods_input_sugar_add = 45				# x30 =  1350
 			goods_input_glass_add = 15				# x40 =   400
-			goods_input_fruit_add = 10				# x30 =   100
+			goods_input_fruit_add = 15				# x30 =   450
 			goods_input_pharmaceuticals_add = 5
 			
 			# output goods
@@ -7349,8 +7349,8 @@ pm_ultraprocessed_snacks = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = 100
-			goods_input_sugar_add = 70
+			goods_input_grain_add = 115
+			goods_input_sugar_add = 55
 			
 			# output goods
 			goods_output_groceries_add = 200
@@ -7363,6 +7363,90 @@ pm_ultraprocessed_snacks = {
 			building_employment_shopkeepers_add = 500
 		}
 	}
+	required_input_goods = electricity
+}
+
+# Food Chemistry (chemical plant): small relief for sugar and meat, never a replacement of plantations and ranches
+
+pm_no_food_chemistry = {
+	texture = "gfx/interface/icons/production_method_icons/pm_no_food_chemistry.dds"
+}
+
+pm_artificial_sweeteners = {
+	texture = "gfx/interface/icons/production_method_icons/pm_artificial_sweeteners.dds"
+
+	unlocking_technologies = {
+		fast_food
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_coal_add = 3				# x30 =  90
+			goods_input_sulfur_add = 2				# x50 = 100
+
+			# output goods
+			goods_output_fertilizer_add = -5		# x30 = -150
+			goods_output_sugar_add = 20				# x30 = 600
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 100
+		}
+	}
+}
+
+pm_single_cell_proteins = {
+	texture = "gfx/interface/icons/production_method_icons/pm_single_cell_proteins.dds"
+
+	unlocking_technologies = {
+		food_biotechnology
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_coal_add = 4				# x30 = 120	sweeteners from coal tar
+			goods_input_sulfur_add = 3				# x50 = 150
+			goods_input_grain_add = 8				# x20 = 160	mycoprotein feedstock
+
+			# output goods
+			goods_output_fertilizer_add = -5		# x30 = -150	ammonia as nitrogen source
+			goods_output_sugar_add = 25				# x30 = 750
+			goods_output_meat_add = 5				# x30 = 150
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 100
+		}
+	}
+}
+
+pm_cultured_meat = {
+	texture = "gfx/interface/icons/production_method_icons/pm_cultured_meat.dds"
+
+	unlocking_technologies = {
+		cellular_agriculture
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_grain_add = 15				# x20 = 300	culture medium
+			goods_input_pharmaceuticals_add = 6		# x50 = 300	growth factors
+			goods_input_electricity_add = 6			# x30 = 180	bioreactors
+
+			# output goods
+			goods_output_fertilizer_add = -5		# x30 = -150
+			goods_output_sugar_add = 25				# x30 = 750	sweet proteins by precision fermentation
+			goods_output_meat_add = 25				# x30 = 750
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 100
+		}
+	}
+
 	required_input_goods = electricity
 }
 
@@ -7691,7 +7775,7 @@ pm_hb_process_steam_reforming = {
 }
 
 pm_advanced_ammonia_synthesis = {
-    texture = "gfx/interface/icons/production_method_icons/pm_advanced_ammonia_synthesis.dds" # Sarà necessaria una nuova icona
+    texture = "gfx/interface/icons/production_method_icons/pm_advanced_ammonia_synthesis.dds"
 
     unlocking_technologies = {
         controlled_environment_agriculture
@@ -7713,14 +7797,14 @@ pm_advanced_ammonia_synthesis = {
 			goods_input_commonores_add = 20 #400 #4200
 
             # Output goods
-            goods_output_fertilizer_add = 280
+            goods_output_fertilizer_add = 260
         }
         level_scaled = {
 			# employment
 			building_employment_shopkeepers_add = 500
 			building_employment_laborers_add = 1000
 			building_employment_machinists_add = 1250
-			building_employment_engineers_add = 1500
+			building_employment_engineers_add = 1000
 		}
     }
 }
@@ -7747,7 +7831,7 @@ pm_basic_electric_control_building_synthetics_plant = {
 }
 
 pm_advanced_electric_control_building_synthetics_plant = {
-	texture = "gfx/interface/icons/production_method_icons/pm_microprocessors.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds"
 
 	unlocking_technologies = {
 		embedded_control_systems
@@ -7792,7 +7876,7 @@ pm_basic_electric_control_building_chemical_plant = {
 }
 
 pm_advanced_electric_control_building_chemical_plant = {
-	texture = "gfx/interface/icons/production_method_icons/pm_microprocessors.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds"
 
 	unlocking_technologies = {
 		embedded_control_systems
@@ -7837,7 +7921,7 @@ pm_basic_electric_control_building_explosives_factory = {
 }
 
 pm_advanced_electric_control_building_explosives_factory = {
-	texture = "gfx/interface/icons/production_method_icons/pm_microprocessors.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds"
 
 	unlocking_technologies = {
 		embedded_control_systems
@@ -7856,6 +7940,46 @@ pm_advanced_electric_control_building_explosives_factory = {
 			building_employment_engineers_add = -250
 		}
 	}
+}
+
+# ANFO and emulsions: ammonium nitrate and fuel oil, little sulfur, no paper cartridges
+pm_bulk_emulsion_explosives = {
+	texture = "gfx/interface/icons/production_method_icons/pm_bulk_emulsion_explosives.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 15
+		}
+	}
+
+	unlocking_technologies = {
+		mine_precision_blasting
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_fertilizer_add = 70 #2100
+			goods_input_light_fuel_add = 8 #560
+			goods_input_sulfur_add = 20 #1000 military nitration
+			goods_input_water_add = 8 #400
+			goods_input_electricity_add = 25 #750
+			goods_input_plastics_add = 5 #225 #5035
+
+			# output goods
+			goods_output_explosives_add = 170 #9000
+		}
+
+		# same jobs as pm_brine_electrolysis: the automation PMs stay valid
+		level_scaled = {
+			# employment
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1000
+		}
+	}
+
+	required_input_goods = electricity
 }
 
 # Military
@@ -8395,7 +8519,7 @@ pm_hpgr_comminution_advancedores_mine = {
 }
 
 pm_basic_purification_rare_earths_mine = {
-	texture = "gfx/interface/icons/production_method_icons/no_automation.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_basic_purification_rare_earths_mine.dds"
 
 	state_modifiers = {
 		workforce_scaled = {
@@ -8788,6 +8912,12 @@ pm_chemical_pulp_recovery = {
 		kraft_recovery_process
 	}
 
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
+	}
+
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_wood_add = 20
@@ -8811,6 +8941,12 @@ pm_advanced_composite_paper = {
 
 	unlocking_technologies = {
 		laser
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
 	}
 
 	building_modifiers = {
@@ -10014,6 +10150,13 @@ pm_mechanized_harvesters = {
 
 	unlocking_production_methods = {
 		pm_electric_saw_mills
+		pm_engineered_wood_mills
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
 	}
 
 	building_modifiers = {
@@ -10032,6 +10175,71 @@ pm_mechanized_harvesters = {
 			building_employment_engineers_add = -250
 		}
 	}
+}
+
+# Green variant of the harvesters, only under an environmental protection law: no pollution, batteries instead of fuel
+pm_planned_forest_management = {
+	texture = "gfx/interface/icons/production_method_icons/pm_planned_forest_management.dds"
+
+	unlocking_technologies = {
+		ambientalism
+	}
+
+	unlocking_laws = {
+		law_basic_protection
+		law_active_restoration
+	}
+
+	disallowing_laws = {
+		law_industry_banned
+	}
+
+	unlocking_production_methods = {
+		pm_electric_saw_mills
+		pm_engineered_wood_mills
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 3 #180
+			goods_input_batteries_add = 1 #60
+			goods_input_steel_add = 2 #100
+			goods_input_robotics_add = 1 #100
+			goods_output_wood_add = 10
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1500
+			building_employment_machinists_add = -250
+			building_employment_engineers_add = -250
+		}
+	}
+}
+
+# Main step after electric saw mills: urea-formaldehyde glue turns chips and sawdust into board (particleboard, MDF)
+pm_engineered_wood_mills = {
+	texture = "gfx/interface/icons/production_method_icons/pm_engineered_wood_mills.dds"
+
+	unlocking_technologies = {
+		fast_modular_furniture
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 10 #400
+			goods_input_electricity_add = 6 #180
+			goods_input_fertilizer_add = 5 #150
+			goods_output_wood_add = 110
+		}
+		level_scaled = {
+			# Laborers stay at 3000: equipment and transport each remove 1500
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 3000
+			building_employment_machinists_add = 750
+			building_employment_engineers_add = 500
+		}
+	}
+
+	required_input_goods = electricity
 }
 
 # Art Academy

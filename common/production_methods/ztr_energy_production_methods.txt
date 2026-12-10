@@ -351,11 +351,11 @@ pm_smart_grid_hydro = {
 #Power Plant
 
 pm_automation_disabled_power_plant = {
-	texture = "gfx/interface/icons/production_method_icons/elgar_no_ballet.dds"
+	texture = "gfx/interface/icons/production_method_icons/no_automation.dds"
 }
 
 pm_automation_disabled_nuclear_power_plant = {
-	texture = "gfx/interface/icons/production_method_icons/elgar_no_ballet.dds"
+	texture = "gfx/interface/icons/production_method_icons/no_automation.dds"
 }
 
 pm_pressurized_systems_power_plant = {
@@ -383,7 +383,6 @@ pm_pressurized_systems_power_plant = {
 		pm_coal-fired_plant_3
 		pm_oil-fired_plant_3
 		pm_gas-fired_plant_3
-		pm_nuclear-fission_plant_3
 	}
 }
 
@@ -405,10 +404,6 @@ pm_pressurized_systems_nuclear_power_plant = {
 			building_employment_laborers_add = -600
 			building_employment_machinists_add = -225
 		}
-	}
-
-	unlocking_production_methods = {
-		pm_nuclear-fission_plant_3
 	}
 }
 
@@ -441,7 +436,6 @@ pm_smart_grid_energy_management_power_plant = {
 		pm_coal-fired_plant_3
 		pm_oil-fired_plant_3
 		pm_gas-fired_plant_3
-		pm_nuclear-fission_plant_3
 	}
 }
 
@@ -467,10 +461,6 @@ pm_smart_grid_energy_management_nuclear_power_plant = {
 			building_employment_engineers_add = -150
 
 		}
-	}
-
-	unlocking_production_methods = {
-		pm_nuclear-fission_plant_3
 	}
 }
 
@@ -637,52 +627,6 @@ pm_gas-fired_plant = {
 	}
 }
 
-# Nuclear Power Plants
-
-pm_nuclear-fission_plant = {
-	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_reactor.dds"
-	replacement_if_valid = pm_nuclear-fission_plant_2
-	is_hidden_when_unavailable = yes
-
-	unlocking_technologies = {
-		nuclear_reactor
-	}
-
-	state_modifiers = {
-		workforce_scaled = {
-			state_pollution_generation_add = 5
-		}
-	}
-
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_batteries_add = 9 #180
-			goods_input_engines_add = 30 #1800
-			goods_input_water_add = 50 #2500
-			goods_input_copperwires_add = 12 #150
-			goods_input_electroniccomponents_add = 12 #320
-			goods_input_good_uranium_add = 75 #1000 #2010
-			goods_output_electricity_add = 380 #3000
-			goods_output_global_electricity_add = 45
-
-		}
-
-		level_scaled = {
-			building_employment_laborers_add = 600
-			building_employment_machinists_add = 1200
-			building_employment_engineers_add = 900
-		}
-	}
-
-	unlocking_laws = {
-		law_no_national_electric_system
-	}
-
-	disallowing_laws = {
-		law_uranium_ban
-	}
-}
-
 ### MIXED SYSTEM
 
 pm_early_power_plant_2 = {
@@ -841,51 +785,6 @@ pm_gas-fired_plant_2 = {
 		law_national_electric_system
 	}
 
-}
-
-# Nuclear Power Plants
-
-pm_nuclear-fission_plant_2 = {
-	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_reactor.dds"
-	is_hidden_when_unavailable = yes
-
-	unlocking_technologies = {
-		nuclear_reactor
-	}
-
-	state_modifiers = {
-		workforce_scaled = {
-			state_pollution_generation_add = 5
-		}
-	}
-
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_batteries_add = 9 #180
-			goods_input_engines_add = 30 #1800
-			goods_input_water_add = 50 #2500
-			goods_input_copperwires_add = 12 #150
-			goods_input_electroniccomponents_add = 12 #320
-			goods_input_good_uranium_add = 75 #1000 #2010
-			goods_output_electricity_add = 215 #3000
-			goods_output_global_electricity_add = 230
-
-		}
-
-		level_scaled = {
-			building_employment_laborers_add = 600
-			building_employment_machinists_add = 975 #-75
-			building_employment_engineers_add = 900
-		}
-	}
-
-	unlocking_laws = {
-		law_national_electric_system
-	}
-
-	disallowing_laws = {
-		law_uranium_ban
-	}
 }
 
 ### NATIONAL SYSTEM
@@ -1048,11 +947,24 @@ pm_gas-fired_plant_3 = {
 	}
 }
 
-# Nuclear Power Plants
+# Refining PMs
 
-pm_nuclear-fission_plant_3 = {
+no_refining_power_plant = {
+	texture = "gfx/interface/icons/production_method_icons/elgar_no_radio_stations.dds"
+}
+
+no_automation_power_plant = {
+	texture = "gfx/interface/icons/production_method_icons/no_automation.dds"
+}
+
+# Nuclear Power Plants (ztr_nuclear design §15)
+# Generations: same output under every electricity law, mostly national; Gen II-III + uranium = old Gen I under the
+# modern law plus the old add-on of the same name. Generation: its own inputs, output, pollution 5, laborers 600,
+# machinists 825, engineers 900, electronic components 12. Fuel: the other inputs shared by every generation
+# (batteries, engines, water, wires, uranium), so each line fits the PM list.
+
+pm_nuclear-fission_plant = {
 	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_reactor.dds"
-	is_hidden_when_unavailable = yes
 
 	unlocking_technologies = {
 		nuclear_reactor
@@ -1066,26 +978,16 @@ pm_nuclear-fission_plant_3 = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_batteries_add = 9 #180
-			goods_input_engines_add = 30 #1800
-			goods_input_water_add = 50 #2500
-			goods_input_copperwires_add = 12 #150
-			goods_input_electroniccomponents_add = 12 #320
-			goods_input_good_uranium_add = 75 #1000 #2010
-			goods_output_electricity_add = 40 #3000
-			goods_output_global_electricity_add = 400
-
+			goods_input_electroniccomponents_add = 12 #960
+			goods_output_electricity_add = 40 #1200
+			goods_output_global_electricity_add = 400 #12000
 		}
 
 		level_scaled = {
 			building_employment_laborers_add = 600
-			building_employment_machinists_add = 825 #-125
+			building_employment_machinists_add = 825
 			building_employment_engineers_add = 900
 		}
-	}
-
-	unlocking_laws = {
-		law_modern_national_electric_system
 	}
 
 	disallowing_laws = {
@@ -1093,64 +995,168 @@ pm_nuclear-fission_plant_3 = {
 	}
 }
 
-# Refining PMs
-
-no_refining_power_plant = {
-	texture = "gfx/interface/icons/production_method_icons/elgar_no_radio_stations.dds"
-}
-
-no_automation_power_plant = {
-	texture = "gfx/interface/icons/production_method_icons/elgar_no_ballet.dds"
-}
-
 pm_nuclear_second_generation = {
-	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_first_generation.dds"
-	
+	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_second_generation.dds"
+
 	unlocking_technologies = {
 		second_nuclear_reactor
 	}
 
-	unlocking_production_methods = {
-		pm_nuclear-fission_plant_3
-	}
-	
-	building_modifiers = {
+	state_modifiers = {
 		workforce_scaled = {
-			# input goods
-			goods_input_robotics_add = 6 #200
-			goods_input_processors_add = 6 #260
-			goods_output_electricity_add = 6 #60
-			goods_output_global_electricity_add = 60 #600 +5 for more buildings
+			state_pollution_generation_add = 5
 		}
 	}
-	unlocking_laws = {
-		law_modern_national_electric_system
+
+	# Gen I + robotics 6, processors 6 -> electricity +6, national +60
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electroniccomponents_add = 12 #960
+			goods_input_robotics_add = 6 #600
+			goods_input_processors_add = 6 #780
+			goods_output_electricity_add = 46 #1380
+			goods_output_global_electricity_add = 460 #13800
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = 600
+			building_employment_machinists_add = 825
+			building_employment_engineers_add = 900
+		}
+	}
+
+	disallowing_laws = {
+		law_uranium_ban
 	}
 }
 
 pm_nuclear_third_generation = {
-	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_second_generation.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_third_generation.dds"
 
 	unlocking_technologies = {
 		third_nuclear_reactor
 	}
 
-	unlocking_production_methods = {
-		pm_nuclear-fission_plant_3
-	}
-	
-	building_modifiers = {
+	state_modifiers = {
 		workforce_scaled = {
-			# input goods
-			goods_input_robotics_add = 9 #300
-			goods_input_computer_add = 9 #420
-			goods_input_softwares_add = 3 # 60
-			goods_output_electricity_add = 9 # 90
-			goods_output_global_electricity_add = 105 #1050 +5 for more buildings
+			state_pollution_generation_add = 5
 		}
 	}
-	unlocking_laws = {
-		law_modern_national_electric_system
+
+	# Gen I + robotics 9, computers 9, software 3 -> electricity +9, national +105
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electroniccomponents_add = 12 #960
+			goods_input_robotics_add = 9 #900
+			goods_input_computer_add = 9 #1260
+			goods_input_softwares_add = 3 #180
+			goods_output_electricity_add = 49 #1470
+			goods_output_global_electricity_add = 505 #15150
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = 600
+			building_employment_machinists_add = 825
+			building_employment_engineers_add = 900
+		}
+	}
+
+	disallowing_laws = {
+		law_uranium_ban
+	}
+}
+
+# Next step on the Gen II -> III trend: add-on inputs +960 (3300), output/input 1.49
+pm_nuclear_fourth_generation = {
+	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_fourth_generation.dds"
+
+	unlocking_technologies = {
+		fourth_nuclear_reactor
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
+	}
+
+	# Gen I + robotics 12, computers 9, software 5, AI systems 18 -> electricity +12, national +152
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electroniccomponents_add = 12 #960
+			goods_input_robotics_add = 12 #1200
+			goods_input_computer_add = 9 #1260
+			goods_input_softwares_add = 5 #300
+			goods_input_ai_systems_add = 18 #540
+			goods_output_electricity_add = 52 #1560
+			goods_output_global_electricity_add = 552 #16560
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = 600
+			building_employment_machinists_add = 825
+			building_employment_engineers_add = 900
+		}
+	}
+
+	disallowing_laws = {
+		law_uranium_ban
+	}
+}
+
+# Fuel: shared inputs of every generation; sodium and thorium change only uranium and add their own
+pm_nuclear_fuel_uranium = {
+	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_fuel_uranium.dds"
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_batteries_add = 9 #540
+			goods_input_engines_add = 30 #1800
+			goods_input_water_add = 50 #2500
+			goods_input_copperwires_add = 12 #600
+			goods_input_good_uranium_add = 75 #3000
+		}
+	}
+}
+
+# Breeds plutonium from uranium-238: two thirds of the uranium saved; sodium leaks and shutdowns cut output
+pm_nuclear_fuel_sodium = {
+	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_fuel_sodium.dds"
+
+	unlocking_technologies = {
+		advanced_nuclear_fuel_cycle
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_batteries_add = 9 #540
+			goods_input_engines_add = 30 #1800
+			goods_input_water_add = 50 #2500
+			goods_input_copperwires_add = 12 #600
+			goods_input_good_uranium_add = 25 #1000 (75 - 50)
+			goods_output_electricity_add = -6 #-180
+			goods_output_global_electricity_add = -60 #-1800
+		}
+	}
+}
+
+# Thorium from monazite, mined with rare earths; uranium still starts the cycle
+pm_nuclear_fuel_thorium = {
+	texture = "gfx/interface/icons/production_method_icons/pm_nuclear_fuel_thorium.dds"
+
+	unlocking_technologies = {
+		advanced_nuclear_fuel_cycle
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_batteries_add = 9 #540
+			goods_input_engines_add = 30 #1800
+			goods_input_water_add = 50 #2500
+			goods_input_copperwires_add = 12 #600
+			goods_input_good_uranium_add = 35 #1400 (75 - 40)
+			goods_input_rare_earths_add = 25 #1250
+		}
 	}
 }
 
@@ -1416,7 +1422,7 @@ pm_basic_electric_control_building_renewable_energy_power_plant = {
 }
 
 pm_advanced_electric_control_building_renewable_energy_power_plant = {
-	texture = "gfx/interface/icons/production_method_icons/pm_microprocessors.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds"
 
 	unlocking_technologies = {
 		embedded_control_systems
@@ -1607,39 +1613,6 @@ pm_half_current = {
 }
 
 pm_alternating_current = {
-	texture = "gfx/interface/icons/goods_icons/electrical_generation.dds"
-
-	unlocking_technologies = {
-		high_voltage_transmission
-	}
-
-	unlocking_laws = {
-		law_modern_national_electric_system
-	}
-}
-
-# Copies of the power plant transmission PMs for the nuclear plant
-pm_direct_current_nuclear = {
-	texture = "gfx/interface/icons/goods_icons/electricity.dds"
-
-	unlocking_laws = {
-		law_no_national_electric_system
-	}
-}
-
-pm_half_current_nuclear = {
-	texture = "gfx/interface/icons/goods_icons/half_electrical_generation.dds"
-
-	unlocking_technologies = {
-		national_power_grid
-	}
-
-	unlocking_laws = {
-		law_national_electric_system
-	}
-}
-
-pm_alternating_current_nuclear = {
 	texture = "gfx/interface/icons/goods_icons/electrical_generation.dds"
 
 	unlocking_technologies = {
