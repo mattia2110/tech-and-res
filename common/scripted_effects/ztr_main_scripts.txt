@@ -288,6 +288,19 @@ calculate_liberty_equality_index = {
 	}
 	else_if = {
 		limit = {
+			has_law_or_variant = law_type:law_social_monarchy
+		}
+		change_variable = {
+			name = liberty_index_var
+			add = 4
+		}
+		change_variable = {
+			name = equality_index_var
+			add = 1
+		}
+	}
+	else_if = {
+		limit = {
 			OR = {
 				has_law_or_variant = law_type:law_monarchy
 				has_law_or_variant = law_type:law_presidential_republic
@@ -348,6 +361,19 @@ calculate_liberty_equality_index = {
 		change_variable = {
 			name = equality_index_var
 			add = 3
+		}
+	}
+	else_if = {
+		limit = {
+			has_law_or_variant = law_type:law_labour_suffrage
+		}
+		change_variable = {
+			name = liberty_index_var
+			add = 7
+		}
+		change_variable = {
+			name = equality_index_var
+			add = 5
 		}
 	}
 	else_if = {
@@ -473,6 +499,19 @@ calculate_liberty_equality_index = {
 		change_variable = {
 			name = equality_index_var
 			add = 1
+		}
+	}
+	else_if = {
+		limit = {
+			has_law_or_variant = law_type:law_communal_administration
+		}
+		change_variable = {
+			name = liberty_index_var
+			add = 2
+		}
+		change_variable = {
+			name = equality_index_var
+			add = 2
 		}
 	}
 	# Internal Security
@@ -974,6 +1013,19 @@ calculate_liberty_equality_index = {
 	# Labor Associations
 	if = {
 		limit = {
+			has_law_or_variant = law_type:law_factory_councils
+		}
+		change_variable = {
+			name = equality_index_var
+			add = 8
+		}
+		change_variable = {
+			name = liberty_index_var
+			add = 2
+		}
+	}
+	else_if = {
+		limit = {
 			has_law_or_variant = law_type:law_right_to_associate
 		}
 		change_variable = {
@@ -1152,11 +1204,14 @@ calculate_liberty_equality_index = {
 
 # There are some laws that will cap the maximum liberty index a country can have
 calculate_max_liberty_index = {
-	# Totalitarian apparatus: single party, secret police and outlawed dissent together
+	# Totalitarian apparatus: single party, secret police (or extraordinary commission) and outlawed dissent together
 	if = {
 		limit = {
 			ztr_has_single_party_law = yes
-			has_law_or_variant = law_type:law_secret_police
+			OR = {
+				has_law_or_variant = law_type:law_secret_police
+				has_law_or_variant = law_type:law_extraordinary_commission
+			}
 			has_law_or_variant = law_type:law_outlawed_dissent
 		}
 		change_variable = {
@@ -1164,10 +1219,13 @@ calculate_max_liberty_index = {
 			add = -12
 		}
 	}
-	# Electoral authoritarianism: secret police and censorship together, with or without a single party
+	# Electoral authoritarianism: secret police (or extraordinary commission) and censorship together, with or without a single party
 	else_if = {
 		limit = {
-			has_law_or_variant = law_type:law_secret_police
+			OR = {
+				has_law_or_variant = law_type:law_secret_police
+				has_law_or_variant = law_type:law_extraordinary_commission
+			}
 			has_law_or_variant = law_type:law_censorship
 		}
 		change_variable = {
@@ -1226,7 +1284,10 @@ calculate_max_liberty_index = {
 	else_if = {
 		limit = {
 			var:liberty_index_var > 65
-			has_law_or_variant = law_type:law_census_voting
+			OR = {
+				has_law_or_variant = law_type:law_census_voting
+				has_law_or_variant = law_type:law_labour_suffrage
+			}
 		}
 		remove_variable = liberty_index_var
 		set_variable = {
@@ -1252,6 +1313,16 @@ calculate_max_liberty_index = {
 		set_variable = {
 			name = liberty_index_var
 			value = 0
+		}
+	}
+	if = {
+		limit = {
+			var:equality_index_var > 100
+		}
+		remove_variable = equality_index_var
+		set_variable = {
+			name = equality_index_var
+			value = 100
 		}
 	}
 }
