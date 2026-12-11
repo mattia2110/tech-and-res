@@ -275,24 +275,21 @@ ztr_is_communist = {
 }
 
 # Similar Index Triggers
-ztr_is_very_similar_liberty_index = {
+# The _to versions compare this country with $COUNTRY$; the others compare scope:actor with scope:target_country
+ztr_very_similar_liberty_index_to = {
 	OR = {
 		AND = {
-			scope:actor = {
-				ztr_is_full_democratic = yes
-				ztr_is_communist = no
-			}
-			scope:target_country = {
+			ztr_is_full_democratic = yes
+			ztr_is_communist = no
+			$COUNTRY$ = {
 				ztr_is_full_democratic = yes
 				ztr_is_communist = no
 			}
 		}
 		AND = {
-			scope:actor = {
-				ztr_is_totalitarian = yes
-				ztr_is_communist = no
-			}
-			scope:target_country = {
+			ztr_is_totalitarian = yes
+			ztr_is_communist = no
+			$COUNTRY$ = {
 				ztr_is_totalitarian = yes
 				ztr_is_communist = no
 			}
@@ -300,32 +297,38 @@ ztr_is_very_similar_liberty_index = {
 	}
 }
 
-ztr_similar_liberty_index = {
+ztr_is_very_similar_liberty_index = {
+	scope:actor = {
+		ztr_very_similar_liberty_index_to = { COUNTRY = scope:target_country }
+	}
+}
+
+ztr_similar_liberty_index_to = {
 	OR = {
 		AND = {
-			scope:actor = {
-				ztr_is_democratic = yes
-			}
-			scope:target_country = {
+			ztr_is_democratic = yes
+			$COUNTRY$ = {
 				ztr_is_democratic = yes
 			}
 		}
 		AND = {
-			scope:actor = {
-				ztr_is_not_democratic = yes
-			}
-			scope:target_country = {
+			ztr_is_not_democratic = yes
+			$COUNTRY$ = {
 				ztr_is_not_democratic = yes
 			}
 		}
 		AND = {
-			scope:actor = {
-				ztr_is_communist = yes
-			}
-			scope:target_country = {
+			ztr_is_communist = yes
+			$COUNTRY$ = {
 				ztr_is_communist = yes
 			}
 		}
+	}
+}
+
+ztr_similar_liberty_index = {
+	scope:actor = {
+		ztr_similar_liberty_index_to = { COUNTRY = scope:target_country }
 	}
 }
 
@@ -351,32 +354,32 @@ ztr_neutral_liberty_index = {
 }
 
 # Same equality band
-ztr_similar_equality_index = {
+ztr_similar_equality_index_to = {
 	OR = {
 		AND = {
-			scope:actor = {
-				ztr_is_egalitarian = yes
-			}
-			scope:target_country = {
+			ztr_is_egalitarian = yes
+			$COUNTRY$ = {
 				ztr_is_egalitarian = yes
 			}
 		}
 		AND = {
-			scope:actor = {
-				ztr_is_individualist = yes
-			}
-			scope:target_country = {
+			ztr_is_individualist = yes
+			$COUNTRY$ = {
 				ztr_is_individualist = yes
 			}
 		}
 		AND = {
-			scope:actor = {
-				ztr_is_stratified = yes
-			}
-			scope:target_country = {
+			ztr_is_stratified = yes
+			$COUNTRY$ = {
 				ztr_is_stratified = yes
 			}
 		}
+	}
+}
+
+ztr_similar_equality_index = {
+	scope:actor = {
+		ztr_similar_equality_index_to = { COUNTRY = scope:target_country }
 	}
 }
 

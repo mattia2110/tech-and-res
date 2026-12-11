@@ -536,9 +536,7 @@ ztr_proletariat.1 = {
 	option = {
 		name = ztr_strike_ultimatum_crush_fascists_and_strikebreakers.option
 		trigger = {
-			scope:fascist_movement_scope = {
-				exists = yes
-			}
+			exists = scope:fascist_movement_scope
 			NOT = {
 				has_law_or_variant = law_type:law_right_to_associate
 			}
@@ -618,7 +616,7 @@ ztr_proletariat.1 = {
 			# Movimento fascista presente, then finestra di opportunità
 			modifier = {
 				trigger = {
-					scope:fascist_movement_scope = {
+					scope:fascist_movement_scope ?= {
 						is_political_movement_type = movement_fascist
 					}
 				}
@@ -745,7 +743,7 @@ ztr_proletariat.1 = {
 			# Presenza di movimento fascista aumenta la pressione per soluzioni definitive
 			modifier = {
 				trigger = {
-					scope:fascist_movement_scope = {
+					scope:fascist_movement_scope ?= {
 						is_political_movement_type = movement_fascist
 					}
 				}
