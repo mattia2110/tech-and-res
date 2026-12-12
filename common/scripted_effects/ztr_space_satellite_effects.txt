@@ -1,4 +1,4 @@
-﻿# Space programme, phase D (ztr_space SP37-SP41, SP55-SP58, draft): satellites launched by the price of their services
+﻿# Space programme, phase D (ztr_space SP37-SP41, SP55-SP58, draft): satellites launched by the need of our networks, coverage (variant A)
 
 # Yearly, global, from ztr_space_on_yearly_pulse
 ztr_space_satellites_yearly = {
@@ -30,6 +30,31 @@ ztr_space_satellites_yearly = {
 				var:ztr_space_satellites < 1
 			}
 			set_variable = { name = ztr_space_satellites value = 1 }
+		}
+		set_variable = { name = ztr_space_own_coverage value = ztr_space_own_coverage_value }
+	}
+	# Variant A: coverage from our own satellites or our bloc leader's
+	every_country = {
+		limit = { NOT = { is_country_type = decentralized } }
+		set_variable = { name = ztr_space_coverage value = 0 }
+		if = {
+			limit = { has_variable = ztr_space_own_coverage }
+			set_variable = { name = ztr_space_coverage value = var:ztr_space_own_coverage }
+		}
+		save_temporary_scope_as = ztr_space_member
+		power_bloc ?= {
+			power_bloc_leader ?= {
+				if = {
+					limit = {
+						has_variable = ztr_space_own_coverage
+						var:ztr_space_own_coverage > scope:ztr_space_member.var:ztr_space_coverage
+					}
+					save_temporary_scope_as = ztr_space_leader
+					scope:ztr_space_member = {
+						set_variable = { name = ztr_space_coverage value = scope:ztr_space_leader.var:ztr_space_own_coverage }
+					}
+				}
+			}
 		}
 	}
 }

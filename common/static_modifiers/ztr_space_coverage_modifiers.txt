@@ -1,19 +1,12 @@
 ﻿# Space programme, phase D (ztr_space SP37-SP41, SP57, draft): scaled in je_space_age (SP53)
 
-# No satellite in orbit: the spaceport has no satellite services to sell
-ztr_space_empty_sky = {
+# Variant A: space assets consumed above the base, 1 point for each point of coverage we lack
+ztr_space_assets_penalty = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	goods_output_satellite_services_mult = -1
+	goods_input_space_assets_mult = 0.01
 }
 
-# Per satellite in orbit after the first: its services, and the hardware that keeps it there (SP62)
-ztr_space_constellation = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	goods_output_satellite_services_mult = 1
-	goods_input_space_assets_mult = 0.005
-}
-
-# Observation and navigation (SP17), 100 points while satellite services reach our market (SP61)
+# Observation and navigation (SP17), 1 point for each point of coverage
 ztr_space_services = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	state_harvest_condition_drought_impact_mult = -0.0025
