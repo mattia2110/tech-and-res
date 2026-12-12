@@ -16,9 +16,10 @@
 		}
 	}
 	immediate = {
-		set_variable = {
-			name = nuclear_development_var
-			value = 0
+		# Progress of a programme given up is kept (P9)
+		if = {
+			limit = { NOT = { has_variable = nuclear_development_var } }
+			set_variable = { name = nuclear_development_var value = 0 }
 		}
 		capital = {
 			if = {
@@ -109,7 +110,7 @@
 			}
 		}
 		effect = {
-			ztr_abandon_nuclear_weapons_program = yes
+			ztr_stop_nuclear_weapons_program = yes
 		}
 	}
 	is_progressing = {
@@ -152,9 +153,10 @@ je_develop_thermonuclear_weapons = {
 		}
 	}
 	immediate = {
-		set_variable = {
-			name = thermonuclear_development_var
-			value = 0
+		# Progress of a programme given up is kept (P9)
+		if = {
+			limit = { NOT = { has_variable = thermonuclear_development_var } }
+			set_variable = { name = thermonuclear_development_var value = 0 }
 		}
 	}
 	on_monthly_pulse = {
@@ -209,7 +211,7 @@ je_develop_thermonuclear_weapons = {
 			}
 		}
 		effect = {
-			ztr_abandon_thermonuclear_weapons_program = yes
+			ztr_stop_thermonuclear_weapons_program = yes
 		}
 	}
 	is_progressing = {

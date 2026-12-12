@@ -260,8 +260,11 @@ ztr_un_vote_for_statement = {
 		global_var:ztr_un_vote_months_remaining > 0
 	}
 	possible = {
-		NOT = {
-			has_variable = ztr_un_vote_choice_support
+		custom_tooltip = {
+			text = ztr_un_vote_not_support_tt
+			NOT = {
+				has_variable = ztr_un_vote_choice_support
+			}
 		}
 		custom_tooltip = {
 			text = ztr_un_vote_committed_tt
@@ -336,11 +339,14 @@ ztr_un_vote_against_statement = {
 		global_var:ztr_un_vote_months_remaining > 0
 	}
 	possible = {
-		OR = {
-			NOT = {
-				has_variable = ztr_un_vote_choice_against
+		custom_tooltip = {
+			text = ztr_un_vote_not_against_tt
+			OR = {
+				NOT = {
+					has_variable = ztr_un_vote_choice_against
+				}
+				has_variable = ztr_un_vote_veto
 			}
-			has_variable = ztr_un_vote_veto
 		}
 		custom_tooltip = {
 			text = ztr_un_vote_committed_tt
@@ -388,8 +394,11 @@ ztr_un_vote_veto_statement = {
 		}
 	}
 	possible = {
-		NOT = {
-			has_variable = ztr_un_vote_veto
+		custom_tooltip = {
+			text = ztr_un_vote_not_vetoed_tt
+			NOT = {
+				has_variable = ztr_un_vote_veto
+			}
 		}
 		ztr_un_can_veto = yes
 		custom_tooltip = {

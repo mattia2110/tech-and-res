@@ -514,3 +514,36 @@ ztr_licence_fusion_reactor_ai_request = {
 		}
 	}
 }
+
+# Modern national electricity system stage (K8), goal fixed at the start: 8, plus 0.1 per million incorporated
+# inhabitants (up to 100 million), plus 0.75 per incorporated state. Saves 1960-2016: at most about 5 years (Russia)
+ztr_modern_grid_goal = {
+	value = 8
+	add = {
+		value = 0
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add = state_population
+		}
+		divide = 1000000
+		max = 100
+		multiply = 0.1
+	}
+	every_scope_state = {
+		limit = { is_incorporated = yes }
+		add = 0.75
+	}
+}
+
+# Monthly progress of the same stage: 10 a year, plus 0.1 per electrical patent of the year
+ztr_modern_grid_monthly = {
+	value = 10
+	if = {
+		limit = { has_variable = ztr_patent_electrical }
+		add = {
+			value = var:ztr_patent_electrical
+			multiply = 0.1
+		}
+	}
+	divide = 12
+}
