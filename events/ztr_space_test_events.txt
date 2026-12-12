@@ -60,15 +60,15 @@ ztr_space_test.3 = {
 	}
 }
 
-# A space industry for the spaceport of the test: 40 levels in the capital
+# Variant C: removes every space assets industry, the spaceport is the only producer
 ztr_space_test.4 = {
 	type = country_event
 	hidden = yes
 	immediate = {
-		capital = {
-			create_building = {
-				building = building_space_assets_industry
-				level = 40
+		every_country = {
+			every_scope_state = {
+				limit = { has_building = building_space_assets_industry }
+				remove_building = building_space_assets_industry
 			}
 		}
 	}

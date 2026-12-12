@@ -150,24 +150,24 @@ ztr_space_launch_capacity = {
 	}
 }
 
-# Country scope: share of the capacity used, by the price of satellite services in our market: all of it at the base
+# Country scope: share of the capacity used, by the price of space assets in our market: all of it at the base
 # price or above, none once the supply is a quarter above the demand (price -18.75%)
 ztr_space_launch_price_factor = {
 	value = 1
 	if = {
-		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0.1875 } } }
+		limit = { market ?= { mg:space_assets ?= { market_goods_cheaper > 0.1875 } } }
 		value = 0
 	}
 	else_if = {
-		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0.1 } } }
+		limit = { market ?= { mg:space_assets ?= { market_goods_cheaper > 0.1 } } }
 		value = 0.25
 	}
 	else_if = {
-		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0.05 } } }
+		limit = { market ?= { mg:space_assets ?= { market_goods_cheaper > 0.05 } } }
 		value = 0.5
 	}
 	else_if = {
-		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0 } } }
+		limit = { market ?= { mg:space_assets ?= { market_goods_cheaper > 0 } } }
 		value = 0.75
 	}
 }
@@ -203,13 +203,13 @@ ztr_space_constellation_scale = {
 	min = 0
 }
 
-# Country scope: observation and navigation services while our market gets satellite services without a shortage (SP61)
+# Country scope: observation and navigation services while our market gets space assets without a shortage (SP61)
 ztr_space_services_scale = {
 	value = 0
 	if = {
 		limit = {
 			market ?= {
-				mg:satellite_services ?= {
+				mg:space_assets ?= {
 					market_goods_sell_orders > 0
 					NOT = { market_goods_shortage_ratio > 0 }
 				}
