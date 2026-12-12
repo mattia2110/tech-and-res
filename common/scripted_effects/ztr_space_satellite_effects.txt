@@ -10,26 +10,137 @@ ztr_space_satellites_yearly = {
 		}
 		set_global_variable = ztr_space_age
 	}
-	# Launches follow the price (SP60); about 12% lost a year (SP37); the first satellite is never lost
+	every_country = {
+		ztr_space_single_spaceport = yes
+	}
+	# Satellites left without the panel, and so without launches: the losses of a year
 	every_country = {
 		limit = {
-			OR = {
-				has_variable = ztr_space_satellite_done
-				has_variable = ztr_space_satellites
-			}
+			has_variable = ztr_space_satellites
+			NOT = { has_journal_entry = je_space_programme }
 		}
+		change_variable = { name = ztr_space_satellites multiply = 0.88 }
+	}
+}
+
+# Country scope, monthly from je_space_programme (SP74): launches follow the price (SP60), a twelfth of the year; the
+# monthly loss makes 12% a year (SP37); the first satellite is never lost
+ztr_space_satellites_monthly = {
+	if = {
+		limit = { has_variable = ztr_space_satellite_done }
 		if = {
 			limit = { NOT = { has_variable = ztr_space_satellites } }
-			set_variable = { name = ztr_space_satellites value = 0 }
+			set_variable = { name = ztr_space_satellites value = 1 }
 		}
-		change_variable = { name = ztr_space_satellites add = ztr_space_launches_per_year }
-		change_variable = { name = ztr_space_satellites multiply = 0.88 }
+		change_variable = { name = ztr_space_satellites add = ztr_space_launches_per_month }
+		change_variable = { name = ztr_space_satellites multiply = 0.9894 }
+		if = {
+			limit = { var:ztr_space_satellites < 1 }
+			set_variable = { name = ztr_space_satellites value = 1 }
+		}
+	}
+}
+
+# Country scope: one state with a spaceport or its site, the others are conquests (SP69)
+ztr_space_single_spaceport = {
+	if = {
+		limit = {
+			any_scope_state = {
+				count >= 2
+				ztr_spaceport_keep_score > 0
+			}
+		}
+		ordered_scope_state = {
+			limit = { ztr_spaceport_keep_score > 0 }
+			order_by = ztr_spaceport_keep_score
+			position = 0
+			check_range_bounds = no
+			save_temporary_scope_as = ztr_spaceport_kept
+		}
+		every_scope_state = {
+			limit = {
+				ztr_spaceport_keep_score > 0
+				NOT = { this = scope:ztr_spaceport_kept }
+			}
+			if = {
+				limit = { has_building = building_spaceport }
+				remove_building = building_spaceport
+			}
+			if = {
+				limit = { has_modifier = ztr_spaceport_site }
+				remove_modifier = ztr_spaceport_site
+			}
+		}
+		# A kept conquest becomes the site, or it could not grow
 		if = {
 			limit = {
-				has_variable = ztr_space_satellite_done
-				var:ztr_space_satellites < 1
+				has_variable = ztr_space_programme
+				scope:ztr_spaceport_kept = { NOT = { has_modifier = ztr_spaceport_site } }
 			}
-			set_variable = { name = ztr_space_satellites value = 1 }
+			scope:ztr_spaceport_kept = {
+				add_modifier = { name = ztr_spaceport_site }
+			}
+		}
+	}
+}
+
+# Country scope, monthly from je_space_programme: the AI gets its spaceport built, at the level of the next stage it
+# would start, and gets it back if it demolishes a level (user, 2026-12-13)
+ztr_space_ai_spaceport = {
+	if = {
+		limit = {
+			is_ai = yes
+			any_scope_state = { has_modifier = ztr_spaceport_site }
+		}
+		if = {
+			limit = { NOT = { has_variable = ztr_space_ai_level } }
+			set_variable = { name = ztr_space_ai_level value = 1 }
+		}
+		if = {
+			limit = { ztr_space_next_level > var:ztr_space_ai_level }
+			set_variable = { name = ztr_space_ai_level value = ztr_space_next_level }
+		}
+		if = {
+			limit = { ztr_spaceport_level < var:ztr_space_ai_level }
+			save_temporary_scope_as = ztr_space_ai_owner
+			random_scope_state = {
+				limit = { has_modifier = ztr_spaceport_site }
+			if = {
+				limit = { scope:ztr_space_ai_owner.var:ztr_space_ai_level = 1 }
+				create_building = {
+					building = building_spaceport
+					level = 1
+				}
+			}
+			else_if = {
+				limit = { scope:ztr_space_ai_owner.var:ztr_space_ai_level = 2 }
+				create_building = {
+					building = building_spaceport
+					level = 2
+				}
+			}
+			else_if = {
+				limit = { scope:ztr_space_ai_owner.var:ztr_space_ai_level = 3 }
+				create_building = {
+					building = building_spaceport
+					level = 3
+				}
+			}
+			else_if = {
+				limit = { scope:ztr_space_ai_owner.var:ztr_space_ai_level = 4 }
+				create_building = {
+					building = building_spaceport
+					level = 4
+				}
+			}
+			else_if = {
+				limit = { scope:ztr_space_ai_owner.var:ztr_space_ai_level = 5 }
+				create_building = {
+					building = building_spaceport
+					level = 5
+				}
+			}
+			}
 		}
 	}
 }

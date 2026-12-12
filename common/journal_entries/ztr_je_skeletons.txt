@@ -90,6 +90,8 @@ je_space_programme = {
 	on_monthly_pulse = {
 		effect = {
 			ztr_space_stages_monthly = yes
+			ztr_space_ai_spaceport = yes
+			ztr_space_satellites_monthly = yes
 		}
 	}
 	on_yearly_pulse = {
@@ -104,35 +106,6 @@ je_space_programme = {
 					any_scope_state = { ztr_state_can_host_spaceport = yes }
 				}
 				trigger_event = { id = ztr_space.1 popup = yes }
-			}
-			# The AI does not always build monuments: the spaceport on its site
-			else_if = {
-				limit = {
-					is_ai = yes
-					ztr_has_spaceport_or_construction = no
-				}
-				random_scope_state = {
-					limit = { has_modifier = ztr_spaceport_site }
-					create_building = {
-						building = building_spaceport
-						level = 1
-					}
-				}
-			}
-			# ... and a level a year toward the next stage, as far as its technologies allow (SP47)
-			else_if = {
-				limit = {
-					is_ai = yes
-					ztr_spaceport_level > 0
-					ztr_spaceport_level < ztr_space_next_level
-				}
-				random_scope_state = {
-					limit = {
-						ztr_state_has_working_spaceport = yes
-						can_construct_building = building_spaceport
-					}
-					start_building_construction = building_spaceport
-				}
 			}
 		}
 	}

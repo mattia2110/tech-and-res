@@ -4,6 +4,7 @@ building_spaceport = {
 	city_type = farm # drawn beside the farm hub (ztr_power_hubs.txt)
 	levels_per_mesh = 50 # one launch complex on the map, whatever its level
 	has_max_level = yes # by technology, as the space stages need it (ztr_space SP46)
+	downsizeable = no
 	unlocking_technologies = {
 		space_rocketery
 	}
@@ -28,17 +29,8 @@ building_spaceport = {
 	can_build_private = {
 		always = no
 	}
-	# Only the levels of a stage the AI would start (ztr_space SP47, SP50)
-	ai_value = {
-		value = 0
-		if = {
-			limit = {
-				has_modifier = ztr_spaceport_site
-				owner ?= { ztr_spaceport_level < ztr_space_next_level }
-			}
-			add = 50000
-		}
-	}
+	# The levels of a stage the AI would start (ztr_space SP47, SP50); never 0, or the AI demolishes what it has
+	ai_value = 50000
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 

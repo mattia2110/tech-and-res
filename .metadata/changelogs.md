@@ -1,5 +1,15 @@
 # Tech & Res
 
+## [b]Version 1.9.0[/b]
+[i]IN DEVELOPMENT (BETA)[/i]
+[i]NOT SAVE COMPATIBLE[/i]
+
+- [b]Space Programme:[/b] a new Research Center button starts the national space programme: Civil Space Program law, a Spaceport on a chosen site (better near the equator and on the coast). Each technology of the space race raises its maximum level (up to 5), and more modern launch ranges halve its workforce.
+- [b]Space Race:[/b] four Research Center stages (First Rocket into Space, Artificial Satellite, Crewed Orbital Flight, Moon Landing). Each needs a larger Spaceport (level 1, 2, 3 and 5) and builds a launch success chance toward a ceiling, as fast as the Space Capability from the patents of its sectors allows; failures raise the ceiling, the first and second nations in the world gain prestige and the others catch up faster. A global Space Age journal entry shows every country who reached each stage, and when. Astronautics no longer gives prestige by itself.
+- [b]Satellites:[/b] after its first satellite a Spaceport launches satellites every month as long as the demand lasts, at a pace set by its level, method and technologies, and sells a new good, Satellite Services, one a week for each satellite in orbit. Satellite and internet networks and armies with satellite support now consume it, so countries without satellites must import it. A market supplied with Satellite Services gets weather warnings and navigation: less damage from extreme weather, more infrastructure.
+- [b]Space Industries:[/b] Space Assets are now Space Rockets, with a new icon, and are consumed only by Spaceports; the methods of the industry are renamed Sounding, Orbital and Heavy Rockets.
+- [b]New Laws:[/b] Space Policy, Automation Policy and AI Governance law groups. Only the Civil Space Program is in use for now; the others will come with the automation and artificial intelligence mechanics.
+
 ## [b]Version 1.8.0[/b]
 [i]NOT SAVE COMPATIBLE[/i]
 [i]NEED LOCALIZATION UPDATE[/i]
@@ -10,9 +20,6 @@
 - [b]Technology Licences:[/b] new treaty articles let the developers of Civil Strategic Technologies licence it to countries that researched it.
 - [b]Research Center Stages:[/b] the Center works on one stage at a time (nuclear programmes, national grid conversion and modernization); a new stage can start right after one is completed, 2 years after one is abandoned, and abandoned progress is kept. Without a Research Center there is no national grid. Once UNESCO exists the AI opens Research Centers widely, with no literacy requirement.
 - Space Rocketry and Radar moved to era 6, Astronautics to era 7.
-- [b]Space Programme:[/b] a new Research Center button starts the national space programme: Civil Space Program law, a Spaceport on a chosen site (better near the equator and on the coast) that consumes Space Assets. Each technology of the space race raises its maximum level (up to 5), and more modern launch ranges halve its workforce.
-- [b]Space Race:[/b] four Research Center stages (First Rocket into Space, Artificial Satellite, Crewed Orbital Flight, Moon Landing). Each needs a larger Spaceport (level 1, 2, 3 and 5) and builds a launch success chance toward a ceiling, as fast as the Space Capability from the patents of its sectors allows; failures raise the ceiling, the first and second nations in the world gain prestige and the others catch up faster. A global Space Age journal entry shows every country who reached each stage, and when. Astronautics no longer gives prestige by itself.
-- [b]Satellites:[/b] after its first satellite a Spaceport launches satellites as long as the demand lasts, up to a rate set by its level, method and technologies, and sells a new good, Satellite Services, in proportion to the satellites in orbit. Satellite and internet networks and armies with satellite support now consume Satellite Services instead of Space Assets, so countries without satellites must import them. A market supplied with Satellite Services gets weather warnings and navigation: less damage from extreme weather, more infrastructure.
 - [b]Nuclear Power:[/b] the Nuclear Power Plant is a separate building and Fusion Power Plants are ordinary ones, both limited to the capital and the richest states; new Nuclear Moratorium law. Only countries that developed the reactor themselves can build plants abroad.
 - [b]AI:[/b] founds tech companies and industrializes East Asia earlier.
 - [b]Extraction:[/b] mineral, gas and oil deposits now open worldwide in steps when the first country researches an extraction technology, announced by events. Gas deposits revised on real basins; new oil fields open in waves (Persian Gulf, inland, offshore, shale), new iron and copper giants in Australia, Chile and Brazil.

@@ -204,8 +204,8 @@ pm_un_headquarters = {
 	}
 }
 
-# Spaceport (ztr_space SP45): the same value of inputs per level (25,050 at base price) and half the staff at each
-# innovation; the stages need levels, not methods
+# Spaceport (ztr_space SP45): the same value of inputs per level (about 22,600 at base price, half the rockets with no
+# satellite in orbit; no fuel, the rockets already burn it) and half the staff at each innovation; the stages need levels, not methods
 
 # Launch teams at their consoles
 pm_spaceport_rocket_range = {
@@ -218,9 +218,8 @@ pm_spaceport_rocket_range = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_space_assets_add = 100 #20000
-			goods_input_light_fuel_add = 50 #3500
 			goods_input_electricity_add = 25 #750
-			goods_input_electroniccomponents_add = 10 #800
+			goods_input_electroniccomponents_add = 23 #1840
 		}
 
 		level_scaled = {
@@ -243,7 +242,6 @@ pm_spaceport_computerized_range = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_space_assets_add = 100 #20000
-			goods_input_light_fuel_add = 35 #2450
 			goods_input_electricity_add = 22 #660
 			goods_input_electroniccomponents_add = 5 #400
 			goods_input_computer_add = 11 #1540
@@ -269,7 +267,6 @@ pm_spaceport_automated_range = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_space_assets_add = 100 #20000
-			goods_input_light_fuel_add = 35 #2450
 			goods_input_electricity_add = 20 #600
 			goods_input_computer_add = 5 #700
 			goods_input_robotics_add = 10 #1000
@@ -285,14 +282,11 @@ pm_spaceport_automated_range = {
 	}
 }
 
-# Spaceport, satellites (ztr_space SP55-SP60): 1 per level, multiplied by the satellites in orbit (ztr_space_constellation);
+# Spaceport, satellites (ztr_space SP55-SP70): written for 200 satellites in orbit per level (SP81), the
+# modifiers of je_space_age make the yield 1 per satellite;
 # the method sets how many satellites a level may launch in a year (ztr_space_launch_rate)
 
-pm_spaceport_no_satellite_operations = {
-	texture = "gfx/interface/icons/production_method_icons/no_mobile_network.dds"
-}
-
-# 5 launches a year per level
+# 100 launches a year per level
 pm_spaceport_satellite_operations = {
 	texture = "gfx/interface/icons/production_method_icons/satellites.dds"
 
@@ -302,14 +296,16 @@ pm_spaceport_satellite_operations = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_space_assets_add = 20 #4000
-			goods_input_light_fuel_add = 50 #3500
-			goods_output_satellite_services_add = 1 #200 per satellite
+			goods_input_space_assets_add = 90 #18000
+			goods_input_electroniccomponents_add = 15 #1200
+			goods_input_advancedores_add = 10 #800 solar panels
+			goods_input_batteries_add = 10 #600
+			goods_output_satellite_services_add = 200 #40000
 		}
 	}
 }
 
-# 10 launches a year per level
+# 200 launches a year per level, with less hardware
 pm_spaceport_heavy_launchers = {
 	texture = "gfx/interface/icons/production_method_icons/probes.dds"
 
@@ -319,9 +315,11 @@ pm_spaceport_heavy_launchers = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_space_assets_add = 40 #8000
-			goods_input_light_fuel_add = 100 #7000
-			goods_output_satellite_services_add = 1 #200 per satellite
+			goods_input_space_assets_add = 80 #16000
+			goods_input_electroniccomponents_add = 10 #800
+			goods_input_advancedores_add = 5 #400 solar panels
+			goods_input_batteries_add = 10 #600
+			goods_output_satellite_services_add = 200 #40000
 		}
 	}
 }

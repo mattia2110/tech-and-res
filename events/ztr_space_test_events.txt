@@ -47,7 +47,7 @@ ztr_space_test.2 = {
 	}
 }
 
-# The yearly satellite pass now, for every country
+# The yearly pass now, and a year of launches and losses, for every country
 ztr_space_test.3 = {
 	type = country_event
 	hidden = yes
@@ -57,6 +57,13 @@ ztr_space_test.3 = {
 			remove_modifier = ztr_space_services
 		}
 		ztr_space_satellites_yearly = yes
+		every_country = {
+			limit = { has_journal_entry = je_space_programme }
+			while = {
+				count = 12
+				ztr_space_satellites_monthly = yes
+			}
+		}
 	}
 }
 
@@ -97,6 +104,21 @@ ztr_space_test.5 = {
 					level = 20
 				}
 			}
+		}
+	}
+}
+
+# Saves before SP70: the satellites times the levels of the spaceport, so the services stay the same. Once only
+ztr_space_test.6 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		every_country = {
+			limit = {
+				has_variable = ztr_space_satellites
+				ztr_spaceport_level > 1
+			}
+			change_variable = { name = ztr_space_satellites multiply = ztr_spaceport_level }
 		}
 	}
 }

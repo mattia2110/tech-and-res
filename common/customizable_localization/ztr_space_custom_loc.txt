@@ -362,6 +362,52 @@ ztr_space_capability_line = {
 	}
 }
 
+# Satellite constellation in the panel, and what drives its launches (SP60)
+
+ztr_space_constellation_text = {
+	type = country
+	text = {
+		trigger = { has_variable = ztr_space_satellite_done }
+		localization_key = ztr_space_constellation_panel
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_constellation_none
+	}
+}
+
+ztr_space_launch_line = {
+	type = country
+	text = {
+		trigger = { ztr_space_launch_price_factor <= 0 }
+		localization_key = ztr_space_launches_stopped
+	}
+	text = {
+		trigger = { ztr_spaceport_ready = no }
+		localization_key = ztr_space_launches_not_ready
+	}
+	text = {
+		trigger = { ztr_space_launch_price_factor < 1 }
+		localization_key = ztr_space_launches_reduced
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_launches_full
+	}
+}
+
+ztr_space_launch_idle_line = {
+	type = country
+	text = {
+		trigger = { ztr_spaceport_ready = no }
+		localization_key = ztr_space_launch_idle
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
 # Completed stages of je_space_programme, with their year
 
 ztr_space_done_heading = {
