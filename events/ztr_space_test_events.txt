@@ -73,3 +73,30 @@ ztr_space_test.4 = {
 		}
 	}
 }
+
+# Customers abroad: the ten largest AI economies get telecommunications and 20 levels of its industry in the capital;
+# the AI chooses the methods
+ztr_space_test.5 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		ordered_country = {
+			limit = {
+				is_ai = yes
+				NOT = { is_country_type = decentralized }
+				exists = capital
+			}
+			order_by = gdp
+			max = 10
+			check_range_bounds = no
+			add_technology_researched = telephone
+			add_technology_researched = telecommunications
+			capital = {
+				create_building = {
+					building = building_telecommunications_industry
+					level = 20
+				}
+			}
+		}
+	}
+}

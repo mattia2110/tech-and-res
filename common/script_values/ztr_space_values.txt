@@ -96,47 +96,86 @@ ztr_spaceport_staff_pct = {
 	max = 100
 }
 
-# Country scope: satellites launched in a year by a working spaceport, 5 x its level (SP48)
-ztr_space_launches_per_year = {
-	value = 0
-	if = {
-		limit = { ztr_spaceport_ready = yes }
-		value = ztr_spaceport_level
-		multiply = 5
-	}
-}
-
-# Country scope: satellites for full coverage, 20 plus one per two million incorporated inhabitants
-ztr_space_satellites_needed = {
+# Country scope: satellites a level launches in a year at most, by the method of pmg_spaceport_satellites (SP60)
+ztr_space_launch_rate = {
 	value = 0
 	every_scope_state = {
-		limit = { is_incorporated = yes }
-		add = state_population
+		limit = { ztr_state_has_working_spaceport = yes }
+		every_scope_building = {
+			limit = { is_building_type = building_spaceport }
+			if = {
+				limit = { has_active_production_method = pm_spaceport_satellite_operations }
+				add = 5
+			}
+			else_if = {
+				limit = { has_active_production_method = pm_spaceport_heavy_launchers }
+				add = 10
+			}
+		}
 	}
-	divide = 2000000
-	add = 20
+	max = 10
 }
 
-# Country scope: own coverage, 0 to 1
-ztr_space_own_coverage_value = {
+# Country scope: +10% launches for each of these technologies
+ztr_space_launch_tech_bonus = {
 	value = 0
 	if = {
-		limit = { has_variable = ztr_space_satellites }
-		value = var:ztr_space_satellites
-		divide = ztr_space_satellites_needed
+		limit = { has_technology_researched = astronautics }
+		add = 0.1
 	}
-	max = 1
+	if = {
+		limit = { has_technology_researched = computer }
+		add = 0.1
+	}
+	if = {
+		limit = { has_technology_researched = machine_learning }
+		add = 0.1
+	}
 }
 
-# Country scope: coverage of the services in points (own or the bloc leader's)
-ztr_space_service_points = {
+# Country scope: most satellites a ready spaceport can launch in a year: level x method x technologies
+ztr_space_launch_capacity = {
 	value = 0
 	if = {
-		limit = { has_variable = ztr_space_service_coverage }
-		value = var:ztr_space_service_coverage
-		multiply = 100
-		round = yes
+		limit = {
+			has_variable = ztr_space_satellite_done
+			ztr_spaceport_ready = yes
+		}
+		value = ztr_spaceport_level
+		multiply = ztr_space_launch_rate
+		multiply = {
+			value = 1
+			add = ztr_space_launch_tech_bonus
+		}
 	}
+}
+
+# Country scope: share of the capacity used, by the price of satellite services in our market: all of it at the base
+# price or above, none once the supply is a quarter above the demand (price -18.75%)
+ztr_space_launch_price_factor = {
+	value = 1
+	if = {
+		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0.1875 } } }
+		value = 0
+	}
+	else_if = {
+		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0.1 } } }
+		value = 0.25
+	}
+	else_if = {
+		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0.05 } } }
+		value = 0.5
+	}
+	else_if = {
+		limit = { market ?= { mg:satellite_services ?= { market_goods_cheaper > 0 } } }
+		value = 0.75
+	}
+}
+
+# Country scope: satellites launched this year
+ztr_space_launches_per_year = {
+	value = ztr_space_launch_capacity
+	multiply = ztr_space_launch_price_factor
 }
 
 # Country scope: satellites in whole numbers, for the yield of the spaceport and its texts
@@ -150,7 +189,7 @@ ztr_space_satellites_whole = {
 }
 
 # Country scope: points of the modifiers of je_space_age (SP53, SP57). Satellite services: -100% with an empty sky,
-# then +100% for every satellite after the first, so the yield is 10 per level and satellite
+# then one point for every satellite after the first, so the yield is 1 per level and satellite
 ztr_space_empty_sky_scale = {
 	value = 0
 	if = {
@@ -163,21 +202,24 @@ ztr_space_constellation_scale = {
 	subtract = 1
 	min = 0
 }
-# Services: points of coverage
-ztr_space_services_scale = {
-	value = ztr_space_service_points
-	min = 0
-}
 
-# Texts: the same in percent
-ztr_space_coverage_pct = {
+# Country scope: observation and navigation services while our market gets satellite services without a shortage (SP61)
+ztr_space_services_scale = {
 	value = 0
 	if = {
-		limit = { has_variable = ztr_space_coverage }
-		value = var:ztr_space_coverage
-		multiply = 100
+		limit = {
+			market ?= {
+				mg:satellite_services ?= {
+					market_goods_sell_orders > 0
+					NOT = { market_goods_shortage_ratio > 0 }
+				}
+			}
+		}
+		value = 100
 	}
 }
+
+# Texts
 ztr_space_satellites_shown = {
 	value = 0
 	if = {
@@ -185,51 +227,22 @@ ztr_space_satellites_shown = {
 		value = var:ztr_space_satellites
 	}
 }
-
-# Texts: lines of ztr_space_coverage_tt, satellites after the next ztr_space_satellites_yearly
-ztr_space_satellites_launched_next = {
-	value = 0
-	if = {
-		limit = { has_variable = ztr_space_satellite_done }
-		value = ztr_space_launches_per_year
-	}
-}
 ztr_space_satellites_lost_next = {
 	value = ztr_space_satellites_shown
-	add = ztr_space_satellites_launched_next
+	add = ztr_space_launches_per_year
 	multiply = -0.12
 }
-ztr_space_satellites_needed_pop = {
-	value = ztr_space_satellites_needed
-	subtract = 20
+ztr_space_launch_rate_levels = {
+	value = ztr_space_launch_rate
+	multiply = ztr_spaceport_level
 }
-
-# Texts: lines of ztr_space_coverage_tt, in percent
-ztr_space_own_coverage_pct = {
-	value = 0
-	if = {
-		limit = { has_variable = ztr_space_own_coverage }
-		value = var:ztr_space_own_coverage
-		multiply = 100
-	}
-}
-ztr_space_leader_coverage_pct = {
-	value = 0
-	if = {
-		limit = {
-			exists = power_bloc
-			power_bloc = {
-				power_bloc_leader = { has_variable = ztr_space_own_coverage }
-			}
-		}
-		value = power_bloc.power_bloc_leader.var:ztr_space_own_coverage
-		multiply = 100
-	}
+ztr_space_launch_price_cut = {
+	value = ztr_space_launch_price_factor
+	subtract = 1
 }
 
 # Texts: satellite services a fully staffed spaceport yields a week with a method of pmg_spaceport_satellites
 ztr_space_services_output = {
 	value = ztr_space_satellites_whole
 	multiply = ztr_spaceport_level
-	multiply = 10
 }
