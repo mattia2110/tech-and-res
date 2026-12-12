@@ -1886,12 +1886,12 @@ ztr_patent_set_active_sectors = {
 	set_variable = { name = ztr_patent_active_1 value = 0 }
 	set_variable = { name = ztr_patent_active_2 value = 0 }
 	if = {
-		limit = { OR = { is_researching_technology = stealth_technology } }
+		limit = { OR = { is_researching_technology = space_rocketery is_researching_technology = stealth_technology } }
 		set_variable = { name = ztr_patent_active_1 value = 9 }
 		set_variable = { name = ztr_patent_active_2 value = 2 }
 	}
 	else_if = {
-		limit = { OR = { is_researching_technology = astronautics is_researching_technology = awacs is_researching_technology = civil_drones is_researching_technology = military_uav is_researching_technology = satellites is_researching_technology = space_rocketery } }
+		limit = { OR = { is_researching_technology = astronautics is_researching_technology = awacs is_researching_technology = civil_drones is_researching_technology = military_uav is_researching_technology = satellites } }
 		set_variable = { name = ztr_patent_active_1 value = 9 }
 		set_variable = { name = ztr_patent_active_2 value = 12 }
 	}
@@ -2346,6 +2346,7 @@ ztr_programme_rank_all = {
 		remove_variable = ztr_programme_rank_thermo
 		remove_variable = ztr_programme_rank_reactor
 		remove_variable = ztr_programme_rank_fusion
+		remove_variable = ztr_programme_rank_space
 	}
 	set_global_variable = { name = ztr_programme_rank_counter value = 0 }
 	ordered_country = {
@@ -2409,6 +2410,22 @@ ztr_programme_rank_all = {
 			limit = { global_var:ztr_programme_rank_counter < 20 }
 			change_global_variable = { name = ztr_programme_rank_counter add = 1 }
 			set_variable = { name = ztr_programme_rank_fusion value = global_var:ztr_programme_rank_counter }
+		}
+	}
+	set_global_variable = { name = ztr_programme_rank_counter value = 0 }
+	ordered_country = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			ztr_programme_score_space > 0
+		}
+		order_by = ztr_programme_score_space
+		min = 0
+		max = 20
+		check_range_bounds = no
+		if = {
+			limit = { global_var:ztr_programme_rank_counter < 20 }
+			change_global_variable = { name = ztr_programme_rank_counter add = 1 }
+			set_variable = { name = ztr_programme_rank_space value = global_var:ztr_programme_rank_counter }
 		}
 	}
 	remove_global_variable = ztr_programme_rank_counter

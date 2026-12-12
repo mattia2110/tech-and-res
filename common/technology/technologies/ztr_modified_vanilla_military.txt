@@ -2,20 +2,53 @@
 
 # Era 2
 
-INJECT:electric_telegraph = {
+# REPLACE, not INJECT: an injected era or category is added to the vanilla one and breaks the tree
+REPLACE:electric_telegraph = {
 	era = era_2
+	texture = "gfx/interface/icons/invention_icons/electrical_telegraph.dds"
+	category = military
+
+	modifier = {
+		country_war_support_casualties_mult = -0.25
+	}
+
+	unlocking_technologies = {
+		logistics
+	}
+
+	ai_weight = {
+		value = 1
+
+		if = {
+			limit = {
+				has_strategy = ai_strategy_unify_germany
+			}
+			add = 8
+		}
+	}
 }
 
 # Era 3
 
 # Era 4
 
-INJECT:zeppelins = {
+REPLACE:zeppelins = {
+	era = era_4
+	texture = "gfx/interface/icons/invention_icons/zeppelins.dds"
 	category = military #Morgenröte: changed the category from society
-	
+
+	modifier = {
+		state_market_access_price_impact = 0.05
+	}
+
 	unlocking_technologies = {
 		curtiss_early_aviation_tech #Morgenröte: Added this tech as trigger
 		wargaming #Morgenröte: switched from steel_frame_buildings to this
+	}
+
+	ai_weight = {
+		value = 1
+		multiply = ztr_patent_ai_tech_zeppelins # patents: strong sectors first (ztr_modern_research)
 	}
 }
 

@@ -164,7 +164,7 @@ ztr_research_agreement_declined_effect = {
 fusion_reactor_add_progress = {
 	change_variable = {
 		name = fusion_reactor_var
-		add = ztr_programme_progress_fusion
+		add = { value = ztr_programme_progress_fusion multiply = 25 min = 200 } # ZTR_FAST_TEST
 	}
 }
 
@@ -179,7 +179,7 @@ nuclear_development_add_progress = {
 		}
 		change_variable = {
 			name = nuclear_development_var
-			add = ztr_programme_progress_atomic
+			add = { value = ztr_programme_progress_atomic multiply = 25 min = 200 } # ZTR_FAST_TEST
 		}
 		if = {
 			limit = {
@@ -201,7 +201,7 @@ thermonuclear_development_add_progress = {
 		}
 		change_variable = {
 			name = thermonuclear_development_var
-			add = ztr_programme_progress_thermo
+			add = { value = ztr_programme_progress_thermo multiply = 25 min = 200 } # ZTR_FAST_TEST
 		}
 		if = {
 			limit = {
@@ -216,14 +216,23 @@ thermonuclear_development_add_progress = {
 nuclear_power_add_progress = {
 	change_variable = {
 		name = ztr_nuclear_power_var
-		add = ztr_programme_progress_reactor
+		add = { value = ztr_programme_progress_reactor multiply = 25 min = 200 } # ZTR_FAST_TEST
 	}
 }
 
-# Abandonment keeps the eight year launch cooldown and diplomatic consequences.
-ztr_abandon_nuclear_weapons_program = {
+# Modern national electricity system, a stage of the Research Center (K8): electrical patents, ztr_modern_grid_monthly
+modern_grid_add_progress = {
+	change_variable = { name = ztr_modern_grid_var add = 10 } # ZTR_FAST_TEST
+}
+
+# A stage given up from its journal entry: the centre waits 2 years before the next one (K5)
+ztr_rc_stage_abandon_wait = {
+	set_variable = { name = ztr_research_center_cooldown months = 1 } # ZTR_FAST_TEST
+}
+
+# Stops the nuclear weapons programme and keeps its progress (P9): given up, or no longer valid
+ztr_stop_nuclear_weapons_program = {
 	remove_variable = nuclear_program_started
-	remove_variable = nuclear_development_var
 	if = {
 		limit = {
 			NOT = { has_modifier = nuclear_capability }
@@ -235,23 +244,31 @@ ztr_abandon_nuclear_weapons_program = {
 	}
 }
 
-# Abandons the thermonuclear programme. The infamy and relation hits taken when it
-# was launched are not reverted.
-ztr_abandon_thermonuclear_weapons_program = {
+# Dismantles the nuclear weapons programme with its progress (IAEA, arsenal lost). Diplomatic consequences stay
+ztr_abandon_nuclear_weapons_program = {
+	ztr_stop_nuclear_weapons_program = yes
+	remove_variable = nuclear_development_var
+}
+
+# Stops the thermonuclear programme and keeps its progress (P9). Infamy and relations taken at launch stay
+ztr_stop_thermonuclear_weapons_program = {
 	remove_variable = thermonuclear_program_started
+}
+
+# Dismantles the thermonuclear programme with its progress (arsenal lost)
+ztr_abandon_thermonuclear_weapons_program = {
+	ztr_stop_thermonuclear_weapons_program = yes
 	remove_variable = thermonuclear_development_var
 }
 
-# Abandons the civil nuclear power programme. Nothing else was spent to start it.
-ztr_abandon_nuclear_power_program = {
+# Stops the civil nuclear power programme and keeps its progress (P9)
+ztr_stop_nuclear_power_program = {
 	remove_variable = ztr_nuclear_power_program_started
-	remove_variable = ztr_nuclear_power_var
 }
 
-# Abandons the fusion programme. fusion_reactor_var doubles as the started marker
-# for this one, so removing it is the whole reset.
-ztr_abandon_fusion_reactor_program = {
-	remove_variable = fusion_reactor_var
+# Stops the fusion programme and keeps its progress (P9)
+ztr_stop_fusion_reactor_program = {
+	remove_variable = ztr_fusion_programme_started
 }
 
 # Shared acquisition path for a completed test or a recovered tested arsenal.

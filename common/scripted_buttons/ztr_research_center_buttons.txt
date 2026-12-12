@@ -42,22 +42,8 @@ ztr_start_nuclear_weapons_program_button = {
 		}
 		# THIS is not in the midst of a revolution
 		has_revolution = no
-		# Projects cannot overlap, even after the launch cooldown expires.
-		custom_tooltip = {
-			text = ztr_research_center_project_available_tt
-			NOR = {
-				has_journal_entry = je_develop_nuclear_weapons
-				has_journal_entry = je_develop_thermonuclear_weapons
-				has_journal_entry = je_nuclear_power_program
-				has_journal_entry = je_fusion_reactor_research
-			}
-		}
-		custom_tooltip = {
-			text = ztr_research_center_cooldown_tt
-			NOT = {
-				has_variable = ztr_research_center_cooldown
-			}
-		}
+		# One stage at a time across all mechanics, 2 years after a stage given up (K5)
+		ztr_rc_can_start_stage = yes
 		# Programme dismantled at the request of the IAEA
 		custom_tooltip = {
 			text = ztr_un_iaea_program_ban_tt
@@ -67,11 +53,6 @@ ztr_start_nuclear_weapons_program_button = {
 		}
 	}
 	effect = {
-		# Locks the other Research Center programmes for eight years.
-		set_variable = {
-			name = ztr_research_center_cooldown
-			years = 8
-		}
 		#Mark country as having started a nuclear program
 		set_variable = nuclear_program_started
 		#Add JE
@@ -177,29 +158,10 @@ ztr_develop_thermonuclear_weapons_button = {
 		}
 		#THIS is not in the midst of a revolution
 		has_revolution = no
-		# Projects cannot overlap, even after the launch cooldown expires.
-		custom_tooltip = {
-			text = ztr_research_center_project_available_tt
-			NOR = {
-				has_journal_entry = je_develop_nuclear_weapons
-				has_journal_entry = je_develop_thermonuclear_weapons
-				has_journal_entry = je_nuclear_power_program
-				has_journal_entry = je_fusion_reactor_research
-			}
-		}
-		custom_tooltip = {
-			text = ztr_research_center_cooldown_tt
-			NOT = {
-				has_variable = ztr_research_center_cooldown
-			}
-		}
+		# One stage at a time across all mechanics, 2 years after a stage given up (K5)
+		ztr_rc_can_start_stage = yes
 	}
 	effect = {
-		# Locks the other Research Center programmes for eight years.
-		set_variable = {
-			name = ztr_research_center_cooldown
-			years = 8
-		}
 		#Mark country as having started a nuclear program
 		set_variable = thermonuclear_program_started
 		#Add JE
@@ -284,32 +246,15 @@ ztr_fusion_reactor_button = {
 		has_research_center = yes
 		produced_bureaucracy > 2500
 		has_technology_researched = smart_energy_grid
-		# Projects cannot overlap, even after the launch cooldown expires.
-		custom_tooltip = {
-			text = ztr_research_center_project_available_tt
-			NOR = {
-				has_journal_entry = je_develop_nuclear_weapons
-				has_journal_entry = je_develop_thermonuclear_weapons
-				has_journal_entry = je_nuclear_power_program
-				has_journal_entry = je_fusion_reactor_research
-			}
-		}
-		custom_tooltip = {
-			text = ztr_research_center_cooldown_tt
-			NOT = {
-				has_variable = ztr_research_center_cooldown
-			}
-		}
+		# One stage at a time across all mechanics, 2 years after a stage given up (K5)
+		ztr_rc_can_start_stage = yes
 	}
 	effect = {
-		# Locks the other Research Center programmes for eight years.
-		set_variable = {
-			name = ztr_research_center_cooldown
-			years = 8
-		}
-		set_variable = {
-			name = fusion_reactor_var
-			value = 0
+		set_variable = ztr_fusion_programme_started
+		# Progress of a programme given up is kept (P9)
+		if = {
+			limit = { NOT = { has_variable = fusion_reactor_var } }
+			set_variable = { name = fusion_reactor_var value = 0 }
 		}
 		add_journal_entry = {
 			type = je_fusion_reactor_research
@@ -382,29 +327,10 @@ ztr_nuclear_power_program_button = {
 		is_subject = no
 		# THIS is not broke
 		in_default = no
-		# Projects cannot overlap, even after the launch cooldown expires.
-		custom_tooltip = {
-			text = ztr_research_center_project_available_tt
-			NOR = {
-				has_journal_entry = je_develop_nuclear_weapons
-				has_journal_entry = je_develop_thermonuclear_weapons
-				has_journal_entry = je_nuclear_power_program
-				has_journal_entry = je_fusion_reactor_research
-			}
-		}
-		custom_tooltip = {
-			text = ztr_research_center_cooldown_tt
-			NOT = {
-				has_variable = ztr_research_center_cooldown
-			}
-		}
+		# One stage at a time across all mechanics, 2 years after a stage given up (K5)
+		ztr_rc_can_start_stage = yes
 	}
 	effect = {
-		# Locks the other Research Center programmes for eight years.
-		set_variable = {
-			name = ztr_research_center_cooldown
-			years = 8
-		}
 		set_variable = ztr_nuclear_power_program_started
 		add_journal_entry = {
 			type = je_nuclear_power_program
@@ -449,10 +375,131 @@ ztr_nuclear_power_program_button = {
 	}
 }
 
+# National electricity system, two stages of the Research Center (K8): without a center there is no conversion
+ztr_national_electric_system_button = {
+	name = "ztr_national_electric_system_button"
+	desc = "ztr_national_electric_system_button_desc"
+	visible = {
+		has_technology_researched = national_power_grid
+		has_law_or_variant = law_type:law_no_national_electric_system
+		NOT = {
+			has_journal_entry = je_national_electric_system
+		}
+	}
+	possible = {
+		has_research_center = yes
+		ztr_rc_can_start_stage = yes
+	}
+	effect = {
+		set_variable = national_electric_system_started
+		add_journal_entry = {
+			type = je_national_electric_system
+		}
+	}
+	ai_chance = {
+		value = 100
+		if = {
+			limit = {
+				scaled_debt < 0.25 # Not too much debt, this
+			}
+			multiply = 0.1
+		}
+	}
+}
+
+# Modernization: goal from population and states, pace from electrical patents (je_modern_national_electric_system)
+ztr_modern_national_electric_system_button = {
+	name = "ztr_modern_national_electric_system_button"
+	desc = "ztr_modern_national_electric_system_button_desc"
+	visible = {
+		has_technology_researched = high_voltage_transmission
+		has_law_or_variant = law_type:law_national_electric_system
+		NOT = {
+			has_journal_entry = je_modern_national_electric_system
+		}
+	}
+	possible = {
+		has_research_center = yes
+		ztr_rc_can_start_stage = yes
+	}
+	effect = {
+		set_variable = ztr_modern_grid_started
+		# Progress of a stage given up is kept (P9)
+		if = {
+			limit = { NOT = { has_variable = ztr_modern_grid_var } }
+			set_variable = { name = ztr_modern_grid_var value = 0 }
+		}
+		add_journal_entry = {
+			type = je_modern_national_electric_system
+		}
+	}
+	ai_chance = {
+		value = 100
+		if = {
+			limit = {
+				scaled_debt < 0.25 # Not too much debt, this
+			}
+			multiply = 0.1
+		}
+	}
+}
+
+# Space programme entry (ztr_space SP1, SP6): civil space law, the panel and the site of the spaceport. Not a stage
+ztr_space_programme_button = {
+	name = "ztr_space_programme_button"
+	desc = "ztr_space_programme_button_desc"
+	visible = {
+		has_technology_researched = space_rocketery
+		NOT = {
+			has_variable = ztr_space_programme
+		}
+		is_revolutionary = no
+		is_secessionist = no
+	}
+	possible = {
+		has_research_center = yes
+		in_default = no
+		any_scope_state = {
+			ztr_state_can_host_spaceport = yes
+		}
+	}
+	effect = {
+		set_variable = ztr_space_programme
+		set_global_variable = ztr_space_age
+		activate_law = law_type:law_civil_space
+		trigger_event = {
+			id = ztr_space.1
+			popup = yes
+		}
+	}
+	# Superpowers, or the top 5 of the space sector group (SP26)
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					has_modifier = ztr_superpower
+					ztr_programme_top5_space = yes
+				}
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				OR = {
+					is_diplomatic_play_committed_participant = yes
+					is_at_war = yes
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
 # --- Abandon buttons ---------------------------------------------------------
-# One per programme journal entry, not on the Research Center panel itself. Each
-# clears its programme's variables, which makes the journal entry's invalid trigger
-# fire and the entry disappear silently. Safe to press in any state.
+# One per stage journal entry, not on the Research Center panel itself. Each removes
+# the stage's started marker, which fires the journal entry's invalid outcome; the
+# progress is kept (P9) and the centre waits 2 years before the next stage (K5).
 
 ztr_abandon_nuclear_weapons_program_button = {
 	name = "ztr_abandon_program_button"
@@ -466,7 +513,8 @@ ztr_abandon_nuclear_weapons_program_button = {
 		always = yes
 	}
 	effect = {
-		ztr_abandon_nuclear_weapons_program = yes
+		ztr_stop_nuclear_weapons_program = yes
+		ztr_rc_stage_abandon_wait = yes
 	}
 	ai_chance = {
 		value = 0
@@ -485,7 +533,8 @@ ztr_abandon_thermonuclear_weapons_program_button = {
 		always = yes
 	}
 	effect = {
-		ztr_abandon_thermonuclear_weapons_program = yes
+		ztr_stop_thermonuclear_weapons_program = yes
+		ztr_rc_stage_abandon_wait = yes
 	}
 	ai_chance = {
 		value = 0
@@ -504,7 +553,8 @@ ztr_abandon_nuclear_power_program_button = {
 		always = yes
 	}
 	effect = {
-		ztr_abandon_nuclear_power_program = yes
+		ztr_stop_nuclear_power_program = yes
+		ztr_rc_stage_abandon_wait = yes
 	}
 	ai_chance = {
 		value = 0
@@ -523,7 +573,48 @@ ztr_abandon_fusion_reactor_program_button = {
 		always = yes
 	}
 	effect = {
-		ztr_abandon_fusion_reactor_program = yes
+		ztr_stop_fusion_reactor_program = yes
+		ztr_rc_stage_abandon_wait = yes
+	}
+	ai_chance = {
+		value = 0
+	}
+}
+
+ztr_abandon_national_electric_system_button = {
+	name = "ztr_abandon_program_button"
+	desc = "ztr_abandon_national_electric_system_button_desc"
+	# Players only. The AI has no way to judge a sunk cost and would only ever use
+	# this to undo its own decisions.
+	visible = {
+		is_ai = no
+	}
+	possible = {
+		always = yes
+	}
+	effect = {
+		remove_variable = national_electric_system_started
+		ztr_rc_stage_abandon_wait = yes
+	}
+	ai_chance = {
+		value = 0
+	}
+}
+
+ztr_abandon_modern_national_electric_system_button = {
+	name = "ztr_abandon_program_button"
+	desc = "ztr_abandon_modern_national_electric_system_button_desc"
+	# Players only. The AI has no way to judge a sunk cost and would only ever use
+	# this to undo its own decisions.
+	visible = {
+		is_ai = no
+	}
+	possible = {
+		always = yes
+	}
+	effect = {
+		remove_variable = ztr_modern_grid_started
+		ztr_rc_stage_abandon_wait = yes
 	}
 	ai_chance = {
 		value = 0

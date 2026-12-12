@@ -99,6 +99,33 @@ has_fusion_reactor_target = {
 	}
 }
 
+# A Research Center stage is under way: one at a time across all mechanics (ztr_modern_research_plus K5).
+# A new stage journal entry goes in this list
+ztr_rc_stage_in_progress = {
+	OR = {
+		has_journal_entry = je_develop_nuclear_weapons
+		has_journal_entry = je_develop_thermonuclear_weapons
+		has_journal_entry = je_nuclear_power_program
+		has_journal_entry = je_fusion_reactor_research
+		has_journal_entry = je_national_electric_system
+		has_journal_entry = je_modern_national_electric_system
+		# Space stages by their marker: a skeleton journal entry activates up to 14 days later
+		ztr_space_any_stage_started = yes
+	}
+}
+
+# A stage button can start: no stage under way, no stage given up in the last 2 years
+ztr_rc_can_start_stage = {
+	custom_tooltip = {
+		text = ztr_research_center_project_available_tt
+		ztr_rc_stage_in_progress = no
+	}
+	custom_tooltip = {
+		text = ztr_research_center_cooldown_tt
+		NOT = { has_variable = ztr_research_center_cooldown }
+	}
+}
+
 # Research center site, same for every rank: urban center 15+ and a university
 ztr_state_can_host_research_center = {
 	is_incorporated = yes

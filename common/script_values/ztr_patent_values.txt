@@ -2930,6 +2930,126 @@ ztr_programme_part_fusion_chemical = {
 	min = 0
 }
 
+# Space Programme
+ztr_programme_score_space = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_patent_pos_military }
+		add = { value = var:ztr_patent_pos_military multiply = 0.25 }
+	}
+	if = {
+		limit = { has_variable = ztr_patent_pos_mechanical }
+		add = { value = var:ztr_patent_pos_mechanical multiply = 0.25 }
+	}
+	if = {
+		limit = { has_variable = ztr_patent_pos_chemical }
+		add = { value = var:ztr_patent_pos_chemical multiply = 0.2 }
+	}
+	if = {
+		limit = { has_variable = ztr_patent_pos_metallurgy }
+		add = { value = var:ztr_patent_pos_metallurgy multiply = 0.2 }
+	}
+	if = {
+		limit = { has_variable = ztr_patent_pos_aerospace }
+		add = { value = var:ztr_patent_pos_aerospace multiply = 0.1 }
+	}
+}
+
+ztr_programme_pace_space = {
+	value = ztr_programme_score_space
+	multiply = 4
+	divide = ztr_patent_position_bonus
+	min = 1
+}
+
+# Monthly progress of the programme JE: pace, then the multipliers of PROGRAMME_MULTIPLIERS
+ztr_programme_progress_space = {
+	value = ztr_programme_pace_space
+}
+
+# JE text: pace before the minimum, to a tenth
+ztr_programme_base_space = {
+	value = ztr_programme_score_space
+	multiply = 4
+	divide = ztr_patent_position_bonus
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+# JE text: what the minimum of 1 adds
+ztr_programme_floor_space = {
+	value = 1
+	subtract = ztr_programme_base_space
+	min = 0
+}
+
+# JE text: part of military, to a tenth
+ztr_programme_part_space_military = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_patent_pos_military }
+		value = var:ztr_patent_pos_military
+		multiply = 1
+		divide = ztr_patent_position_bonus
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+# JE text: part of mechanical, to a tenth
+ztr_programme_part_space_mechanical = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_patent_pos_mechanical }
+		value = var:ztr_patent_pos_mechanical
+		multiply = 1
+		divide = ztr_patent_position_bonus
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+# JE text: part of chemical, to a tenth
+ztr_programme_part_space_chemical = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_patent_pos_chemical }
+		value = var:ztr_patent_pos_chemical
+		multiply = 0.8
+		divide = ztr_patent_position_bonus
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+# JE text: part of metallurgy, to a tenth
+ztr_programme_part_space_metallurgy = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_patent_pos_metallurgy }
+		value = var:ztr_patent_pos_metallurgy
+		multiply = 0.8
+		divide = ztr_patent_position_bonus
+	}
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+# JE text: part of aerospace, the rest of the base so the parts add up
+ztr_programme_part_space_aerospace = {
+	value = ztr_programme_base_space
+	subtract = ztr_programme_part_space_military
+	subtract = ztr_programme_part_space_mechanical
+	subtract = ztr_programme_part_space_chemical
+	subtract = ztr_programme_part_space_metallurgy
+	min = 0
+}
+
 # Country scope: last raw patents without the focus multipliers; the AI focus choice runs before the scan
 ztr_patent_unfocused_total = {
 	value = 0
@@ -7487,8 +7607,8 @@ ztr_patent_ai_tech_space_rocketery = {
 				add = var:ztr_patent_pos_aerospace
 			}
 			if = {
-				limit = { has_variable = ztr_patent_pos_electronics_advanced }
-				add = var:ztr_patent_pos_electronics_advanced
+				limit = { has_variable = ztr_patent_pos_chemical }
+				add = var:ztr_patent_pos_chemical
 			}
 			divide = 2
 			divide = ztr_patent_position_bonus

@@ -422,13 +422,14 @@ jet_aviation = {
 space_rocketery = {
 	# Unlocks Rocket artillery
 	# Unlocks Astronautics
-	era = era_7
+	era = era_6
 	texture = "gfx/interface/icons/invention_icons/space_rocketery.dds"
 	category = military
 	
 	modifier = {
 		# increased oil consumption
 		# increased recon/scouting/go fast
+		state_building_spaceport_max_level_add = 1 # level of the space stages it opens (ztr_space SP46)
 	}
 	
 	unlocking_technologies = {	
@@ -442,6 +443,11 @@ space_rocketery = {
 				has_variable = ztr_bolshevik_ideology_var
 			}
 			add = 1
+		}
+		# A space programme researches its blueprints first (ztr_space SP33)
+		if = {
+			limit = { has_variable = ztr_space_programme }
+			multiply = 3
 		}
 		multiply = ztr_patent_ai_tech_space_rocketery # patents: strong sectors first (ztr_modern_research)
 	}
@@ -568,7 +574,7 @@ helicopters = {
 
 radar = {
 	# unlocks radar
-	era = era_7
+	era = era_6
 	texture = "gfx/interface/icons/invention_icons/radar.dds"
 	category = military
 
@@ -708,6 +714,7 @@ satellites = {
 
 	modifier = {
 		increase_nuclear_strike_defence_bool_tt = yes
+		state_building_spaceport_max_level_add = 1 # level of the space stages it opens (ztr_space SP46)
 	}
 	
 	unlocking_technologies = {	
@@ -722,6 +729,11 @@ satellites = {
 				has_variable = ztr_bolshevik_ideology_var
 			}
 			add = 1
+		}
+		# A space programme researches its blueprints first (ztr_space SP33)
+		if = {
+			limit = { has_variable = ztr_space_programme }
+			multiply = 3
 		}
 		multiply = ztr_patent_ai_tech_satellites # patents: strong sectors first (ztr_modern_research)
 	}
@@ -987,12 +999,13 @@ high_performance_apparel = {
 }
 
 astronautics = {
-	era = era_8
+	era = era_7
 	texture = "gfx/interface/icons/invention_icons/astronautics.dds"
 	category = military
 	
+	# The prestige moved to the space stages (ztr_space SP31, K11)
 	modifier = {
-		country_prestige_mult = 0.1
+		state_building_spaceport_max_level_add = 3 # level of the space stages it opens (ztr_space SP46)
 	}
 	
 	unlocking_technologies = {	
@@ -1008,6 +1021,11 @@ astronautics = {
 				has_variable = ztr_bolshevik_ideology_var
 			}
 			add = 1
+		}
+		# A space programme researches its blueprints first (ztr_space SP33)
+		if = {
+			limit = { has_variable = ztr_space_programme }
+			multiply = 3
 		}
 		multiply = ztr_patent_ai_tech_astronautics # patents: strong sectors first (ztr_modern_research)
 	}

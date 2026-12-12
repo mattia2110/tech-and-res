@@ -1,0 +1,47 @@
+﻿# Space programme (ztr_space)
+
+# State scope: may receive the spaceport site
+ztr_state_can_host_spaceport = {
+	is_incorporated = yes
+}
+
+# State scope: holds a finished spaceport, also while it expands
+ztr_state_has_working_spaceport = {
+	any_scope_building = {
+		is_building_type = building_spaceport
+		OR = {
+			is_under_construction = no
+			occupancy > 0
+		}
+	}
+}
+
+# Country scope: the spaceport lacks no input
+ztr_spaceport_supplied = {
+	any_scope_state = {
+		any_scope_building = {
+			is_building_type = building_spaceport
+			building_has_goods_shortage = no
+		}
+	}
+}
+
+# Country scope: the spaceport is at least half staffed and lacks no input
+ztr_spaceport_ready = {
+	any_scope_state = {
+		any_scope_building = {
+			is_building_type = building_spaceport
+			occupancy >= 0.5
+			building_has_goods_shortage = no
+		}
+	}
+}
+
+# Country scope: a spaceport built or under construction
+ztr_has_spaceport_or_construction = {
+	any_scope_state = {
+		any_scope_building = {
+			is_building_type = building_spaceport
+		}
+	}
+}

@@ -203,3 +203,123 @@ pm_un_headquarters = {
 		}
 	}
 }
+
+# Spaceport (ztr_space SP45): the same value of inputs per level (25,050 at base price) and half the staff at each
+# innovation; the stages need levels, not methods
+
+# Launch teams at their consoles
+pm_spaceport_rocket_range = {
+	texture = "gfx/interface/icons/production_method_icons/space_rocket.dds"
+
+	unlocking_technologies = {
+		space_rocketery
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_space_assets_add = 100 #20000
+			goods_input_light_fuel_add = 50 #3500
+			goods_input_electricity_add = 25 #750
+			goods_input_electroniccomponents_add = 10 #800
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 4000
+			building_employment_engineers_add = 4000
+			building_employment_academics_add = 2000
+		}
+	}
+}
+
+# Countdown run by computers
+pm_spaceport_computerized_range = {
+	texture = "gfx/interface/icons/production_method_icons/pm_computerized_research_center.dds"
+
+	unlocking_technologies = {
+		computer
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_space_assets_add = 100 #20000
+			goods_input_light_fuel_add = 35 #2450
+			goods_input_electricity_add = 22 #660
+			goods_input_electroniccomponents_add = 5 #400
+			goods_input_computer_add = 11 #1540
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 2000
+			building_employment_academics_add = 1000
+		}
+	}
+}
+
+# Checks and recovery by robots and AI
+pm_spaceport_automated_range = {
+	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds"
+
+	unlocking_technologies = {
+		machine_learning
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_space_assets_add = 100 #20000
+			goods_input_light_fuel_add = 35 #2450
+			goods_input_electricity_add = 20 #600
+			goods_input_computer_add = 5 #700
+			goods_input_robotics_add = 10 #1000
+			goods_input_ai_systems_add = 10 #300
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = 500
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1000
+			building_employment_academics_add = 500
+		}
+	}
+}
+
+# Spaceport, satellites (ztr_space SP55-SP56): the same yield per level, cheaper with heavier launchers; the
+# satellites in orbit multiply it (ztr_space_constellation)
+
+pm_spaceport_no_satellite_operations = {
+	texture = "gfx/interface/icons/production_method_icons/no_mobile_network.dds"
+}
+
+pm_spaceport_satellite_operations = {
+	texture = "gfx/interface/icons/production_method_icons/satellites.dds"
+
+	unlocking_technologies = {
+		satellites
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_space_assets_add = 400 #80000
+			goods_input_light_fuel_add = 100 #7000
+			goods_output_satellite_services_add = 10 #2000 per satellite
+		}
+	}
+}
+
+pm_spaceport_heavy_launchers = {
+	texture = "gfx/interface/icons/production_method_icons/probes.dds"
+
+	unlocking_technologies = {
+		astronautics
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_space_assets_add = 300 #60000
+			goods_input_light_fuel_add = 100 #7000
+			goods_output_satellite_services_add = 10 #2000 per satellite
+		}
+	}
+}

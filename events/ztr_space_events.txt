@@ -1,0 +1,74 @@
+﻿namespace = ztr_space
+
+# Site of the spaceport: the three best incorporated states by latitude band and coast (SP25).
+# Fired by ztr_space_programme_button, and by je_space_programme when site and spaceport are lost
+ztr_space.1 = {
+	type = country_event
+	title = ztr_space.1.t
+	desc = ztr_space.1.d
+	flavor = ztr_space.1.f
+	placement = scope:ztr_spaceport_site_1
+	event_image = {
+		video = "ztr_spaceport_site"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	duration = 3
+	trigger = {
+		has_variable = ztr_space_programme
+	}
+	immediate = {
+		ordered_scope_state = {
+			limit = { ztr_state_can_host_spaceport = yes }
+			order_by = ztr_spaceport_site_score
+			position = 0
+			check_range_bounds = no
+			save_scope_as = ztr_spaceport_site_1
+		}
+		ordered_scope_state = {
+			limit = { ztr_state_can_host_spaceport = yes }
+			order_by = ztr_spaceport_site_score
+			position = 1
+			check_range_bounds = no
+			save_scope_as = ztr_spaceport_site_2
+		}
+		ordered_scope_state = {
+			limit = { ztr_state_can_host_spaceport = yes }
+			order_by = ztr_spaceport_site_score
+			position = 2
+			check_range_bounds = no
+			save_scope_as = ztr_spaceport_site_3
+		}
+	}
+	option = {
+		name = ztr_space.1.a
+		default_option = yes
+		trigger = { exists = scope:ztr_spaceport_site_1 }
+		scope:ztr_spaceport_site_1 = {
+			add_modifier = { name = ztr_spaceport_site }
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = ztr_space.1.b
+		trigger = { exists = scope:ztr_spaceport_site_2 }
+		scope:ztr_spaceport_site_2 = {
+			add_modifier = { name = ztr_spaceport_site }
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = ztr_space.1.c
+		trigger = { exists = scope:ztr_spaceport_site_3 }
+		scope:ztr_spaceport_site_3 = {
+			add_modifier = { name = ztr_spaceport_site }
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}

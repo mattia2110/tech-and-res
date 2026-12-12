@@ -1,0 +1,258 @@
+﻿# SKELETONS (ztr_modern_research_plus skill, design.md section 10).
+# A save fixes its journal entry types at game start: these keys exist now, never activate,
+# and get their content when the mechanic is developed. Do not rename or remove a key.
+# The inactive instance exists for every country: add_journal_entry fails on it ("already has"),
+# so a skeleton is activated through is_shown_when_inactive and possible.
+
+# Advanced computing (ztr_copper_to_ai)
+je_advanced_computing = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_digital_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_integrated_circuit_research = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_digital_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_internet_research = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_digital_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_gpu_research = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_digital_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_transformer_research = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_digital_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_agi_research = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_digital_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_internet_connection = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_digital_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+# Space (ztr_space)
+# Panel of the country's space programme, opened by ztr_space_programme_button (ztr_space, phase B)
+je_space_programme = {
+	icon = "gfx/interface/icons/invention_icons/astronautics.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { has_variable = ztr_space_programme }
+	possible = { has_variable = ztr_space_programme }
+	# The stages run here (SP42): start, launch and give up, only the buttons of the moment are visible
+	scripted_button = ztr_space_rocket_button
+	scripted_button = ztr_space_satellite_button
+	scripted_button = ztr_space_crewed_orbit_button
+	scripted_button = ztr_space_moon_landing_button
+	scripted_button = ztr_space_launch_rocket_button
+	scripted_button = ztr_space_launch_satellite_button
+	scripted_button = ztr_space_launch_crewed_orbit_button
+	scripted_button = ztr_space_launch_moon_landing_button
+	scripted_button = ztr_space_abandon_rocket_button
+	scripted_button = ztr_space_abandon_satellite_button
+	scripted_button = ztr_space_abandon_crewed_orbit_button
+	scripted_button = ztr_space_abandon_moon_landing_button
+	# Chance of the stage under way against its ceiling (ztr_space_sync_launch_bar)
+	scripted_progress_bar = ztr_space_launch_bar
+	# Satellite coverage 0-100, refreshed yearly by ztr_space_country_coverage
+	scripted_progress_bar = ztr_space_coverage_bar
+	immediate = {
+		ztr_space_sync_coverage_bar = yes
+		ztr_space_sync_launch_bar = yes
+	}
+	on_monthly_pulse = {
+		effect = {
+			ztr_space_stages_monthly = yes
+		}
+	}
+	on_yearly_pulse = {
+		effect = {
+			# Site and spaceport lost (a state taken): a new site
+			if = {
+				limit = {
+					ztr_has_spaceport_or_construction = no
+					NOT = {
+						any_scope_state = { has_modifier = ztr_spaceport_site }
+					}
+					any_scope_state = { ztr_state_can_host_spaceport = yes }
+				}
+				trigger_event = { id = ztr_space.1 popup = yes }
+			}
+			# The AI does not always build monuments: the spaceport on its site
+			else_if = {
+				limit = {
+					is_ai = yes
+					ztr_has_spaceport_or_construction = no
+				}
+				random_scope_state = {
+					limit = { has_modifier = ztr_spaceport_site }
+					create_building = {
+						building = building_spaceport
+						level = 1
+					}
+				}
+			}
+			# ... and a level a year toward the next stage, as far as its technologies allow (SP47)
+			else_if = {
+				limit = {
+					is_ai = yes
+					ztr_spaceport_level > 0
+					ztr_spaceport_level < ztr_space_next_level
+				}
+				random_scope_state = {
+					limit = {
+						ztr_state_has_working_spaceport = yes
+						can_construct_building = building_spaceport
+					}
+					start_building_construction = building_spaceport
+				}
+			}
+		}
+	}
+	status_desc = je_space_programme_status
+	weight = 50
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	transferable = no
+}
+
+# The first three stages run in je_space_programme (SP42): asleep, can_deactivate closes them in older saves
+je_space_satellite = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	can_deactivate = yes
+}
+
+je_space_crewed_orbit = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	can_deactivate = yes
+}
+
+je_space_moon_landing = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	can_deactivate = yes
+}
+
+je_space_station = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_space_lunar_base = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_space_mars = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_space_asteroids = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_space_mercury = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+je_space_lunar_colony = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}
+
+# Panel of the space race, one for every country from the first space programme on (SP43): it carries the modifiers of
+# the satellite coverage (SP53), which differ by country, so it cannot be a contextless entry
+je_space_age = {
+	icon = "gfx/interface/icons/invention_icons/verrier_astro_physics_tech.dds"
+	group = je_group_space_age
+	activation_description = { always = yes }
+	is_shown_when_inactive = { has_global_variable = ztr_space_age }
+	possible = { has_global_variable = ztr_space_age }
+	# Points of each modifier, 0 when it does not apply
+	scaling_modifiers_while_active = {
+		modifier = ztr_space_empty_sky
+		value = ztr_space_empty_sky_scale
+	}
+	scaling_modifiers_while_active = {
+		modifier = ztr_space_constellation
+		value = ztr_space_constellation_scale
+	}
+	scaling_modifiers_while_active = {
+		modifier = ztr_space_services
+		value = ztr_space_services_scale
+	}
+	status_desc = je_space_age_status
+	weight = 40
+	transferable = no
+}
+
+# Global panel, kept as insurance
+je_digital_age = {
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	group = je_group_global_digital_age
+	activation_description = { always = yes }
+	should_be_involved = { always = no }
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+}

@@ -1,0 +1,75 @@
+namespace = ztr_space_test
+
+# TEST ONLY (ztr_space, phases B-D): remove after the in-game test, with its line in LOG.md
+
+# Research Center in the capital and the technologies of the space programme and the national grid
+ztr_space_test.1 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		add_technology_researched = verrier_modern_physics_tech
+		add_technology_researched = national_power_grid
+		add_technology_researched = high_voltage_transmission
+		add_technology_researched = rocketery
+		add_technology_researched = space_rocketery
+		add_technology_researched = radar
+		add_technology_researched = guided_missiles
+		add_technology_researched = satellites
+		add_technology_researched = astronautics
+		add_technology_researched = telecommunications
+		set_variable = ztr_has_research_center
+		capital = {
+			if = {
+				limit = {
+					NOT = { has_building = building_research_center }
+				}
+				create_building = {
+					building = building_research_center
+					level = 1
+				}
+			}
+		}
+	}
+}
+
+# The spaceport on the chosen site, built at once at the level of the Moon landing
+ztr_space_test.2 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		random_scope_state = {
+			limit = { has_modifier = ztr_spaceport_site }
+			create_building = {
+				building = building_spaceport
+				level = 5
+			}
+		}
+	}
+}
+
+# The yearly satellite pass now, for every country
+ztr_space_test.3 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		# Country modifiers of saves before they moved to je_space_age
+		every_country = {
+			remove_modifier = ztr_space_services
+		}
+		ztr_space_satellites_yearly = yes
+	}
+}
+
+# A space industry for the spaceport of the test: 40 levels in the capital
+ztr_space_test.4 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		capital = {
+			create_building = {
+				building = building_space_assets_industry
+				level = 40
+			}
+		}
+	}
+}

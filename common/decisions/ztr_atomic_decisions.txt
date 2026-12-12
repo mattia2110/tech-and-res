@@ -177,10 +177,16 @@ take_control_of_nuclear_arsenal_decision = {
 		is_revolutionary = no
 		is_secessionist = no
 		has_technology_researched = atomic_bomb
-		NOT = { has_variable = signed_nuclear_non_proliferation_treaty }
-		any_scope_state = {
-			has_variable = ztr_tested_nuclear_arsenal
-			any_scope_building = { ztr_is_operational_nuclear_silo = yes }
+		custom_tooltip = {
+			text = has_not_signed_nuclear_non_proliferation_treaty_tt
+			NOT = { has_variable = signed_nuclear_non_proliferation_treaty }
+		}
+		custom_tooltip = {
+			text = ztr_tested_arsenal_in_silo_tt
+			any_scope_state = {
+				has_variable = ztr_tested_nuclear_arsenal
+				any_scope_building = { ztr_is_operational_nuclear_silo = yes }
+			}
 		}
 		country_rank >= rank_value:major_power
 		custom_tooltip = {

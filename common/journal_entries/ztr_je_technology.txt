@@ -24,7 +24,7 @@ je_research_center = {
 			if = {
 				limit = { NOT = { has_variable = ztr_rc_patents_intro } }
 				set_variable = ztr_rc_patents_intro
-				trigger_event = { id = ztr_technology.25 days = 120 popup = yes }
+				trigger_event = { id = ztr_technology.25 days = 10 popup = yes } # ZTR_FAST_TEST
 			}
 		}
 	}
@@ -52,6 +52,9 @@ je_research_center = {
 	scripted_button = ztr_develop_thermonuclear_weapons_button
 	scripted_button = ztr_nuclear_power_program_button
 	scripted_button = ztr_fusion_reactor_button
+	scripted_button = ztr_national_electric_system_button
+	scripted_button = ztr_modern_national_electric_system_button
+	scripted_button = ztr_space_programme_button
 	scripted_button = ztr_patent_focus_button
 	scripted_progress_bar = ztr_rc_frontier_bar
 	# Shared research of the agreements and the Research Balance bar, refreshed monthly
@@ -220,7 +223,7 @@ je_research_center_site = {
 		value = root.var:research_center_var
 	}
 	goal_add_value = {
-		value = 24
+		value = 2 # ZTR_FAST_TEST
 	}
 	progressbar = yes
 	weight = 10
@@ -384,6 +387,19 @@ je_national_electric_system = {
 		}
 	}
 
+	# Given up from its button (K8): the stations built stay
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = { has_variable = national_electric_system_started }
+		}
+		effect = {
+			ztr_clear_national_electric_system_progress = yes
+		}
+	}
+	scripted_button = ztr_abandon_national_electric_system_button
+
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
@@ -408,6 +424,88 @@ je_national_electric_system = {
 	progressbar = yes
 }
 
+# Modern national electricity system, a stage of the Research Center (K8) opened by
+# ztr_modern_national_electric_system_button; goal from population and states, pace from electrical patents
+je_modern_national_electric_system = {
+	icon = "gfx/interface/icons/goods_icons/electrical_generation.dds"
+	group = je_group_research_center
+
+	activation_description = {
+		always = yes
+	}
+	possible = {
+		has_variable = ztr_modern_grid_started
+	}
+	immediate = {
+		# Progress of a stage given up is kept (P9)
+		if = {
+			limit = { NOT = { has_variable = ztr_modern_grid_var } }
+			set_variable = { name = ztr_modern_grid_var value = 0 }
+		}
+		# The goal is fixed when the stage first starts
+		if = {
+			limit = { NOT = { has_variable = ztr_modern_grid_goal_var } }
+			set_variable = { name = ztr_modern_grid_goal_var value = ztr_modern_grid_goal }
+		}
+	}
+	on_monthly_pulse = {
+		effect = {
+			modern_grid_add_progress = yes
+		}
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			scope:journal_entry = {
+				is_goal_complete = yes
+			}
+		}
+		effect = {
+			activate_law = law_type:law_modern_national_electric_system
+			remove_variable = ztr_modern_grid_var
+			remove_variable = ztr_modern_grid_goal_var
+			remove_variable = ztr_modern_grid_started
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = {
+					has_research_center = yes
+				}
+				NOT = {
+					has_law_or_variant = law_type:law_national_electric_system
+				}
+				# Given up from the journal entry's own button
+				NOT = {
+					has_variable = ztr_modern_grid_started
+				}
+			}
+		}
+		effect = {
+			# Progress kept (P9)
+			remove_variable = ztr_modern_grid_started
+		}
+	}
+	scripted_button = ztr_abandon_modern_national_electric_system_button
+	current_value = {
+		value = var:ztr_modern_grid_var
+	}
+	goal_add_value = {
+		value = var:ztr_modern_grid_goal_var
+	}
+	weight = 100
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	transferable = no
+	progressbar = yes
+}
+
 # Fission nuclear power programme, opened by ztr_nuclear_power_program_button.
 # nuclear_reactor is can_research = no, so ztr_technology.20 granting it on completion is
 # one of the only two ways into the fission branch; the other is buying the patent.
@@ -422,9 +520,10 @@ je_nuclear_power_program = {
 		has_variable = ztr_nuclear_power_program_started
 	}
 	immediate = {
-		set_variable = {
-			name = ztr_nuclear_power_var
-			value = 0
+		# Progress of a programme given up is kept (P9)
+		if = {
+			limit = { NOT = { has_variable = ztr_nuclear_power_var } }
+			set_variable = { name = ztr_nuclear_power_var value = 0 }
 		}
 	}
 	on_monthly_pulse = {
@@ -469,11 +568,15 @@ je_nuclear_power_program = {
 			}
 		}
 		effect = {
-			remove_variable = ztr_nuclear_power_var
-			remove_variable = ztr_nuclear_power_program_started
+			ztr_stop_nuclear_power_program = yes
+			# Progress kept (P9), unless the reactor is ours already
+			if = {
+				limit = { has_variable = ztr_nuclear_reactor_developer }
+				remove_variable = ztr_nuclear_power_var
+			}
 		}
 	}
-	# The programme dies with the Research Center; a licence does not stop it (D37)
+	# The programme stops with the Research Center; a licence does not stop it (D37)
 	scripted_button = ztr_abandon_nuclear_power_program_button
 	current_value = {
 		value = var:ztr_nuclear_power_var
@@ -518,7 +621,8 @@ je_fusion_reactor_research = {
 				popup = yes
 			}
 			# fusion reactor first breakthrough
-			remove_variable = fusion_reactor_var	# started marker, done
+			remove_variable = fusion_reactor_var
+			remove_variable = ztr_fusion_programme_started
 		}
 	}
 
@@ -530,12 +634,12 @@ je_fusion_reactor_research = {
 				has_technology_researched = smart_energy_grid
 				has_technology_researched = third_nuclear_reactor
 				has_research_center = yes
-				# fusion_reactor_var doubles as this programme's started marker
-				has_variable = fusion_reactor_var
+				has_variable = ztr_fusion_programme_started
 			}
 		}
 		effect = {
-			remove_variable = fusion_reactor_var
+			# Progress kept (P9)
+			ztr_stop_fusion_reactor_program = yes
 		}
 	}
 	scripted_button = ztr_abandon_fusion_reactor_program_button

@@ -1,26 +1,47 @@
-﻿# Spaceport
-# building_spaceport = {
-# 	building_group = bg_public_infrastructure
-# 	icon = "gfx/interface/icons/building_icons/building_spaceport.dds"
-# 	levels_per_mesh = 1
-# 	expandable = no
-# 	downsizeable = no
-# 	production_method_groups = {
-# 		pmg_base_building_spaceport
-# 	}
-# 	ownership_type = no_ownership
-# 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_railways.dds"	
-# 	required_construction = construction_cost_monument
-# 	unlocking_technologies = { 
-# 		astronautics 
-# 	}
-# 	can_build_government = {
-# 		is_capital = yes
-# 	}
-# 	can_build_private = {
-# 		always = no
-# 	}	
-# }
+﻿# Spaceport: seat of the space programme, one per country on the site chosen by event ztr_space.1 (ztr_space SP4, SP24)
+building_spaceport = {
+	building_group = bg_technology
+	city_type = farm # drawn beside the farm hub (ztr_power_hubs.txt)
+	levels_per_mesh = 50 # one launch complex on the map, whatever its level
+	has_max_level = yes # by technology, as the space stages need it (ztr_space SP46)
+	unlocking_technologies = {
+		space_rocketery
+	}
+	production_method_groups = {
+		pmg_base_building_spaceport
+		pmg_spaceport_satellites
+	}
+	icon = "gfx/interface/icons/building_icons/spaceport.dds"
+	required_construction = construction_cost_spaceport
+	can_build_government = {
+		custom_tooltip = {
+			text = ztr_spaceport_can_construct_tt
+			has_modifier = ztr_spaceport_site
+			# Not by the rebels of a civil war, nor by a conqueror of the site without a programme
+			owner = {
+				has_variable = ztr_space_programme
+				is_revolutionary = no
+				is_secessionist = no
+			}
+		}
+	}
+	can_build_private = {
+		always = no
+	}
+	# Only the levels of a stage the AI would start (ztr_space SP47, SP50)
+	ai_value = {
+		value = 0
+		if = {
+			limit = {
+				has_modifier = ztr_spaceport_site
+				owner ?= { ztr_spaceport_level < ztr_space_next_level }
+			}
+			add = 50000
+		}
+	}
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
 building_modern_state_baseline = {
 	building_group = bg_heavy_industry
 	city_type = city
