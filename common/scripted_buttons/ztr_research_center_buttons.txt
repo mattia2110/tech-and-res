@@ -472,14 +472,17 @@ ztr_space_programme_button = {
 			popup = yes
 		}
 	}
-	# Superpowers, or the top 5 of the space sector group (SP26)
+	# Superpowers, or a Space Capability of 15% from minor power up (SP91)
 	ai_chance = {
 		value = 0
 		if = {
 			limit = {
 				OR = {
 					has_modifier = ztr_superpower
-					ztr_programme_top5_space = yes
+					AND = {
+						ztr_space_capability >= 15
+						country_rank >= rank_value:minor_power
+					}
 				}
 			}
 			add = 100

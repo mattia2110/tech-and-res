@@ -146,6 +146,66 @@ ztr_space_growth_line_ready_moon_landing = {
 	}
 }
 
+ztr_space_growth_line_boost_station = {
+	type = country
+	text = {
+		trigger = { has_global_variable = ztr_space_station_boost }
+		localization_key = ztr_space_growth_boost_station
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+ztr_space_growth_line_inquiry_station = {
+	type = country
+	text = {
+		trigger = { has_variable = ztr_space_inquiry }
+		localization_key = ztr_space_growth_inquiry_station
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+ztr_space_growth_line_ready_station = {
+	type = country
+	text = {
+		trigger = { ztr_space_spaceport_ready_station = no }
+		localization_key = ztr_space_growth_ready_station
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+ztr_space_growth_line_inquiry_iss = {
+	type = country
+	text = {
+		trigger = { has_variable = ztr_space_inquiry }
+		localization_key = ztr_space_growth_inquiry_iss
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+ztr_space_growth_line_ready_iss = {
+	type = country
+	text = {
+		trigger = { ztr_space_spaceport_ready_iss = no }
+		localization_key = ztr_space_growth_ready_iss
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
 # The stage under way in je_space_programme and je_space_age: name, outliner line, section of the panel
 
 ztr_space_stage_name = {
@@ -165,6 +225,14 @@ ztr_space_stage_name = {
 	text = {
 		trigger = { has_variable = ztr_space_moon_landing_started }
 		localization_key = je_space_moon_landing
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_started }
+		localization_key = je_space_station
+	}
+	text = {
+		trigger = { has_variable = ztr_space_iss_started }
+		localization_key = je_space_iss
 	}
 	text = {
 		fallback = yes
@@ -191,6 +259,14 @@ ztr_space_status = {
 		localization_key = ztr_space_status_idle_moon_landing
 	}
 	text = {
+		trigger = { has_variable = ztr_space_station_started ztr_space_spaceport_ready_station = no }
+		localization_key = ztr_space_status_idle_station
+	}
+	text = {
+		trigger = { has_variable = ztr_space_iss_started ztr_space_spaceport_ready_iss = no }
+		localization_key = ztr_space_status_idle_iss
+	}
+	text = {
 		trigger = { has_variable = ztr_space_rocket_started }
 		localization_key = ztr_space_status_rocket
 	}
@@ -205,6 +281,14 @@ ztr_space_status = {
 	text = {
 		trigger = { has_variable = ztr_space_moon_landing_started }
 		localization_key = ztr_space_status_moon_landing
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_started }
+		localization_key = ztr_space_status_station
+	}
+	text = {
+		trigger = { has_variable = ztr_space_iss_started }
+		localization_key = ztr_space_status_iss
 	}
 	text = {
 		fallback = yes
@@ -231,8 +315,50 @@ ztr_space_panel = {
 		localization_key = ztr_space_panel_moon_landing
 	}
 	text = {
+		trigger = { has_variable = ztr_space_station_started }
+		localization_key = ztr_space_panel_station
+	}
+	text = {
+		trigger = { has_variable = ztr_space_iss_started }
+		localization_key = ztr_space_panel_iss
+	}
+	text = {
 		fallback = yes
 		localization_key = ztr_space_panel_none
+	}
+}
+
+# Launch bar: successful launches of a stage that takes more than one
+
+ztr_space_bar_launches = {
+	type = country
+	text = {
+		trigger = { has_variable = ztr_space_moon_landing_started var:ztr_space_moon_landing_launches >= 1 }
+		localization_key = ztr_space_bar_launches_1_of_2
+	}
+	text = {
+		trigger = { has_variable = ztr_space_moon_landing_started }
+		localization_key = ztr_space_bar_launches_0_of_2
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_started var:ztr_space_station_launches >= 3 }
+		localization_key = ztr_space_bar_launches_3_of_4
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_started var:ztr_space_station_launches >= 2 }
+		localization_key = ztr_space_bar_launches_2_of_4
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_started var:ztr_space_station_launches >= 1 }
+		localization_key = ztr_space_bar_launches_1_of_4
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_started }
+		localization_key = ztr_space_bar_launches_0_of_4
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
 	}
 }
 
@@ -318,6 +444,46 @@ ztr_space_work_moon_landing = {
 	}
 }
 
+ztr_space_work_station = {
+	type = country
+	text = {
+		trigger = { ztr_space_spaceport_ready_station = no }
+		localization_key = ztr_space_work_idle_station
+	}
+	text = {
+		trigger = { has_variable = ztr_space_inquiry }
+		localization_key = ztr_space_work_inquiry
+	}
+	text = {
+		trigger = { ztr_space_share_station >= 1 }
+		localization_key = ztr_space_work_ceiling
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_work_growth_station
+	}
+}
+
+ztr_space_work_iss = {
+	type = country
+	text = {
+		trigger = { ztr_space_spaceport_ready_iss = no }
+		localization_key = ztr_space_work_idle_iss
+	}
+	text = {
+		trigger = { has_variable = ztr_space_inquiry }
+		localization_key = ztr_space_work_inquiry
+	}
+	text = {
+		trigger = { ztr_space_share_iss >= 1 }
+		localization_key = ztr_space_work_ceiling_iss
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_work_growth_iss
+	}
+}
+
 # Last line of ztr_space_idle_<stage>_tt
 
 ztr_spaceport_supply_line = {
@@ -341,20 +507,24 @@ ztr_space_capability_line = {
 		localization_key = ztr_space_empty
 	}
 	text = {
-		trigger = { NOR = { has_variable = ztr_space_rocket_done has_variable = ztr_space_satellite_done has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done } }
+		trigger = { NOR = { has_variable = ztr_space_rocket_done has_variable = ztr_space_satellite_done has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done has_variable = ztr_space_station_done } }
 		localization_key = ztr_space_empty
 	}
 	text = {
-		trigger = { NOR = { has_variable = ztr_space_satellite_done has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done } }
+		trigger = { has_variable = ztr_space_rocket_done NOT = { has_variable = ztr_space_satellite_done } }
 		localization_key = ztr_space_capability_satellite_line
 	}
 	text = {
-		trigger = { NOR = { has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done } }
+		trigger = { has_variable = ztr_space_satellite_done NOT = { has_variable = ztr_space_crewed_orbit_done } }
 		localization_key = ztr_space_capability_crewed_orbit_line
 	}
 	text = {
-		trigger = { NOR = { has_variable = ztr_space_moon_landing_done } }
+		trigger = { has_variable = ztr_space_crewed_orbit_done NOT = { has_variable = ztr_space_moon_landing_done } }
 		localization_key = ztr_space_capability_moon_landing_line
+	}
+	text = {
+		trigger = { has_variable = ztr_space_crewed_orbit_done NOT = { has_variable = ztr_space_station_done } }
+		localization_key = ztr_space_capability_station_line
 	}
 	text = {
 		fallback = yes
@@ -408,12 +578,82 @@ ztr_space_launch_idle_line = {
 	}
 }
 
+# Space Capability of the partners, in the panel and in the growth tooltip (SP88)
+
+ztr_space_partners_line = {
+	type = country
+	text = {
+		trigger = { ztr_space_capability_partners > 0 }
+		localization_key = ztr_space_partners_line_text
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+ztr_space_partners_tt_line = {
+	type = country
+	text = {
+		trigger = { ztr_space_capability_partners > 0 }
+		localization_key = ztr_space_partners_tt_line_text
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+# Last line of ztr_space_site_tt, when the mission launches from the site of a partner
+
+ztr_space_partner_site_line = {
+	type = country
+	text = {
+		trigger = { ztr_space_mission_site_bonus > ztr_spaceport_launch_bonus }
+		localization_key = ztr_space_partner_site_line_text
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+# Orbital station in the panel, only while it is in orbit (SP98), and the method line of ztr_space_station_idle_tt
+
+ztr_space_station_text = {
+	type = country
+	text = {
+		trigger = { has_variable = ztr_space_station_supplied }
+		localization_key = ztr_space_station_panel_supplied
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_orbit }
+		localization_key = ztr_space_station_panel_idle
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+ztr_space_station_method_line = {
+	type = country
+	text = {
+		trigger = { ztr_space_station_method = yes }
+		localization_key = ztr_space_station_method_on
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_station_method_off
+	}
+}
+
 # Completed stages of je_space_programme, with their year
 
 ztr_space_done_heading = {
 	type = country
 	text = {
-		trigger = { OR = { has_variable = ztr_space_rocket_year has_variable = ztr_space_satellite_year has_variable = ztr_space_crewed_orbit_year has_variable = ztr_space_moon_landing_year } }
+		trigger = { OR = { has_variable = ztr_space_rocket_year has_variable = ztr_space_satellite_year has_variable = ztr_space_crewed_orbit_year has_variable = ztr_space_moon_landing_year has_variable = ztr_space_station_year } }
 		localization_key = ztr_space_done_heading_text
 	}
 	text = {
@@ -475,6 +715,22 @@ ztr_space_done_line_moon_landing = {
 	text = {
 		trigger = { has_variable = ztr_space_moon_landing_year }
 		localization_key = ztr_space_done_moon_landing
+	}
+	text = {
+		fallback = yes
+		localization_key = ztr_space_empty
+	}
+}
+
+ztr_space_done_line_station = {
+	type = country
+	text = {
+		trigger = { has_variable = ztr_space_station_year OR = { has_variable = ztr_space_rocket_year has_variable = ztr_space_satellite_year has_variable = ztr_space_crewed_orbit_year has_variable = ztr_space_moon_landing_year } }
+		localization_key = ztr_space_done_next_station
+	}
+	text = {
+		trigger = { has_variable = ztr_space_station_year }
+		localization_key = ztr_space_done_station
 	}
 	text = {
 		fallback = yes

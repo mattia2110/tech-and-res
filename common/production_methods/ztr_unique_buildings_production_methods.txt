@@ -204,12 +204,12 @@ pm_un_headquarters = {
 	}
 }
 
-# Spaceport (ztr_space SP45): the same value of inputs per level (about 22,600 at base price, half the rockets with no
-# satellite in orbit; no fuel, the rockets already burn it) and half the staff at each innovation; the stages need levels, not methods
+# Spaceport (ztr_space SP45, SP82): the launch ranges burn the rockets, fewer and with less staff at each innovation; the
+# numbers are for 200 satellites in orbit per level, half the rockets with none. The stages need levels, not methods
 
 # Launch teams at their consoles
 pm_spaceport_rocket_range = {
-	texture = "gfx/interface/icons/production_method_icons/space_rocket.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_spaceport_rocket_range.dds"
 
 	unlocking_technologies = {
 		space_rocketery
@@ -217,14 +217,14 @@ pm_spaceport_rocket_range = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_space_assets_add = 100 #20000
+			goods_input_space_assets_add = 190 #38000
 			goods_input_electricity_add = 25 #750
 			goods_input_electroniccomponents_add = 23 #1840
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = 2000
-			building_employment_machinists_add = 4000
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 2000
 			building_employment_engineers_add = 4000
 			building_employment_academics_add = 2000
 		}
@@ -233,7 +233,7 @@ pm_spaceport_rocket_range = {
 
 # Countdown run by computers
 pm_spaceport_computerized_range = {
-	texture = "gfx/interface/icons/production_method_icons/pm_computerized_research_center.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_spaceport_computerized_range.dds"
 
 	unlocking_technologies = {
 		computer
@@ -241,54 +241,53 @@ pm_spaceport_computerized_range = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_space_assets_add = 100 #20000
+			goods_input_space_assets_add = 185 #37000
 			goods_input_electricity_add = 22 #660
-			goods_input_electroniccomponents_add = 5 #400
-			goods_input_computer_add = 11 #1540
+			goods_input_electroniccomponents_add = 15 #1200
+			goods_input_computer_add = 10 #1400
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = 1000
-			building_employment_machinists_add = 2000
-			building_employment_engineers_add = 2000
-			building_employment_academics_add = 1000
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 3000
+			building_employment_academics_add = 2000
 		}
 	}
 }
 
-# Checks and recovery by robots and AI
+# Checks and recovery by robots and software
 pm_spaceport_automated_range = {
-	texture = "gfx/interface/icons/production_method_icons/pm_microprocessor_automation.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_spaceport_automated_range.dds"
 
 	unlocking_technologies = {
-		machine_learning
+		automated_industrial_robots
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_space_assets_add = 100 #20000
+			goods_input_space_assets_add = 180 #36000
 			goods_input_electricity_add = 20 #600
-			goods_input_computer_add = 5 #700
+			goods_input_computer_add = 10 #700
 			goods_input_robotics_add = 10 #1000
-			goods_input_ai_systems_add = 10 #300
+			goods_input_softwares_add = 5 #300
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = 500
-			building_employment_machinists_add = 1000
-			building_employment_engineers_add = 1000
-			building_employment_academics_add = 500
+			building_employment_laborers_add = 1500
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 2500
+			building_employment_academics_add = 2000
 		}
 	}
 }
 
-# Spaceport, satellites (ztr_space SP55-SP70): written for 200 satellites in orbit per level (SP81), the
-# modifiers of je_space_age make the yield 1 per satellite;
-# the method sets how many satellites a level may launch in a year (ztr_space_launch_rate)
+# Spaceport, satellites (ztr_space SP55, SP81-SP82): the payload and what it sells, for 200 satellites in orbit per level:
+# the modifiers of je_space_age make the yield 1 per satellite. The method sets the launches (ztr_space_launch_rate)
 
 # 100 launches a year per level
 pm_spaceport_satellite_operations = {
-	texture = "gfx/interface/icons/production_method_icons/satellites.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_spaceport_satellite_operations.dds"
 
 	unlocking_technologies = {
 		satellites
@@ -296,18 +295,21 @@ pm_spaceport_satellite_operations = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_space_assets_add = 90 #18000
 			goods_input_electroniccomponents_add = 15 #1200
 			goods_input_advancedores_add = 10 #800 solar panels
 			goods_input_batteries_add = 10 #600
 			goods_output_satellite_services_add = 200 #40000
+		}
+
+		level_scaled = {
+			building_employment_machinists_add = 1500
 		}
 	}
 }
 
 # 200 launches a year per level, with less hardware
 pm_spaceport_heavy_launchers = {
-	texture = "gfx/interface/icons/production_method_icons/probes.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_spaceport_heavy_launchers.dds"
 
 	unlocking_technologies = {
 		astronautics
@@ -315,11 +317,42 @@ pm_spaceport_heavy_launchers = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_space_assets_add = 80 #16000
 			goods_input_electroniccomponents_add = 10 #800
-			goods_input_advancedores_add = 5 #400 solar panels
+			goods_input_advancedores_add = 10 #800 solar panels
 			goods_input_batteries_add = 10 #600
 			goods_output_satellite_services_add = 200 #40000
+		}
+
+		level_scaled = {
+			building_employment_machinists_add = 1000
+		}
+	}
+}
+
+# Spaceport, orbital station (ztr_space SP98): capsules with crews, food and spare parts. The research comes from
+# ztr_space_station_research, only with a station in orbit
+pm_spaceport_no_station = {
+	texture = "gfx/interface/icons/production_method_icons/pm_spaceport_no_station.dds"
+}
+
+pm_spaceport_station = {
+	texture = "gfx/interface/icons/production_method_icons/pm_spaceport_station.dds"
+
+	unlocking_technologies = {
+		space_capsule
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_space_assets_add = 60 #12000
+			goods_input_electroniccomponents_add = 20 #1600
+			goods_input_groceries_add = 20 #600
+			goods_input_pharmaceuticals_add = 10 #500
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 500
+			building_employment_academics_add = 1000
 		}
 	}
 }

@@ -122,3 +122,134 @@ ztr_space_test.6 = {
 		}
 	}
 }
+
+# The launch draw many times, read by ztr_space_launch_check.py: 1000 in a row here, then one for each country in an
+# event of its own, as a real launch
+ztr_space_test.7 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = ztr_space_dbg_a_n value = 0 }
+		set_global_variable = { name = ztr_space_dbg_a_sum value = 0 }
+		set_global_variable = { name = ztr_space_dbg_a_10 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_a_25 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_a_50 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_a_75 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_a_90 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_b_n value = 0 }
+		set_global_variable = { name = ztr_space_dbg_b_sum value = 0 }
+		set_global_variable = { name = ztr_space_dbg_b_10 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_b_25 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_b_50 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_b_75 value = 0 }
+		set_global_variable = { name = ztr_space_dbg_b_90 value = 0 }
+		while = {
+			count = 1000
+			ztr_space_draw = yes
+			change_global_variable = { name = ztr_space_dbg_a_n add = 1 }
+			change_global_variable = { name = ztr_space_dbg_a_sum add = var:ztr_space_roll }
+			if = {
+				limit = { var:ztr_space_roll < 10 }
+				change_global_variable = { name = ztr_space_dbg_a_10 add = 1 }
+			}
+			if = {
+				limit = { var:ztr_space_roll < 25 }
+				change_global_variable = { name = ztr_space_dbg_a_25 add = 1 }
+			}
+			if = {
+				limit = { var:ztr_space_roll < 50 }
+				change_global_variable = { name = ztr_space_dbg_a_50 add = 1 }
+			}
+			if = {
+				limit = { var:ztr_space_roll < 75 }
+				change_global_variable = { name = ztr_space_dbg_a_75 add = 1 }
+			}
+			if = {
+				limit = { var:ztr_space_roll < 90 }
+				change_global_variable = { name = ztr_space_dbg_a_90 add = 1 }
+			}
+			remove_variable = ztr_space_roll
+		}
+		every_country = {
+			trigger_event = { id = ztr_space_test.8 }
+		}
+	}
+}
+
+ztr_space_test.8 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		ztr_space_draw = yes
+		change_global_variable = { name = ztr_space_dbg_b_n add = 1 }
+		change_global_variable = { name = ztr_space_dbg_b_sum add = var:ztr_space_roll }
+		if = {
+			limit = { var:ztr_space_roll < 10 }
+			change_global_variable = { name = ztr_space_dbg_b_10 add = 1 }
+		}
+		if = {
+			limit = { var:ztr_space_roll < 25 }
+			change_global_variable = { name = ztr_space_dbg_b_25 add = 1 }
+		}
+		if = {
+			limit = { var:ztr_space_roll < 50 }
+			change_global_variable = { name = ztr_space_dbg_b_50 add = 1 }
+		}
+		if = {
+			limit = { var:ztr_space_roll < 75 }
+			change_global_variable = { name = ztr_space_dbg_b_75 add = 1 }
+		}
+		if = {
+			limit = { var:ztr_space_roll < 90 }
+			change_global_variable = { name = ztr_space_dbg_b_90 add = 1 }
+		}
+		remove_variable = ztr_space_roll
+	}
+}
+
+# The orbital station of the country at once, with its technology and a spaceport of level 5
+ztr_space_test.9 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		add_technology_researched = astronautics
+		add_technology_researched = space_capsule
+		set_variable = { name = ztr_space_launch_stage value = flag:station }
+		set_variable = { name = ztr_space_station_ceiling value = 60 }
+		ztr_space_complete_stage = { STAGE = station }
+	}
+}
+
+# ... and almost down: with the method off, the warning next month and the fall within a year
+ztr_space_test.10 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { has_variable = ztr_space_station_orbit }
+			set_variable = { name = ztr_space_station_orbit value = 52 }
+		}
+	}
+}
+
+# The International Space Station founded at once, as after the vote; fired by a UN member
+ztr_space_test.11 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = ztr_un_institution_iss value = 1 }
+		ztr_iss_open_race = yes
+	}
+}
+
+# ... and its last month: the race closes at the next monthly pulse
+ztr_space_test.12 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { has_global_variable = ztr_iss_race }
+			set_global_variable = { name = ztr_iss_months value = 59 }
+		}
+	}
+}

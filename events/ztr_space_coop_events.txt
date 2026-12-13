@@ -1,0 +1,219 @@
+﻿namespace = ztr_space_coop
+
+# Help between the space programmes of a power bloc (ztr_space SP87, SP88, SP92)
+
+# A few days after a stage starts (ztr_space_start_stage): every programme of the bloc is asked for help
+ztr_space_coop.1 = {
+	type = country_event
+	hidden = yes
+	trigger = {
+		ztr_space_any_mission_started = yes
+		exists = power_bloc
+	}
+	immediate = {
+		save_scope_as = ztr_space_mission_owner
+		every_country = {
+			limit = {
+				ztr_space_can_help = { COUNTRY = scope:ztr_space_mission_owner }
+			}
+			trigger_event = {
+				id = ztr_space_coop.2
+				popup = yes
+			}
+		}
+	}
+}
+
+# To each of them: offer help or not
+ztr_space_coop.2 = {
+	type = country_event
+	title = ztr_space_coop.2.t
+	desc = ztr_space_coop.2.d
+	flavor = ztr_space_coop.2.f
+	event_image = {
+		video = "ztr_spaceport_site"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	duration = 3
+	trigger = {
+		scope:ztr_space_mission_owner = { ztr_space_any_mission_started = yes }
+		ztr_space_can_help = { COUNTRY = scope:ztr_space_mission_owner }
+	}
+	option = {
+		name = ztr_space_coop.2.a
+		default_option = yes
+		custom_tooltip = ztr_space_coop.2.a_tt
+		hidden_effect = {
+			save_scope_as = ztr_space_helper
+			scope:ztr_space_mission_owner = {
+				trigger_event = {
+					id = ztr_space_coop.3
+					popup = yes
+				}
+			}
+		}
+		# Weights of OFFER in ztr_space_coop_sim.py: from cordial down, help means losing ground in the race
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					"relations(scope:ztr_space_mission_owner)" >= relations_threshold:cordial
+				}
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					"relations(scope:ztr_space_mission_owner)" >= relations_threshold:amicable
+				}
+				add = 40
+			}
+			modifier = {
+				trigger = {
+					"relations(scope:ztr_space_mission_owner)" >= relations_threshold:friendly
+				}
+				add = 20
+			}
+			# They already owe us an obligation: better relations are worth less
+			modifier = {
+				trigger = {
+					scope:ztr_space_mission_owner = { owes_obligation_to = root }
+				}
+				factor = 0.5
+			}
+			modifier = {
+				trigger = {
+					ztr_research_is_rival_of = { COUNTRY = scope:ztr_space_mission_owner }
+				}
+				factor = 0
+			}
+		}
+	}
+	option = {
+		name = ztr_space_coop.2.b
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# To the country of the mission, once for each offer
+ztr_space_coop.3 = {
+	type = country_event
+	title = ztr_space_coop.3.t
+	desc = ztr_space_coop.3.d
+	flavor = ztr_space_coop.3.f
+	event_image = {
+		video = "ztr_spaceport_site"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	duration = 3
+	trigger = {
+		ztr_space_any_mission_started = yes
+		scope:ztr_space_helper = {
+			ztr_space_can_help = { COUNTRY = root }
+		}
+	}
+	option = {
+		name = ztr_space_coop.3.a
+		default_option = yes
+		custom_tooltip = ztr_space_coop.3.a_tt
+		# An obligation is owed or not: a partner already owed one gets better relations
+		if = {
+			limit = {
+				NOT = { owes_obligation_to = scope:ztr_space_helper }
+			}
+			set_owes_obligation_to = {
+				country = scope:ztr_space_helper
+				setting = yes
+			}
+		}
+		else = {
+			change_relations = {
+				country = scope:ztr_space_helper
+				value = 15
+			}
+		}
+		hidden_effect = {
+			add_to_variable_list = {
+				name = ztr_space_helpers
+				target = scope:ztr_space_helper
+			}
+			ztr_space_update_partner_site = yes
+			scope:ztr_space_helper = {
+				trigger_event = { id = ztr_space_coop.4 }
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					scope:ztr_space_helper = { ztr_space_capability >= 15 }
+				}
+				add = 40
+			}
+			modifier = {
+				trigger = {
+					scope:ztr_space_helper = { ztr_space_capability >= 30 }
+				}
+				add = 30
+			}
+		}
+	}
+	option = {
+		name = ztr_space_coop.3.b
+		change_relations = {
+			country = scope:ztr_space_helper
+			value = -15
+		}
+		hidden_effect = {
+			scope:ztr_space_helper = {
+				trigger_event = { id = ztr_space_coop.5 }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# Answers to a player who offered help: accepted
+ztr_space_coop.4 = {
+	type = country_event
+	title = ztr_space_coop.4.t
+	desc = ztr_space_coop.4.d
+	event_image = {
+		video = "ztr_rocket_launch"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	duration = 3
+	trigger = {
+		is_ai = no
+	}
+	option = {
+		name = ztr_space_coop.4.a
+		default_option = yes
+	}
+}
+
+# ... refused
+ztr_space_coop.5 = {
+	type = country_event
+	title = ztr_space_coop.5.t
+	desc = ztr_space_coop.5.d
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/innovation.dds"
+	duration = 3
+	trigger = {
+		is_ai = no
+	}
+	option = {
+		name = ztr_space_coop.5.a
+		default_option = yes
+	}
+}

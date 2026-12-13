@@ -7,16 +7,16 @@ ztr_space_pace_full = {
 	multiply = 5 # A of SP30
 }
 ztr_space_pace_base = {
-	value = ztr_programme_score_space
+	value = ztr_space_capability_mission # ours and the partners' (SP88)
 	multiply = ztr_space_pace_full
-	divide = ztr_patent_position_bonus
+	divide = 100
 }
-# ... x (1 + site bonus, SP25)
+# ... x (1 + best site bonus of the mission, SP25, SP88)
 ztr_space_pace = {
 	value = ztr_space_pace_base
 	multiply = {
 		value = 1
-		add = ztr_spaceport_launch_bonus
+		add = ztr_space_mission_site_bonus
 	}
 }
 # Texts: a month of progress at a Space Capability of 100%, first line of ztr_space_growth_<stage>_tt
@@ -28,6 +28,10 @@ ztr_space_growth_full_shown = {
 # First Rocket into Space
 ztr_space_start_ceiling_rocket = {
 	value = 40
+	if = {
+		limit = { has_variable = ztr_space_rocket_helped }
+		add = 10
+	}
 	max = 90
 }
 ztr_space_bar_rocket = {
@@ -42,13 +46,6 @@ ztr_space_ceiling_rocket = {
 	if = {
 		limit = { has_variable = ztr_space_rocket_ceiling }
 		value = var:ztr_space_rocket_ceiling
-	}
-}
-ztr_space_launches_rocket = {
-	value = 0
-	if = {
-		limit = { has_variable = ztr_space_rocket_launches }
-		value = var:ztr_space_rocket_launches
 	}
 }
 ztr_space_share_rocket = {
@@ -118,6 +115,10 @@ ztr_space_start_ceiling_satellite = {
 			multiply = 0.2
 		}
 	}
+	if = {
+		limit = { has_variable = ztr_space_satellite_helped }
+		add = 10
+	}
 	max = 90
 }
 ztr_space_bar_satellite = {
@@ -132,13 +133,6 @@ ztr_space_ceiling_satellite = {
 	if = {
 		limit = { has_variable = ztr_space_satellite_ceiling }
 		value = var:ztr_space_satellite_ceiling
-	}
-}
-ztr_space_launches_satellite = {
-	value = 0
-	if = {
-		limit = { has_variable = ztr_space_satellite_launches }
-		value = var:ztr_space_satellite_launches
 	}
 }
 ztr_space_share_satellite = {
@@ -208,6 +202,10 @@ ztr_space_start_ceiling_crewed_orbit = {
 			multiply = 0.2
 		}
 	}
+	if = {
+		limit = { has_variable = ztr_space_crewed_orbit_helped }
+		add = 10
+	}
 	max = 90
 }
 ztr_space_bar_crewed_orbit = {
@@ -222,13 +220,6 @@ ztr_space_ceiling_crewed_orbit = {
 	if = {
 		limit = { has_variable = ztr_space_crewed_orbit_ceiling }
 		value = var:ztr_space_crewed_orbit_ceiling
-	}
-}
-ztr_space_launches_crewed_orbit = {
-	value = 0
-	if = {
-		limit = { has_variable = ztr_space_crewed_orbit_launches }
-		value = var:ztr_space_crewed_orbit_launches
 	}
 }
 ztr_space_share_crewed_orbit = {
@@ -298,6 +289,10 @@ ztr_space_start_ceiling_moon_landing = {
 			multiply = 0.2
 		}
 	}
+	if = {
+		limit = { has_variable = ztr_space_moon_landing_helped }
+		add = 10
+	}
 	max = 90
 }
 ztr_space_bar_moon_landing = {
@@ -312,13 +307,6 @@ ztr_space_ceiling_moon_landing = {
 	if = {
 		limit = { has_variable = ztr_space_moon_landing_ceiling }
 		value = var:ztr_space_moon_landing_ceiling
-	}
-}
-ztr_space_launches_moon_landing = {
-	value = 0
-	if = {
-		limit = { has_variable = ztr_space_moon_landing_launches }
-		value = var:ztr_space_moon_landing_launches
 	}
 }
 ztr_space_share_moon_landing = {
@@ -378,6 +366,154 @@ ztr_space_partners_bonus_moon_landing = {
 	subtract = 1
 }
 
+# Orbital Station
+ztr_space_start_ceiling_station = {
+	value = 50
+	if = {
+		limit = { has_variable = ztr_space_moon_landing_done has_variable = ztr_space_moon_landing_ceiling }
+		add = {
+			value = var:ztr_space_moon_landing_ceiling
+			multiply = 0.2
+		}
+	}
+	else_if = {
+		limit = { has_variable = ztr_space_crewed_orbit_ceiling }
+		add = {
+			value = var:ztr_space_crewed_orbit_ceiling
+			multiply = 0.2
+		}
+	}
+	if = {
+		limit = { has_variable = ztr_space_station_helped }
+		add = 10
+	}
+	max = 90
+}
+ztr_space_bar_station = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_space_station_bar }
+		value = var:ztr_space_station_bar
+	}
+}
+ztr_space_ceiling_station = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_space_station_ceiling }
+		value = var:ztr_space_station_ceiling
+	}
+}
+ztr_space_share_station = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ztr_space_station_bar
+			has_variable = ztr_space_station_ceiling
+		}
+		value = var:ztr_space_station_bar
+		divide = var:ztr_space_station_ceiling
+	}
+}
+ztr_space_partners_station = {
+	value = 1
+	every_country = {
+		limit = {
+			has_variable = ztr_space_station_done
+			ztr_has_research_agreement_with = { COUNTRY = root }
+		}
+		add = 0.25
+	}
+	max = 2
+}
+ztr_space_growth_station = {
+	value = ztr_space_pace
+	multiply = {
+		value = 1
+		subtract = {
+			value = ztr_space_share_station
+			multiply = 0.5
+		}
+	}
+	multiply = 2
+	if = {
+		limit = { has_global_variable = ztr_space_station_boost }
+		multiply = 1.5
+	}
+	multiply = ztr_space_partners_station
+	if = {
+		limit = {
+			OR = {
+				ztr_space_spaceport_ready_station = no
+				has_variable = ztr_space_inquiry
+			}
+		}
+		value = 0
+	}
+}
+# Texts: lines of ztr_space_growth_station_tt
+ztr_space_friction_station = {
+	value = ztr_space_share_station
+	multiply = -0.5
+}
+ztr_space_partners_bonus_station = {
+	value = ztr_space_partners_station
+	subtract = 1
+}
+
+# International Space Station: our own Space Capability and site, no partners and no boost (SP101)
+ztr_space_bar_iss = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_space_iss_bar }
+		value = var:ztr_space_iss_bar
+	}
+}
+ztr_space_ceiling_iss = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_space_iss_ceiling }
+		value = var:ztr_space_iss_ceiling
+	}
+}
+ztr_space_share_iss = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ztr_space_iss_bar
+			has_variable = ztr_space_iss_ceiling
+		}
+		value = var:ztr_space_iss_bar
+		divide = var:ztr_space_iss_ceiling
+	}
+}
+ztr_space_growth_iss = {
+	value = ztr_space_capability
+	divide = 100
+	multiply = ztr_space_pace_full
+	multiply = {
+		value = 1
+		add = ztr_spaceport_launch_bonus
+	}
+	multiply = {
+		value = 1
+		add = ztr_space_friction_iss
+	}
+	multiply = 2
+	if = {
+		limit = {
+			OR = {
+				ztr_space_spaceport_ready_iss = no
+				has_variable = ztr_space_inquiry
+			}
+		}
+		value = 0
+	}
+}
+ztr_space_friction_iss = {
+	value = ztr_space_share_iss
+	multiply = -0.5
+}
+
 # The stage under way, whichever it is (one at a time, K5): chance, ceiling and bar of je_space_programme
 ztr_space_chance_current = {
 	value = 0
@@ -396,6 +532,14 @@ ztr_space_chance_current = {
 	if = {
 		limit = { has_variable = ztr_space_moon_landing_started }
 		add = ztr_space_bar_moon_landing
+	}
+	if = {
+		limit = { has_variable = ztr_space_station_started }
+		add = ztr_space_bar_station
+	}
+	if = {
+		limit = { has_variable = ztr_space_iss_started }
+		add = ztr_space_bar_iss
 	}
 }
 ztr_space_ceiling_current = {
@@ -416,6 +560,14 @@ ztr_space_ceiling_current = {
 		limit = { has_variable = ztr_space_moon_landing_started }
 		add = ztr_space_ceiling_moon_landing
 	}
+	if = {
+		limit = { has_variable = ztr_space_station_started }
+		add = ztr_space_ceiling_station
+	}
+	if = {
+		limit = { has_variable = ztr_space_iss_started }
+		add = ztr_space_ceiling_iss
+	}
 }
 ztr_space_launch_bar_pct = {
 	value = 0
@@ -435,39 +587,60 @@ ztr_space_launch_bar_pct = {
 		limit = { has_variable = ztr_space_moon_landing_started }
 		add = ztr_space_share_moon_landing
 	}
+	if = {
+		limit = { has_variable = ztr_space_station_started }
+		add = ztr_space_share_station
+	}
+	if = {
+		limit = { has_variable = ztr_space_iss_started }
+		add = ztr_space_share_iss
+	}
 	multiply = 100
 }
 
-# Spaceport level of the first stage not completed, 0 when the AI would not start it: the AI expands toward it (SP47)
+# Highest spaceport level among the stages that can come next, those the AI would start and has the technology of:
+# the AI expands toward it (SP47)
 ztr_space_next_level = {
 	value = 0
 	if = {
-		limit = { NOR = { has_variable = ztr_space_rocket_done has_variable = ztr_space_satellite_done has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done } }
-		if = {
-			limit = { ztr_space_capable_rocket = yes }
-			value = 1
+		limit = {
+			NOR = { has_variable = ztr_space_rocket_done has_variable = ztr_space_satellite_done has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done has_variable = ztr_space_station_done }
+			has_technology_researched = space_rocketery
+			ztr_space_capable_rocket = yes
 		}
+		min = 1
 	}
-	else_if = {
-		limit = { NOR = { has_variable = ztr_space_satellite_done has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done } }
-		if = {
-			limit = { ztr_space_capable_satellite = yes }
-			value = 2
+	if = {
+		limit = {
+			has_variable = ztr_space_rocket_done NOT = { has_variable = ztr_space_satellite_done }
+			has_technology_researched = satellites
+			ztr_space_capable_satellite = yes
 		}
+		min = 2
 	}
-	else_if = {
-		limit = { NOR = { has_variable = ztr_space_crewed_orbit_done has_variable = ztr_space_moon_landing_done } }
-		if = {
-			limit = { ztr_space_capable_crewed_orbit = yes }
-			value = 3
+	if = {
+		limit = {
+			has_variable = ztr_space_satellite_done NOT = { has_variable = ztr_space_crewed_orbit_done }
+			has_technology_researched = astronautics
+			ztr_space_capable_crewed_orbit = yes
 		}
+		min = 3
 	}
-	else_if = {
-		limit = { NOR = { has_variable = ztr_space_moon_landing_done } }
-		if = {
-			limit = { ztr_space_capable_moon_landing = yes }
-			value = 5
+	if = {
+		limit = {
+			has_variable = ztr_space_crewed_orbit_done NOT = { has_variable = ztr_space_moon_landing_done }
+			has_technology_researched = astronautics
+			ztr_space_capable_moon_landing = yes
 		}
+		min = 5
+	}
+	if = {
+		limit = {
+			has_variable = ztr_space_crewed_orbit_done NOT = { has_variable = ztr_space_station_done }
+			has_technology_researched = space_capsule
+			ztr_space_capable_station = yes
+		}
+		min = 4
 	}
 }
 

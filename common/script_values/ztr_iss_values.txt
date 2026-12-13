@@ -1,0 +1,64 @@
+﻿# International Space Station (ztr_space SP95, SP101-SP103)
+
+# Country scope: fixed ceiling of the launches: 30% with a satellite, 50% with the Moon or a national station, 70% with
+# both
+ztr_iss_ceiling = {
+	value = 30
+	if = {
+		limit = { has_variable = ztr_space_moon_landing_done }
+		add = 20
+	}
+	if = {
+		limit = { has_variable = ztr_space_station_done }
+		add = 20
+	}
+}
+
+# Country scope: successful launches in the race
+ztr_iss_launches = {
+	value = 0
+	if = {
+		limit = { has_variable = ztr_space_iss_launches }
+		value = var:ztr_space_iss_launches
+	}
+}
+
+# Country scope: place in the race, the launches and then who got there first
+ztr_iss_score = {
+	value = ztr_iss_launches
+	multiply = 1000
+	if = {
+		limit = { has_variable = ztr_iss_last_success }
+		subtract = var:ztr_iss_last_success
+	}
+}
+
+# Months left in the race, 60 in all
+ztr_iss_months_left = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ztr_iss_months }
+		value = 60
+		subtract = global_var:ztr_iss_months
+		min = 0
+	}
+}
+
+# Country scope: scales of the modifiers of je_space_age
+ztr_iss_member_scale = {
+	value = 0
+	if = {
+		limit = {
+			ztr_iss_is_member = yes
+			ztr_iss_is_controller = no
+		}
+		value = 1
+	}
+}
+ztr_iss_controller_scale = {
+	value = 0
+	if = {
+		limit = { ztr_iss_is_controller = yes }
+		value = 1
+	}
+}

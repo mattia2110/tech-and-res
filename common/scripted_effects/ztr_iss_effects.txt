@@ -1,0 +1,131 @@
+﻿# International Space Station (ztr_space SP90, SP95, SP101-SP103): founded by the UN (subject 16), assembled in a race of
+# 5 years between its space programmes, in orbit for 50
+
+# From ztr_un_apply_governance_vote
+ztr_iss_open_race = {
+	set_global_variable = ztr_iss_race
+	set_global_variable = { name = ztr_iss_months value = 0 }
+	every_country = {
+		limit = {
+			is_ai = no
+			ztr_iss_is_invited = yes
+		}
+		trigger_event = {
+			id = ztr_iss.1
+			popup = yes
+		}
+	}
+}
+
+# Country scope, ztr_space_iss_button. A country that gave up and joins again keeps its launches
+ztr_iss_join = {
+	ztr_space_set_stage_aside = yes
+	set_variable = ztr_space_iss_started
+	set_variable = { name = ztr_space_iss_ceiling value = ztr_iss_ceiling }
+	if = {
+		limit = { NOT = { has_variable = ztr_space_iss_launches } }
+		set_variable = { name = ztr_space_iss_bar value = 0 }
+		set_variable = { name = ztr_space_iss_launches value = 0 }
+	}
+	ztr_space_sync_launch_bar = yes
+}
+
+# Country scope, after the roll of ztr_space_stage.10: the ceiling is fixed, a failure does not raise it; a success
+# takes its month, for the ties
+ztr_iss_after_launch = {
+	set_variable = { name = ztr_space_iss_ceiling value = ztr_iss_ceiling }
+	if = {
+		limit = {
+			var:ztr_space_launch_result ?= 1
+			has_global_variable = ztr_iss_months
+		}
+		set_variable = { name = ztr_iss_last_success value = global_var:ztr_iss_months }
+	}
+	ztr_space_sync_launch_bar = yes
+}
+
+# Global, monthly
+ztr_iss_monthly = {
+	if = {
+		limit = { has_global_variable = ztr_iss_race }
+		change_global_variable = { name = ztr_iss_months add = 1 }
+		if = {
+			limit = { global_var:ztr_iss_months >= 60 }
+			ztr_iss_close_race = yes
+		}
+	}
+	# The 50 years are over
+	else_if = {
+		limit = {
+			has_global_variable = ztr_iss_controller
+			NOT = { has_global_variable = ztr_iss_in_orbit }
+		}
+		ztr_iss_retire = yes
+	}
+}
+
+ztr_iss_close_race = {
+	remove_global_variable = ztr_iss_race
+	if = {
+		limit = {
+			any_country = { ztr_iss_launches >= 1 }
+		}
+		set_global_variable = { name = ztr_iss_in_orbit years = 50 }
+		ordered_country = {
+			limit = { ztr_iss_launches >= 1 }
+			order_by = ztr_iss_score
+			position = 0
+			check_range_bounds = no
+			set_global_variable = { name = ztr_iss_controller value = this }
+		}
+		every_country = {
+			limit = { ztr_iss_launches >= 1 }
+			set_variable = ztr_iss_member
+			set_variable = { name = ztr_iss_successes value = ztr_iss_launches }
+		}
+	}
+	# Nobody managed a launch: the UN can try again
+	else = {
+		set_global_variable = { name = ztr_un_institution_iss value = 0 }
+	}
+	remove_global_variable = ztr_iss_months
+	every_country = {
+		limit = { has_variable = ztr_space_iss_launches }
+		remove_variable = ztr_space_iss_started
+		remove_variable = ztr_space_iss_bar
+		remove_variable = ztr_space_iss_ceiling
+		remove_variable = ztr_space_iss_launches
+		remove_variable = ztr_iss_last_success
+		ztr_space_sync_launch_bar = yes
+	}
+	every_country = {
+		limit = {
+			is_ai = no
+			has_variable = ztr_space_programme
+		}
+		trigger_event = {
+			id = ztr_iss.2
+			popup = yes
+		}
+	}
+}
+
+ztr_iss_retire = {
+	every_country = {
+		limit = {
+			is_ai = no
+			has_variable = ztr_iss_member
+		}
+		trigger_event = {
+			id = ztr_iss.3
+			popup = yes
+		}
+	}
+	set_global_variable = ztr_iss_retired
+	remove_global_variable = ztr_iss_controller
+	every_country = {
+		limit = { has_variable = ztr_iss_member }
+		remove_variable = ztr_iss_member
+		remove_variable = ztr_iss_successes
+	}
+}

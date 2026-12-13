@@ -1,0 +1,43 @@
+﻿# International Space Station (ztr_space SP102): the race while it lasts, then who assembled it
+
+ztr_iss_race_sgui = {
+	scope = country
+
+	effect = {
+		if = {
+			limit = {
+				any_country = { has_variable = ztr_space_iss_launches }
+			}
+			ordered_country = {
+				limit = { has_variable = ztr_space_iss_launches }
+				order_by = ztr_iss_score
+				max = 12
+				check_range_bounds = no
+				custom_tooltip_no_bullet = "ztr_iss_race_entry"
+			}
+		}
+		else = {
+			custom_tooltip_no_bullet = "ztr_space_partners_none"
+		}
+	}
+}
+
+ztr_iss_members_sgui = {
+	scope = country
+
+	effect = {
+		every_country = {
+			limit = {
+				global_var:ztr_iss_controller ?= this
+			}
+			custom_tooltip_no_bullet = "ztr_iss_controller_entry"
+		}
+		every_country = {
+			limit = {
+				has_variable = ztr_iss_member
+				NOT = { global_var:ztr_iss_controller ?= this }
+			}
+			custom_tooltip_no_bullet = "ztr_iss_member_entry"
+		}
+	}
+}

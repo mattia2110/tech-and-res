@@ -1,0 +1,105 @@
+﻿# National orbital station (ztr_space SP97-SP100): in orbit from the stage "station", kept up by the spaceport
+
+# Country scope, from ztr_space_complete_stage before the helpers are cleared: the station is in orbit, the partners of
+# the mission share its research (SP93) and the spaceport starts to supply it
+ztr_space_station_open = {
+	set_variable = { name = ztr_space_station_orbit value = 100 }
+	set_variable = ztr_space_station_supplied
+	if = {
+		limit = { has_variable_list = ztr_space_station_partners }
+		clear_variable_list = ztr_space_station_partners
+	}
+	save_temporary_scope_as = ztr_space_station_owner
+	every_country = {
+		limit = {
+			ztr_space_helps = { COUNTRY = scope:ztr_space_station_owner }
+		}
+		save_temporary_scope_as = ztr_space_station_partner
+		scope:ztr_space_station_owner = {
+			add_to_variable_list = {
+				name = ztr_space_station_partners
+				target = scope:ztr_space_station_partner
+			}
+		}
+	}
+	activate_production_method = {
+		building_type = building_spaceport
+		production_method = pm_spaceport_station
+	}
+}
+
+# Country scope, monthly from je_space_programme: without supplies the laboratories close and the station sinks, 4% a
+# month; with them it climbs back by 10%
+ztr_space_station_monthly = {
+	if = {
+		limit = { has_variable = ztr_space_station_orbit }
+		# The AI sees no profit in the method and may turn it off
+		if = {
+			limit = {
+				is_ai = yes
+				ztr_space_station_method = no
+			}
+			activate_production_method = {
+				building_type = building_spaceport
+				production_method = pm_spaceport_station
+			}
+		}
+		if = {
+			limit = { ztr_space_station_served = yes }
+			set_variable = ztr_space_station_supplied
+			remove_variable = ztr_space_station_warned
+			change_variable = { name = ztr_space_station_orbit add = 10 }
+			clamp_variable = { name = ztr_space_station_orbit max = 100 }
+		}
+		else = {
+			remove_variable = ztr_space_station_supplied
+			change_variable = { name = ztr_space_station_orbit add = -4 }
+			if = {
+				limit = { var:ztr_space_station_orbit <= 0 }
+				ztr_space_station_fall = yes
+			}
+			else_if = {
+				limit = {
+					var:ztr_space_station_orbit <= 50
+					NOT = { has_variable = ztr_space_station_warned }
+				}
+				set_variable = ztr_space_station_warned
+				trigger_event = {
+					id = ztr_space_station.1
+					popup = yes
+				}
+			}
+		}
+	}
+}
+
+# Country scope: the station is lost and the stage open again; its ceiling stays, the launches start over
+ztr_space_station_fall = {
+	remove_variable = ztr_space_station_orbit
+	remove_variable = ztr_space_station_supplied
+	remove_variable = ztr_space_station_warned
+	remove_variable = ztr_space_station_done
+	remove_variable = ztr_space_station_year
+	if = {
+		limit = { has_variable_list = ztr_space_station_partners }
+		clear_variable_list = ztr_space_station_partners
+	}
+	remove_list_global_variable = {
+		name = ztr_space_station_reached
+		target = this
+	}
+	if = {
+		limit = { has_modifier = ztr_space_stage_station }
+		remove_modifier = ztr_space_stage_station
+	}
+	set_variable = { name = ztr_space_station_bar value = 0 }
+	set_variable = { name = ztr_space_station_launches value = 0 }
+	activate_production_method = {
+		building_type = building_spaceport
+		production_method = pm_spaceport_no_station
+	}
+	trigger_event = {
+		id = ztr_space_station.2
+		popup = yes
+	}
+}

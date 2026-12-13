@@ -1,0 +1,80 @@
+﻿namespace = ztr_iss
+
+# International Space Station (ztr_space SP90, SP95, SP102), events of the players
+
+# The UN founds it: the race is open (ztr_iss_open_race)
+ztr_iss.1 = {
+	type = country_event
+	title = ztr_iss.1.t
+	desc = ztr_iss.1.d
+	flavor = ztr_iss.1.f
+	event_image = {
+		video = "ztr_space_news"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/ztr_onu_member.dds"
+	duration = 3
+	trigger = {
+		ztr_iss_is_invited = yes
+	}
+	option = {
+		name = ztr_iss.1.a
+		default_option = yes
+		custom_tooltip = ztr_iss.1.a_tt
+	}
+}
+
+# The race is over (ztr_iss_close_race)
+ztr_iss.2 = {
+	type = country_event
+	title = ztr_iss.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ztr_iss.2.d_controller
+				trigger = { global_var:ztr_iss_controller ?= root }
+			}
+			triggered_desc = {
+				desc = ztr_iss.2.d_member
+				trigger = { has_variable = ztr_iss_member }
+			}
+			triggered_desc = {
+				desc = ztr_iss.2.d_other
+				trigger = { has_global_variable = ztr_iss_controller }
+			}
+			triggered_desc = {
+				desc = ztr_iss.2.d_failed
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = ztr_iss.2.f
+	event_image = {
+		video = "ztr_space_launch"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/ztr_onu_member.dds"
+	duration = 3
+	option = {
+		name = ztr_iss.2.a
+		default_option = yes
+	}
+}
+
+# 50 years later (ztr_iss_retire)
+ztr_iss.3 = {
+	type = country_event
+	title = ztr_iss.3.t
+	desc = ztr_iss.3.d
+	flavor = ztr_iss.3.f
+	event_image = {
+		video = "ztr_space_launch"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/ztr_onu_member.dds"
+	duration = 3
+	option = {
+		name = ztr_iss.3.a
+		default_option = yes
+	}
+}

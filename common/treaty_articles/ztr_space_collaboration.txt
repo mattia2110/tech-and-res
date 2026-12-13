@@ -1,0 +1,253 @@
+﻿# Space collaboration between two power blocs, signed by their leaders (ztr_space SP89): while it lasts each one adds its
+# own Space Capability, not its site, to every mission of the other
+ztr_space_collaboration = {
+	kind = mutual
+	cost = 100
+
+	relations_progress_per_day = 1
+	relations_improvement_max = 50
+
+	# Provisional icon
+	icon = "gfx/interface/icons/invention_icons/astronautics.dds"
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+	}
+
+	show_in_lens = {
+		has_variable = ztr_space_programme
+		ztr_space_signs_for_itself = yes
+	}
+
+	usage_limit = once_per_treaty
+
+	unlocked_by_technologies = {
+		space_rocketery
+	}
+
+	visible = {
+		has_variable = ztr_space_programme
+		is_revolutionary = no
+		scope:other_country = {
+			is_revolutionary = no
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ztr_space_collaboration_programme_tt
+			has_variable = ztr_space_programme
+			scope:other_country = { has_variable = ztr_space_programme }
+		}
+		custom_tooltip = {
+			text = ztr_space_collaboration_leaders_tt
+			ztr_space_signs_for_itself = yes
+			scope:other_country = { ztr_space_signs_for_itself = yes }
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_space_collaboration_programme_tt
+				scope:first_country = { has_variable = ztr_space_programme }
+				scope:second_country = { has_variable = ztr_space_programme }
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = ztr_space_collaboration_leaders_tt
+				scope:first_country = { ztr_space_signs_for_itself = yes }
+				scope:second_country = { ztr_space_signs_for_itself = yes }
+			}
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = DIPLOMATIC_PACT_REQUIREMENT_AT_PEACE
+				scope:first_country = {
+					NOT = { has_war_with = scope:second_country }
+				}
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = ztr_space_collaboration_already_signed_tt
+			scope:first_country = {
+				NOT = {
+					any_scope_treaty = {
+						binds = scope:second_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = { is_renegotiation = no }
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = { has_type = ztr_space_collaboration }
+					}
+				}
+			}
+		}
+	}
+
+	on_withdrawal = {
+		scope:withdrawing_country = {
+			change_relations = {
+				country = scope:non_withdrawing_country
+				value = -20
+			}
+		}
+	}
+
+	# Within the binding period: -5 relations per remaining year, as the research agreement
+	on_break = {
+		scope:withdrawing_country = {
+			change_relations = {
+				country = scope:non_withdrawing_country
+				value = {
+					add = -5
+					multiply = {
+						value = scope:treaty_options.remaining_binding_period
+						min = 365
+						divide = 365
+					}
+					max = -5
+					min = -25
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = {
+			economy
+		}
+
+		article_ai_usage = {
+			offer
+		}
+
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ztr_space_programme
+					ztr_space_signs_for_itself = yes
+					influence >= 100
+				}
+				value = 0.2
+			}
+		}
+
+		proposal_weight = {
+			value = 25
+		}
+
+		# Tuned with ztr_space_coop_sim.py: never between hostile blocs, possible after a thaw
+		inherent_accept_score = {
+			value = 0
+
+			# Scopes reused by the vanilla acceptance localization
+			save_temporary_scope_as = target
+			scope:other_country = {
+				save_temporary_scope_as = actor
+			}
+
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+				value = -25
+			}
+			add = {
+				desc = "ZTR_ACCEPTANCE_SPACE_HELP"
+				value = ztr_space_coop_score_gain
+			}
+			add = {
+				desc = "ZTR_ACCEPTANCE_SPACE_LEAD"
+				value = ztr_space_coop_score_own
+			}
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+				value = ztr_ra_score_relations
+			}
+			if = {
+				limit = { ztr_ra_score_ideology > 0 }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_IDEOLOGICAL_OPINION"
+					value = ztr_ra_score_ideology
+				}
+			}
+			else_if = {
+				limit = { ztr_ra_score_ideology < 0 }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_IDEOLOGICAL_OPINION_NEGATIVE"
+					value = ztr_ra_score_ideology
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_pole > 0 }
+				add = {
+					desc = "ZTR_ACCEPTANCE_SAME_POLE"
+					value = ztr_ra_score_pole
+				}
+			}
+			else_if = {
+				limit = { ztr_ra_score_pole < 0 }
+				add = {
+					desc = "ZTR_ACCEPTANCE_OPPOSITE_POLE"
+					value = ztr_ra_score_pole
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_attitude != 0 }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_ATTITUDE"
+					value = ztr_ra_score_attitude
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_rivalry < 0 }
+				add = {
+					desc = "ZTR_ACCEPTANCE_RIVALRY"
+					value = ztr_ra_score_rivalry
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_alliance > 0 }
+				add = {
+					desc = "ZTR_ACCEPTANCE_ALLIED"
+					value = ztr_ra_score_alliance
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_bloc < 0 }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_DIFFERENT_POWER_BLOC"
+					value = ztr_ra_score_bloc
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_infamy < 0 }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_INFAMY"
+					value = ztr_ra_score_infamy
+				}
+			}
+			if = {
+				limit = { ztr_ra_score_influence < 0 }
+				add = {
+					desc = "ZTR_ACCEPTANCE_INFLUENCE"
+					value = ztr_ra_score_influence
+				}
+			}
+		}
+	}
+}

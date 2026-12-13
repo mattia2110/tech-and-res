@@ -144,3 +144,41 @@ ztr_space_ai_spaceport = {
 		}
 	}
 }
+
+# --- Cooperation (SP87-SP89) ---
+
+# Country scope: the mission is over or starts again, its bloc partners are free
+ztr_space_clear_helpers = {
+	if = {
+		limit = { has_variable_list = ztr_space_helpers }
+		clear_variable_list = ztr_space_helpers
+	}
+	if = {
+		limit = { has_variable = ztr_space_partner_site }
+		remove_variable = ztr_space_partner_site
+	}
+}
+
+# Country scope, monthly during a stage and when a partner joins: best site bonus of the bloc partners at work
+ztr_space_update_partner_site = {
+	if = {
+		limit = { has_variable_list = ztr_space_helpers }
+		set_variable = { name = ztr_space_partner_site value = 0 }
+		save_temporary_scope_as = ztr_space_site_country
+		every_country = {
+			limit = {
+				ztr_space_helps = { COUNTRY = scope:ztr_space_site_country }
+				ztr_spaceport_ready = yes
+			}
+			# A running maximum: the limit above is checked on every country before the effects run
+			if = {
+				limit = { ztr_spaceport_launch_bonus > scope:ztr_space_site_country.var:ztr_space_partner_site }
+				set_variable = { name = ztr_space_site_offer value = ztr_spaceport_launch_bonus }
+				scope:ztr_space_site_country = {
+					set_variable = { name = ztr_space_partner_site value = prev.var:ztr_space_site_offer }
+				}
+				remove_variable = ztr_space_site_offer
+			}
+		}
+	}
+}

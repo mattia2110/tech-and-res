@@ -990,6 +990,7 @@ high_performance_apparel = {
 	unlocking_technologies = {	
 		composite_armor
 		assault_rifles
+		space_capsule # pressure suits
 	}
 	
 	ai_weight = {
@@ -1010,7 +1011,6 @@ astronautics = {
 	
 	unlocking_technologies = {	
 		satellites
-		#high_performance_apparel (Next tech that unify astronautics with high performance apparel)
 		guided_missiles
 	}
 	
@@ -1028,6 +1028,28 @@ astronautics = {
 			multiply = 3
 		}
 		multiply = ztr_patent_ai_tech_astronautics # patents: strong sectors first (ztr_modern_research)
+	}
+}
+
+# Crews carried to orbit and back, the orbital station (ztr_space SP97)
+space_capsule = {
+	era = era_8
+	# Provisional icon
+	texture = "gfx/interface/icons/invention_icons/space_rocketery.dds"
+	category = military
+
+	unlocking_technologies = {
+		astronautics
+	}
+
+	ai_weight = {
+		value = 1
+		# A space programme researches its blueprints first (ztr_space SP33)
+		if = {
+			limit = { has_variable = ztr_space_programme }
+			multiply = 3
+		}
+		multiply = ztr_patent_ai_tech_space_capsule # patents: strong sectors first (ztr_modern_research)
 	}
 }
 

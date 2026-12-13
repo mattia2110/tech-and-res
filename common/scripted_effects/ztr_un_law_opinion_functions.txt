@@ -294,6 +294,16 @@ ztr_un_random_subject_and_law_extraction = {
 				value = 1
 			}
 		}
+		1 = {
+			set_global_variable = {
+				name = ztr_un_subject_possible_proposal
+				value = 16
+			}
+			set_global_variable = {
+				name = ztr_un_law_possible_proposal
+				value = 1
+			}
+		}
 	}
 }
 
@@ -341,6 +351,13 @@ ztr_un_prioritize_first_institution_establishment_vote = {
 					}
 					global_var:ztr_un_institution_iaea ?= 0
 					has_global_variable = ztr_atomic_bomb_first_use_var
+				}
+				AND = {
+					NOT = {
+						has_global_variable = ztr_un_institution_iss_establishment_priority_attempted
+					}
+					global_var:ztr_un_institution_iss ?= 0
+					ztr_iss_can_be_proposed = yes
 				}
 			}
 		}
@@ -432,6 +449,24 @@ ztr_un_prioritize_first_institution_establishment_vote = {
 			set_global_variable = {
 				name = ztr_un_subject_possible_proposal
 				value = 14
+			}
+			set_global_variable = {
+				name = ztr_un_law_possible_proposal
+				value = 1
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_global_variable = ztr_un_institution_iss_establishment_priority_attempted
+				}
+				global_var:ztr_un_institution_iss ?= 0
+				ztr_iss_can_be_proposed = yes
+			}
+			set_global_variable = ztr_un_institution_iss_establishment_priority_attempted
+			set_global_variable = {
+				name = ztr_un_subject_possible_proposal
+				value = 16
 			}
 			set_global_variable = {
 				name = ztr_un_law_possible_proposal
@@ -568,6 +603,15 @@ ztr_un_set_current_law_as_considered = {
 		set_variable = {
 			name = ztr_un_law_considered
 			value = global_var:ztr_un_institution_iaea
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:ztr_un_subject_possible_proposal = 16
+		}
+		set_variable = {
+			name = ztr_un_law_considered
+			value = global_var:ztr_un_institution_iss
 		}
 	}
 	else_if = {
@@ -717,6 +761,15 @@ ztr_un_set_current_vote_law_as_considered = {
 		set_variable = {
 			name = ztr_un_law_considered
 			value = global_var:ztr_un_institution_iaea
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:ztr_un_vote_subject = 16
+		}
+		set_variable = {
+			name = ztr_un_law_considered
+			value = global_var:ztr_un_institution_iss
 		}
 	}
 	else_if = {
@@ -3985,6 +4038,71 @@ ztr_un_value_law_from_prepared_context = {
 				add = var:ztr_un_value_law_rights_bloc_balance
 			}
 		}
+		# Considered law: International Space Station 0 = Not Established
+		if = {
+			limit = {
+				var:ztr_un_subject_considered = 16
+				var:ztr_un_law_considered = 0
+			}
+			if = {
+				limit = {
+					has_strategy = ai_strategy_armed_isolationism
+				}
+				change_variable = {
+					name = ztr_un_law_value_objective_considered
+					add = 10
+				}
+			}
+			change_variable = {
+				name = ztr_un_law_value_objective_considered
+				add = var:ztr_un_value_law_rights_bloc_inverse_balance
+			}
+		}
+		# Considered law: International Space Station 1 = Established
+		if = {
+			limit = {
+				var:ztr_un_subject_considered = 16
+				var:ztr_un_law_considered = 1
+			}
+			# Slight lean in favor of establishing the institution.
+			change_variable = {
+				name = ztr_un_law_value_objective_considered
+				add = 10
+			}
+			# Space programmes: those who can join want it
+			if = {
+				limit = {
+					has_variable = ztr_space_programme
+				}
+				change_variable = {
+					name = ztr_un_law_value_objective_considered
+					add = 15
+				}
+			}
+			if = {
+				limit = {
+					has_research_center = yes
+				}
+				change_variable = {
+					name = ztr_un_law_value_objective_considered
+					add = 5
+				}
+			}
+			# A national station is worth more while nobody else has one
+			if = {
+				limit = {
+					has_variable = ztr_space_station_done
+				}
+				change_variable = {
+					name = ztr_un_law_value_objective_considered
+					add = -10
+				}
+			}
+			change_variable = {
+				name = ztr_un_law_value_objective_considered
+				add = var:ztr_un_value_law_rights_bloc_balance
+			}
+		}
 
 		# Secret layer
 		# Considered law: any Voting Model proposal uses the considered UN role as an absolute score.
@@ -5017,6 +5135,27 @@ ztr_un_value_law_from_prepared_context = {
 					change_variable = {
 						name = ztr_un_law_value_secret_considered
 						add = 5
+					}
+				}
+			}
+		}
+		# Considered law: International Space Station 1 = Established (rivals in space would share it)
+		if = {
+			limit = {
+				var:ztr_un_subject_considered = 16
+				var:ztr_un_law_considered = 1
+				any_rival_country = {
+					has_variable = ztr_space_satellite_done
+				}
+			}
+			every_rival_country = {
+				limit = {
+					has_variable = ztr_space_satellite_done
+				}
+				prev = {
+					change_variable = {
+						name = ztr_un_law_value_secret_considered
+						add = -5
 					}
 				}
 			}

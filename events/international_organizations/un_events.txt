@@ -1544,6 +1544,20 @@ ztr_un_event.40 = {
 		}
 	}
 	option = {
+		name = ztr_un_event.40.h
+		trigger = {
+			global_var:ztr_un_institution_iss ?= 0
+			ztr_iss_can_be_proposed = yes
+		}
+		trigger_event = {
+			id = ztr_un_event.47
+			popup = yes
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
 		name = ztr_un_event.40.f
 		default_option = yes
 		remove_global_variable = ztr_un_button_opened
@@ -2112,6 +2126,54 @@ ztr_un_event.46 = {
 	}
 	option = {
 		name = ztr_un_event.46.b
+		default_option = yes
+		remove_global_variable = ztr_un_button_opened
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# Event 47: International Space Station
+ztr_un_event.47 = {
+	dlc = dlc_tech_res
+	type = country_event
+	placement = root
+	duration = 1
+	title = ztr_un_event.47.t
+	desc = ztr_un_event.47.d
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/ztr_onu_member.dds"
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = ztr_un_event.47.a
+		trigger = {
+			global_var:ztr_un_institution_iss ?= 0
+			ztr_iss_can_be_proposed = yes
+		}
+		set_global_variable = {
+			name = ztr_un_vote_subject
+			value = 16
+		}
+		set_global_variable = {
+			name = ztr_un_vote_proposal
+			value = 1
+		}
+		ztr_un_start_governance_vote = yes
+		set_variable = ztr_un_vote_proposer
+		remove_global_variable = ztr_un_button_opened
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = ztr_un_event.47.b
 		default_option = yes
 		remove_global_variable = ztr_un_button_opened
 		ai_chance = {

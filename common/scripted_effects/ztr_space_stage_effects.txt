@@ -10,6 +10,39 @@ ztr_space_start_stage = {
 		set_variable = { name = ztr_space_$STAGE$_launches value = 0 }
 	}
 	ztr_space_sync_launch_bar = yes
+	# The bloc is asked for help (SP87)
+	hidden_effect = {
+		ztr_space_clear_helpers = yes
+		trigger_event = {
+			id = ztr_space_coop.1
+			days = 5
+		}
+	}
+}
+
+# Sets the stage under way aside for the International Space Station: its progress is kept (P9), without a wait
+ztr_space_set_stage_aside = {
+	if = {
+		limit = { has_variable = ztr_space_rocket_started }
+		remove_variable = ztr_space_rocket_started
+	}
+	if = {
+		limit = { has_variable = ztr_space_satellite_started }
+		remove_variable = ztr_space_satellite_started
+	}
+	if = {
+		limit = { has_variable = ztr_space_crewed_orbit_started }
+		remove_variable = ztr_space_crewed_orbit_started
+	}
+	if = {
+		limit = { has_variable = ztr_space_moon_landing_started }
+		remove_variable = ztr_space_moon_landing_started
+	}
+	if = {
+		limit = { has_variable = ztr_space_station_started }
+		remove_variable = ztr_space_station_started
+	}
+	ztr_space_clear_helpers = yes
 }
 
 # Launch bar of je_space_programme: how close the chance is to the ceiling, a readout with no effect
@@ -42,10 +75,18 @@ ztr_space_stages_monthly = {
 		limit = { has_variable = ztr_space_moon_landing_started }
 		ztr_space_stage_monthly = { STAGE = moon_landing }
 	}
+	if = {
+		limit = { has_variable = ztr_space_station_started }
+		ztr_space_stage_monthly = { STAGE = station }
+	}
+	if = {
+		limit = { has_variable = ztr_space_iss_started }
+		ztr_space_stage_monthly = { STAGE = iss }
+	}
 	ztr_space_sync_launch_bar = yes
 }
 
-# The bar grows toward the ceiling
+# The bar grows toward the ceiling; the player's automatic launches follow the rule of the AI (SP94)
 ztr_space_stage_monthly = {
 	random_list = {
 		50 = {
@@ -57,6 +98,15 @@ ztr_space_stage_monthly = {
 	if = {
 		limit = { var:ztr_space_$STAGE$_bar > var:ztr_space_$STAGE$_ceiling }
 		set_variable = { name = ztr_space_$STAGE$_bar value = var:ztr_space_$STAGE$_ceiling }
+	}
+	if = {
+		limit = {
+			is_ai = no
+			has_variable = ztr_space_auto_launch
+			ztr_space_share_$STAGE$ >= 0.67
+			ztr_space_can_launch_$STAGE$ = yes
+		}
+		ztr_space_launch = { STAGE = $STAGE$ }
 	}
 }
 
@@ -70,9 +120,8 @@ ztr_space_launch = {
 	}
 }
 
-# Success with the bar as chance (SP8)
-ztr_space_launch_roll = {
-	remove_variable = ztr_space_launch_completed
+# ztr_space_roll, a number from 0 to 99, for the launches and their test (ztr_space_test.7)
+ztr_space_draw = {
 	# A number from 0 to 99 from fixed weights: weights read from a variable did not roll as written (2026-12-13)
 	set_variable = { name = ztr_space_roll value = 0 }
 	random_list = {
@@ -99,8 +148,23 @@ ztr_space_launch_roll = {
 		1 = { change_variable = { name = ztr_space_roll add = 8 } }
 		1 = { change_variable = { name = ztr_space_roll add = 9 } }
 	}
+}
+
+# Success with the bar as chance (SP8)
+ztr_space_launch_roll = {
+	remove_variable = ztr_space_launch_completed
+	ztr_space_draw = yes
+	# DEBUG of the launch roll, read by ztr_space_launch_check.py: remove every ztr_space_dbg_ line before the release
+	set_variable = { name = ztr_space_dbg_roll value = var:ztr_space_roll }
+	set_variable = { name = ztr_space_dbg_bar value = var:ztr_space_$STAGE$_bar }
+	if = { limit = { NOT = { has_variable = ztr_space_dbg_$STAGE$_rolls } } set_variable = { name = ztr_space_dbg_$STAGE$_rolls value = 0 } }
+	change_variable = { name = ztr_space_dbg_$STAGE$_rolls add = 1 }
+	if = { limit = { NOT = { has_variable = ztr_space_dbg_$STAGE$_chances } } set_variable = { name = ztr_space_dbg_$STAGE$_chances value = 0 } }
+	change_variable = { name = ztr_space_dbg_$STAGE$_chances add = var:ztr_space_$STAGE$_bar }
 	if = {
 		limit = { var:ztr_space_roll < var:ztr_space_$STAGE$_bar }
+		if = { limit = { NOT = { has_variable = ztr_space_dbg_$STAGE$_wins } } set_variable = { name = ztr_space_dbg_$STAGE$_wins value = 0 } }
+		change_variable = { name = ztr_space_dbg_$STAGE$_wins add = 1 }
 		ztr_space_launch_success = { STAGE = $STAGE$ LAUNCHES = $LAUNCHES$ }
 	}
 	else = {
@@ -154,7 +218,16 @@ ztr_space_complete_stage = {
 	remove_variable = ztr_space_$STAGE$_bar
 	remove_variable = ztr_space_$STAGE$_launches
 	set_variable = ztr_space_launch_completed
+	if = {
+		limit = { has_modifier = ztr_space_helped_$STAGE$ }
+		remove_modifier = ztr_space_helped_$STAGE$
+	}
 	add_modifier = { name = ztr_space_stage_$STAGE$ }
+	if = {
+		limit = { var:ztr_space_launch_stage ?= flag:station }
+		ztr_space_station_open = yes
+	}
+	ztr_space_reward_helpers = { STAGE = $STAGE$ }
 	save_scope_as = ztr_space_news_country
 	if = {
 		limit = { NOT = { has_global_variable = ztr_space_$STAGE$_first } }
@@ -175,6 +248,10 @@ ztr_space_complete_stage = {
 		else_if = {
 			limit = { var:ztr_space_launch_stage ?= flag:moon_landing }
 			add_modifier = { name = ztr_space_first_moon_landing years = 20 }
+		}
+		else_if = {
+			limit = { var:ztr_space_launch_stage ?= flag:station }
+			add_modifier = { name = ztr_space_first_station years = 20 }
 		}
 		set_variable = { name = ztr_space_news_rank value = 1 }
 		ztr_space_tell_world = yes
@@ -198,9 +275,37 @@ ztr_space_complete_stage = {
 			limit = { var:ztr_space_launch_stage ?= flag:moon_landing }
 			add_modifier = { name = ztr_space_second_moon_landing years = 10 }
 		}
+		else_if = {
+			limit = { var:ztr_space_launch_stage ?= flag:station }
+			add_modifier = { name = ztr_space_second_station years = 10 }
+		}
 		set_variable = { name = ztr_space_news_rank value = 2 }
 		ztr_space_tell_world = yes
 	}
+}
+
+# The bloc partners of a completed stage get a third of its prestige and a better start at it (SP93)
+ztr_space_reward_helpers = {
+	save_temporary_scope_as = ztr_space_rewarding
+	every_country = {
+		limit = {
+			ztr_space_helps = { COUNTRY = scope:ztr_space_rewarding }
+			NOR = {
+				has_variable = ztr_space_$STAGE$_done
+				has_modifier = ztr_space_helped_$STAGE$
+			}
+		}
+		add_modifier = { name = ztr_space_helped_$STAGE$ }
+		if = {
+			limit = { has_variable = ztr_space_$STAGE$_ceiling }
+			change_variable = { name = ztr_space_$STAGE$_ceiling add = 10 }
+			clamp_variable = { name = ztr_space_$STAGE$_ceiling max = 90 }
+		}
+		else = {
+			set_variable = ztr_space_$STAGE$_helped
+		}
+	}
+	ztr_space_clear_helpers = yes
 }
 
 # World event to the players and to every space programme (scope:ztr_space_news_country)

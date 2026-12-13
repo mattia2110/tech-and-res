@@ -1,0 +1,46 @@
+﻿# International Space Station (ztr_space SP90, SP95, SP101-SP103)
+
+# Country scope, the proposer in the UN: it can build a crew capsule and three nations have reached orbit. Once in history
+ztr_iss_can_be_proposed = {
+	has_technology_researched = space_capsule
+	any_country = {
+		count >= 3
+		has_variable = ztr_space_satellite_done
+	}
+	NOR = {
+		has_global_variable = ztr_iss_race
+		has_global_variable = ztr_iss_in_orbit
+		has_global_variable = ztr_iss_retired
+	}
+}
+
+# Country scope: the race is open to it: a UN member with a programme and a satellite in orbit
+ztr_iss_is_invited = {
+	has_global_variable = ztr_iss_race
+	has_variable = ztr_space_programme
+	has_variable = ztr_space_satellite_done
+	ztr_is_un_member = yes
+	ztr_un_is_suspended = no
+}
+
+# Country scope: the centre is free, or works on a space stage that is not past 40% of its ceiling
+ztr_iss_centre_is_free = {
+	OR = {
+		ztr_rc_stage_in_progress = no
+		AND = {
+			ztr_space_any_mission_started = yes
+			ztr_space_launch_bar_pct <= 40
+		}
+	}
+}
+
+# Country scope: helped to assemble the station in orbit and is still in the UN
+ztr_iss_is_member = {
+	has_global_variable = ztr_iss_in_orbit
+	has_variable = ztr_iss_member
+	ztr_is_un_member = yes
+}
+ztr_iss_is_controller = {
+	ztr_iss_is_member = yes
+	global_var:ztr_iss_controller ?= this
+}

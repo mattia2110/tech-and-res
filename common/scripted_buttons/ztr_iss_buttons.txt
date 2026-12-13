@@ -1,0 +1,50 @@
+﻿# Joins the race for the International Space Station, from je_space_programme (ztr_space SP101); launch and give up are in
+# ztr_space_buttons.txt
+ztr_space_iss_button = {
+	name = "ztr_space_iss_button"
+	desc = "ztr_space_iss_button_desc"
+	visible = {
+		ztr_iss_is_invited = yes
+		NOT = { has_variable = ztr_space_iss_started }
+	}
+	possible = {
+		has_research_center = yes
+		custom_tooltip = {
+			text = ztr_space_level_iss_tt
+			ztr_space_spaceport_level_iss = yes
+		}
+		custom_tooltip = {
+			text = ztr_iss_centre_is_free_tt
+			ztr_iss_centre_is_free = yes
+		}
+		custom_tooltip = {
+			text = ztr_research_center_cooldown_tt
+			NOT = { has_variable = ztr_research_center_cooldown }
+		}
+	}
+	effect = {
+		ztr_iss_join = yes
+	}
+	# Leaders of a bloc and countries outside any bloc; the others when they are strong enough to count
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					ztr_space_signs_for_itself = yes
+					ztr_space_capability >= 30
+				}
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				OR = {
+					is_diplomatic_play_committed_participant = yes
+					is_at_war = yes
+				}
+			}
+			multiply = 0
+		}
+	}
+}

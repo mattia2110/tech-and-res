@@ -7596,6 +7596,26 @@ ztr_patent_ai_tech_software_tech = {
 		}
 	}
 }
+ztr_patent_ai_tech_space_capsule = {
+	value = 1
+	if = {
+		limit = { has_research_center = yes }
+		add = {
+			value = 0
+			if = {
+				limit = { has_variable = ztr_patent_pos_aerospace }
+				add = var:ztr_patent_pos_aerospace
+			}
+			if = {
+				limit = { has_variable = ztr_patent_pos_electronics_advanced }
+				add = var:ztr_patent_pos_electronics_advanced
+			}
+			divide = 2
+			divide = ztr_patent_position_bonus
+			multiply = ztr_patent_ai_weight
+		}
+	}
+}
 ztr_patent_ai_tech_space_rocketery = {
 	value = 1
 	if = {

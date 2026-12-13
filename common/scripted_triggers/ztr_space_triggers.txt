@@ -45,3 +45,70 @@ ztr_has_spaceport_or_construction = {
 		}
 	}
 }
+
+# --- Cooperation (SP87-SP89) ---
+
+# Country scope: may be asked to help a mission of $COUNTRY$: a mate of its power bloc with a programme and a spaceport
+ztr_space_can_help = {
+	NOT = { this = $COUNTRY$ }
+	has_variable = ztr_space_programme
+	is_in_same_power_bloc = $COUNTRY$
+	is_revolutionary = no
+	NOT = { has_war_with = $COUNTRY$ }
+	any_scope_state = { ztr_state_has_working_spaceport = yes }
+}
+
+# Country scope: accepted as a partner of the mission of $COUNTRY$, as long as they share the bloc
+ztr_space_helps = {
+	has_variable = ztr_space_programme
+	is_in_same_power_bloc = $COUNTRY$
+	$COUNTRY$ = {
+		is_target_in_variable_list = {
+			name = ztr_space_helpers
+			target = prev
+		}
+	}
+}
+
+# Country scope: partner of $COUNTRY$ by the treaty article of the bloc leaders
+ztr_space_treaty_partner_of = {
+	has_variable = ztr_space_programme
+	any_scope_treaty = {
+		binds = $COUNTRY$
+		any_scope_article = { has_type = ztr_space_collaboration }
+	}
+}
+
+ztr_space_is_partner_of = {
+	NOT = { this = $COUNTRY$ }
+	OR = {
+		ztr_space_helps = { COUNTRY = $COUNTRY$ }
+		ztr_space_treaty_partner_of = { COUNTRY = $COUNTRY$ }
+	}
+}
+
+# Country scope: leads a power bloc or belongs to none, so it signs for itself (SP89)
+ztr_space_signs_for_itself = {
+	OR = {
+		is_power_bloc_leader = yes
+		NOT = { exists = power_bloc }
+	}
+}
+
+# --- Orbital station (SP97-SP100) ---
+
+# Country scope: the spaceport runs the method that supplies the station
+ztr_space_station_method = {
+	any_scope_state = {
+		any_scope_building = {
+			is_building_type = building_spaceport
+			has_active_production_method = pm_spaceport_station
+		}
+	}
+}
+
+# Country scope: ... with at least half the staff and every input
+ztr_space_station_served = {
+	ztr_space_station_method = yes
+	ztr_spaceport_ready = yes
+}

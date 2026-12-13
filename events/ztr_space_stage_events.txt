@@ -24,6 +24,14 @@ ztr_space_stage.10 = {
 				trigger = { var:ztr_space_launch_stage ?= flag:moon_landing }
 			}
 			triggered_desc = {
+				desc = ztr_space_stage.10.t_station
+				trigger = { var:ztr_space_launch_stage ?= flag:station }
+			}
+			triggered_desc = {
+				desc = ztr_space_stage.10.t_iss
+				trigger = { var:ztr_space_launch_stage ?= flag:iss }
+			}
+			triggered_desc = {
 				desc = ztr_space_stage.10.t
 				trigger = { always = yes }
 			}
@@ -68,8 +76,20 @@ ztr_space_stage.10 = {
 				}
 			}
 			triggered_desc = {
+				desc = ztr_space_stage.10.d_first
+				trigger = {
+					has_variable = ztr_space_launch_completed
+					var:ztr_space_launch_stage ?= flag:station
+					global_var:ztr_space_station_first ?= this
+				}
+			}
+			triggered_desc = {
 				desc = ztr_space_stage.10.d_complete
 				trigger = { has_variable = ztr_space_launch_completed }
+			}
+			triggered_desc = {
+				desc = ztr_space_stage.10.d_iss
+				trigger = { var:ztr_space_launch_stage ?= flag:iss }
 			}
 			triggered_desc = {
 				desc = ztr_space_stage.10.d_success
@@ -112,6 +132,13 @@ ztr_space_stage.10 = {
 	}
 	event_image = {
 		trigger = {
+			has_variable = ztr_space_launch_completed
+			var:ztr_space_launch_stage ?= flag:station
+		}
+		video = "ztr_space_launch"
+	}
+	event_image = {
+		trigger = {
 			var:ztr_space_launch_result ?= 1
 			NOT = { has_variable = ztr_space_launch_completed }
 		}
@@ -139,6 +166,15 @@ ztr_space_stage.10 = {
 		else_if = {
 			limit = { var:ztr_space_launch_stage ?= flag:moon_landing }
 			ztr_space_launch_roll = { STAGE = moon_landing LAUNCHES = 2 }
+		}
+		else_if = {
+			limit = { var:ztr_space_launch_stage ?= flag:station }
+			ztr_space_launch_roll = { STAGE = station LAUNCHES = 4 }
+		}
+		else_if = {
+			limit = { var:ztr_space_launch_stage ?= flag:iss }
+			ztr_space_launch_roll = { STAGE = iss LAUNCHES = 1000 }
+			ztr_iss_after_launch = yes
 		}
 	}
 	option = {
@@ -174,6 +210,12 @@ ztr_space_stage.20 = {
 				desc = ztr_space_stage.20.t_moon_landing
 				trigger = {
 					scope:ztr_space_news_country = { var:ztr_space_news_stage ?= flag:moon_landing }
+				}
+			}
+			triggered_desc = {
+				desc = ztr_space_stage.20.t_station
+				trigger = {
+					scope:ztr_space_news_country = { var:ztr_space_news_stage ?= flag:station }
 				}
 			}
 		}
@@ -216,6 +258,12 @@ ztr_space_stage.20 = {
 			scope:ztr_space_news_country = { var:ztr_space_news_stage ?= flag:moon_landing }
 		}
 		video = "ztr_moon_landing"
+	}
+	event_image = {
+		trigger = {
+			scope:ztr_space_news_country = { var:ztr_space_news_stage ?= flag:station }
+		}
+		video = "ztr_space_news"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/innovation.dds"

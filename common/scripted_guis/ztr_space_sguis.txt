@@ -69,6 +69,91 @@ ztr_space_moon_landing_reached_sgui = {
 	}
 }
 
+ztr_space_station_reached_sgui = {
+	scope = country
+
+	effect = {
+		if = {
+			limit = { has_global_variable_list = ztr_space_station_reached }
+			every_in_global_list = {
+				variable = ztr_space_station_reached
+				custom_tooltip_no_bullet = "ztr_space_reached_station"
+			}
+		}
+		else = {
+			custom_tooltip_no_bullet = "ztr_space_reached_none"
+		}
+	}
+}
+
+# Partners of the country's mission, in its bloc and by treaty (SP88)
+ztr_space_mission_partners_sgui = {
+	scope = country
+
+	effect = {
+		save_temporary_scope_as = ztr_space_list_country
+		if = {
+			limit = {
+				NOT = { any_country = { ztr_space_is_partner_of = { COUNTRY = scope:ztr_space_list_country } } }
+			}
+			custom_tooltip_no_bullet = "ztr_space_partners_none"
+		}
+		every_country = {
+			limit = {
+				ztr_space_helps = { COUNTRY = scope:ztr_space_list_country }
+			}
+			if = {
+				limit = { ztr_spaceport_ready = yes }
+				custom_tooltip_no_bullet = "ztr_space_partner_entry"
+			}
+			else = {
+				custom_tooltip_no_bullet = "ztr_space_partner_idle_entry"
+			}
+		}
+		every_country = {
+			limit = {
+				ztr_space_treaty_partner_of = { COUNTRY = scope:ztr_space_list_country }
+			}
+			if = {
+				limit = { ztr_spaceport_ready = yes }
+				custom_tooltip_no_bullet = "ztr_space_partner_treaty_entry"
+			}
+			else = {
+				custom_tooltip_no_bullet = "ztr_space_partner_idle_entry"
+			}
+		}
+	}
+}
+
+# Missions of others the country is a partner of
+ztr_space_missions_helped_sgui = {
+	scope = country
+
+	effect = {
+		save_temporary_scope_as = ztr_space_list_country
+		if = {
+			limit = {
+				any_country = {
+					ztr_space_any_mission_started = yes
+					save_temporary_scope_as = ztr_space_list_mission
+					scope:ztr_space_list_country = { ztr_space_is_partner_of = { COUNTRY = scope:ztr_space_list_mission } }
+				}
+			}
+			every_country = {
+				limit = {
+					ztr_space_any_mission_started = yes
+					save_temporary_scope_as = ztr_space_list_mission
+					scope:ztr_space_list_country = { ztr_space_is_partner_of = { COUNTRY = scope:ztr_space_list_mission } }
+				}
+				custom_tooltip_no_bullet = "ztr_space_programme_entry"
+			}
+		}
+		else = {
+			custom_tooltip_no_bullet = "ztr_space_partners_none"
+		}
+	}
+}
+
 # Every space programme and its stage; the launch chance stays secret (SP43)
 ztr_space_programmes_sgui = {
 	scope = country
